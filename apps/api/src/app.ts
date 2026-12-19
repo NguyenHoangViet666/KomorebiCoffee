@@ -4,7 +4,11 @@ import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import fs from 'node:fs';
 import { env } from './config/env.js';
+import { attachUser } from './middleware/auth.js';
 import { errorHandler } from './middleware/error.js';
+import { authRouter } from './routes/auth.js';
+import { publicRouter } from './routes/public.js';
+import { adminRouter } from './routes/admin.js';
 
 export function createApp() {
   const app = express();
@@ -39,6 +43,12 @@ export function createApp() {
       timestamp: new Date().toISOString(),
     });
   });
+
+  app.use(attachUser);
+
+  app.use('/api/auth', authRouter);
+  app.use('/api', publicRouter);
+  app.use('/api/admin', adminRouter);
 
   app.use('/api/*', (_req, res) => {
     res.status(404).json({

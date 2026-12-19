@@ -1,0 +1,33 @@
+import { Router } from 'express';
+import { shopSettingsSchema } from '@komorebi/shared';
+import { prisma } from '../lib/prisma.js';
+import { getShopSettings } from '../lib/settings.js';
+import { requireRole } from '../middleware/auth.js';
+
+export const adminRouter = Router();
+
+// All admin routes require at least STAFF or ADMIN
+adminRouter.use(requireRole('STAFF', 'ADMIN'));
+
+adminRouter.get('/settings', requireRole('ADMIN'), async (_req, res, next) => {
+  try {
+    const settings = await getShopSettings();
+    res.json({ settings });
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminRouter.put('/settings', requireRole('ADMIN'), async (req, res, next) => {
+  try {
+    const settings = shopSettingsSchema.parse(req.body);
+    await prisma.setting.upsert({
+      where: { key: 'shop' },
+      update: { value: settings },
+      create: { key: 'shop', value: settings },
+    });
+    res.json({ settings });
+  } catch (err) {
+    next(err);
+  }
+});

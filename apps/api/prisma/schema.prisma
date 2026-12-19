@@ -1,0 +1,348 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  STAFF
+  ADMIN
+}
+
+enum OptionSelectionType {
+  SINGLE
+  MULTI
+}
+
+enum OrderType {
+  PICKUP
+  DELIVERY
+  DINE_IN
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  READY
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  MOCK_CARD
+  MOCK_EWALLET
+  CASH
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  SEATED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  phone        String?
+  role         UserRole @default(CUSTOMER)
+  locale       String   @default("vi") @db.VarChar(8)
+  isActive     Boolean  @default(true)
+  savedAddress String?  @db.VarChar(300)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  orders               Order[]
+  reservations         Reservation[]
+  statusChanges        OrderStatusHistory[]
+  resolvedStaffCalls   StaffCall[]
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  translations CategoryTranslation[]
+  items        MenuItem[]
+}
+
+model CategoryTranslation {
+  id         String   @id @default(cuid())
+  categoryId String
+  locale     String   @db.VarChar(8)
+  name       String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, locale])
+}
+
+model MenuItem {
+  id          String   @id @default(cuid())
+  categoryId  String
+  slug        String   @unique
+  basePrice   Int
+  imageUrl    String?  @db.VarChar(500)
+  isAvailable Boolean  @default(true)
+  isFeatured  Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  tags        Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  category     Category              @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  translations MenuItemTranslation[]
+  optionGroups MenuItemOptionGroup[]
+  orderItems   OrderItem[]
+
+  @@index([categoryId, sortOrder])
+}
+
+model MenuItemTranslation {
+  id          String   @id @default(cuid())
+  menuItemId  String
+  locale      String   @db.VarChar(8)
+  name        String
+  description String   @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+
+  @@unique([menuItemId, locale])
+}
+
+model OptionGroup {
+  id            String              @id @default(cuid())
+  key           String              @unique
+  selectionType OptionSelectionType @default(SINGLE)
+  isRequired    Boolean             @default(false)
+  minSelect     Int                 @default(0)
+  maxSelect     Int                 @default(1)
+  sortOrder     Int                 @default(0)
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  translations OptionGroupTranslation[]
+  options      Option[]
+  menuItems    MenuItemOptionGroup[]
+}
+
+model OptionGroupTranslation {
+  id            String   @id @default(cuid())
+  optionGroupId String
+  locale        String   @db.VarChar(8)
+  name          String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  optionGroup OptionGroup @relation(fields: [optionGroupId], references: [id], onDelete: Cascade)
+
+  @@unique([optionGroupId, locale])
+}
+
+model Option {
+  id            String   @id @default(cuid())
+  optionGroupId String
+  key           String   @db.VarChar(64)
+  priceDelta    Int      @default(0)
+  isDefault     Boolean  @default(false)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  optionGroup  OptionGroup         @relation(fields: [optionGroupId], references: [id], onDelete: Cascade)
+  translations OptionTranslation[]
+
+  @@unique([optionGroupId, key])
+}
+
+model OptionTranslation {
+  id        String   @id @default(cuid())
+  optionId  String
+  locale    String   @db.VarChar(8)
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  option Option @relation(fields: [optionId], references: [id], onDelete: Cascade)
+
+  @@unique([optionId, locale])
+}
+
+model MenuItemOptionGroup {
+  menuItemId    String
+  optionGroupId String
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  menuItem    MenuItem    @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  optionGroup OptionGroup @relation(fields: [optionGroupId], references: [id], onDelete: Cascade)
+
+  @@id([menuItemId, optionGroupId])
+}
+
+model DiningTable {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  seats     Int
+  area      String?
+  qrToken   String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders       Order[]
+  reservations Reservation[]
+  staffCalls   StaffCall[]
+}
+
+model Order {
+  id            String        @id @default(cuid())
+  code          String        @unique
+  type          OrderType
+  status        OrderStatus   @default(PENDING)
+  userId        String?
+  tableId       String?
+  customerName  String?
+  phone         String?
+  address       String?       @db.VarChar(300)
+  note          String?       @db.Text
+  scheduledFor  DateTime?
+  subtotal      Int
+  deliveryFee   Int           @default(0)
+  total         Int
+  paymentMethod PaymentMethod
+  paymentStatus PaymentStatus @default(UNPAID)
+  trackingToken String        @unique @db.VarChar(64)
+  locale        String        @default("vi") @db.VarChar(8)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  user          User?                @relation(fields: [userId], references: [id], onDelete: SetNull)
+  table         DiningTable?         @relation(fields: [tableId], references: [id], onDelete: SetNull)
+  items         OrderItem[]
+  statusHistory OrderStatusHistory[]
+  payments      Payment[]
+
+  @@index([status, createdAt])
+  @@index([tableId])
+}
+
+model OrderItem {
+  id              String   @id @default(cuid())
+  orderId         String
+  menuItemId      String?
+  nameSnapshot    String
+  unitPrice       Int
+  quantity        Int
+  optionsSnapshot Json
+  note            String?  @db.VarChar(300)
+  lineTotal       Int
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  order    Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItem MenuItem? @relation(fields: [menuItemId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+}
+
+model OrderStatusHistory {
+  id              String       @id @default(cuid())
+  orderId         String
+  fromStatus      OrderStatus?
+  toStatus        OrderStatus
+  changedByUserId String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  order     Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  changedBy User? @relation(fields: [changedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([orderId, createdAt])
+}
+
+model Payment {
+  id          String        @id @default(cuid())
+  orderId     String
+  method      PaymentMethod
+  amount      Int
+  status      PaymentStatus
+  providerRef String?       @db.VarChar(120)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}
+
+model Reservation {
+  id          String            @id @default(cuid())
+  code        String            @unique
+  userId      String?
+  name        String
+  phone       String
+  email       String?
+  partySize   Int
+  startAt     DateTime
+  durationMin Int               @default(90)
+  tableId     String?
+  status      ReservationStatus @default(PENDING)
+  note        String?           @db.Text
+  cancelToken String            @unique @db.VarChar(64)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  user  User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  table DiningTable? @relation(fields: [tableId], references: [id], onDelete: SetNull)
+
+  @@index([startAt])
+  @@index([tableId, startAt])
+}
+
+model StaffCall {
+  id               String    @id @default(cuid())
+  tableId          String
+  resolvedAt       DateTime?
+  resolvedByUserId String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  table      DiningTable @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  resolvedBy User?       @relation(fields: [resolvedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([tableId, createdAt])
+}
+
+model Setting {
+  key       String   @id @db.VarChar(64)
+  value     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

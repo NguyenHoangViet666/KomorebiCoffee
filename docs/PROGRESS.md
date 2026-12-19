@@ -6,9 +6,9 @@
 
 | Milestone | Trạng thái | Ghi chú |
 |---|---|---|
-| **M0** — Monorepo, Docker, Tooling, CI | ✅ Hoàn thành | Monorepo npm workspaces, Docker Compose, Tailwind design tokens, ESLint/Prettier, CI, `/api/health` trả `ok`, lint/typecheck/test/build pass |
-| **M1** — Prisma schema, migration, seed, auth | 🔄 Sắp bắt đầu | |
-| **M2** — Design system, Home, Menu, i18n 7 ngôn ngữ | ⏳ Chưa làm | |
+| **M0** — Monorepo, Docker, Tooling, CI | ✅ Hoàn thành | Commit `092012b` |
+| **M1** — Prisma schema, migration, seed, auth | ✅ Hoàn thành | 16 bảng Prisma + migration `init`, seed idempotent 42 món × 7 ngôn ngữ + 2.775 đơn (90 ngày) + 33 ảnh warm-graded `sharp`, auth JWT cookie + RBAC + fallback dịch, test pass |
+| **M2** — Design system, Home, Menu, i18n 7 ngôn ngữ | 🔄 Đang thực hiện | |
 | **M3** — Cart, Checkout, Thanh toán demo, Tracking realtime | ⏳ Chưa làm | |
 | **M4** — Admin layout, Kanban realtime, Menu CRUD | ⏳ Chưa làm | |
 | **M5** — Bàn, QR, Dine-in, Gọi nhân viên, In QR | ⏳ Chưa làm | |
@@ -17,14 +17,17 @@
 | **M8** — Tài khoản khách, nhân viên, cài đặt quán | ⏳ Chưa làm | |
 | **M9** — Đánh bóng UI toàn site, responsive 6 độ rộng, README | ⏳ Chưa làm | |
 
-## Chi tiết M0 (Đã xong)
-- Khởi tạo git (`main`), monorepo `packages/shared`, `apps/api`, `apps/web`.
-- Cấu hình ESLint v9 flat config + Prettier + TypeScript `strict` toàn bộ workspace.
-- Cấu hình Tailwind CSS + CSS variables đầy đủ theo mục 7.2 (`paper`, `surface`, `ink`, `ink-muted`, `line`, `accent`, `accent-soft`, `danger`, typography `display-xl` → `caption`, grain overlay, `@fontsource`).
-- `docker-compose.yml` chuẩn mục 12 (`mysql:8.4` 512m, `api` 384m, `web` 384m, `adminer` profile `tools`), kiểm tra cú pháp qua `docker compose config --quiet`.
-- GitHub Actions CI `.github/workflows/ci.yml` có MySQL 8.4 service container.
-- Xác minh trực tiếp `http://localhost:4000/api/health` và `http://localhost:5173/api/health` đều trả `{"status":"ok"}`.
+## Chi tiết M1 (Đã xong)
+- **Prisma Schema & Migration (`20261219143705_init`):** Đầy đủ các bảng theo mục 8 (`User`, `Category`, `CategoryTranslation`, `MenuItem`, `MenuItemTranslation`, `OptionGroup`, `OptionGroupTranslation`, `Option`, `OptionTranslation`, `MenuItemOptionGroup`, `DiningTable`, `Order`, `OrderItem`, `OrderStatusHistory`, `Payment`, `Reservation`, `StaffCall`, `Setting`) kèm đầy đủ index (`Order(status, createdAt)`, `Order(tableId)`, `Reservation(startAt)`, `Reservation(tableId, startAt)`).
+- **Seed Idempotent (`npm run db:seed`):**
+  - 4 tài khoản mẫu (`ADMIN`, `STAFF`, 2 `CUSTOMER`), bcrypt cost 10.
+  - 7 danh mục, 5 nhóm tuỳ chọn (Size, Đá, Đường, Sữa, Topping), **42 món** đầy đủ tên và mô tả ở **7 ngôn ngữ** (`vi`, `en`, `ja`, `zh`, `ko`, `de`, `ru`).
+  - 33 ảnh editorial & sản phẩm từ Unsplash được xử lý đồng tông màu ấm/trầm bằng `sharp` lưu tại `/uploads/seed/*.webp` (có fallback SVG trung tính nếu offline), ghi nguồn đầy đủ trong `docs/CREDITS.md`.
+  - 12 bàn (`T01`–`T12`), 2.770 đơn lịch sử 90 ngày (PRNG cố định, đông cuối tuần, cao điểm 7–9h & 14–16h) + 5 đơn mẫu hôm nay + 6 đặt bàn sắp tới + 1 lượt gọi nhân viên mẫu.
+  - Đã kiểm chứng chạy lại `npm run db:seed` lần 2 không tạo trùng.
+- **Auth & Public API:** `POST /api/auth/register|login|logout`, `GET|PATCH /api/auth/me` (JWT `httpOnly` cookie, `sameSite=lax`, không bao giờ trả `passwordHash`), rate limit auth, phân quyền `STAFF`/`ADMIN`, Socket.IO tự xác thực cookie cho room `admin`, `GET /api/settings/public`, `GET /api/menu?lang=`, `GET /api/menu/items/:slug?lang=`.
+- **Kiểm thử:** `npm run lint`, `npm run typecheck`, `npm test` (tổng 10 test trên 3 workspace, chạy DB test riêng `komorebi_test`) pass 100%.
 
-## Ghi chú & hạn chế môi trường hiện tại
-- `gh` CLI chưa được cài trên máy hiện tại → thực hiện commit local đầy đủ theo Conventional Commits (người dùng có thể tạo repo GitHub và `git remote add origin ... && git push -u origin main`).
-- Docker Desktop WSL2 gặp giới hạn virtual commit RAM (`errno=1450`, máy chỉ còn ~1.38 GB commit trống) nên trong phiên tự động này sử dụng `mysqld` cô lập tại cổng `3307` (`127.0.0.1:3307`) để chạy migration/seed/test thực tế. `docker-compose.yml` đã cấu hình đúng chuẩn mục 12 và được xác thực cú pháp.
+## Ghi chú môi trường
+- `gh` CLI chưa cài → commit local theo Conventional Commits.
+- Do RAM commit trống trên máy hiện tại thấp (~1.38 GB), phiên tự động dùng `mysqld` cô lập tại `127.0.0.1:3307`; `docker-compose.yml` vẫn giữ đúng chuẩn mục 12 (`mysql:8.4`, cổng `3306`).
