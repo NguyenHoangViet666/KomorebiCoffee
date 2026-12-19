@@ -6,6 +6,7 @@ import { requireRole } from '../middleware/auth.js';
 import { adminOrdersRouter } from './admin-orders.js';
 import { adminMenuRouter } from './admin-menu.js';
 import { adminTablesRouter } from './admin-tables.js';
+import { adminReservationsRouter } from './admin-reservations.js';
 
 export const adminRouter = Router();
 
@@ -15,6 +16,7 @@ adminRouter.use(requireRole('STAFF', 'ADMIN'));
 adminRouter.use(adminOrdersRouter);
 adminRouter.use(adminMenuRouter);
 adminRouter.use(adminTablesRouter);
+adminRouter.use(adminReservationsRouter);
 
 adminRouter.get('/settings', requireRole('ADMIN'), async (_req, res, next) => {
   try {

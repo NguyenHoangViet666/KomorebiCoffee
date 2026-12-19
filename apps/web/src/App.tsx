@@ -12,6 +12,8 @@ import { CartPage } from '@/pages/CartPage';
 import { CheckoutPage } from '@/pages/CheckoutPage';
 import { OrderTrackingPage } from '@/pages/OrderTrackingPage';
 import { TableDineInPage } from '@/pages/TableDineInPage';
+import { ReservationsPage } from '@/pages/ReservationsPage';
+import { ReservationConfirmPage } from '@/pages/ReservationConfirmPage';
 import { StyleguidePage } from '@/pages/StyleguidePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { AdminLayout } from '@/components/admin/AdminLayout';
@@ -21,6 +23,7 @@ import { AdminOrdersPage } from '@/pages/admin/AdminOrdersPage';
 import { AdminMenuPage } from '@/pages/admin/AdminMenuPage';
 import { AdminTablesPage } from '@/pages/admin/AdminTablesPage';
 import { AdminTablesPrintPage } from '@/pages/admin/AdminTablesPrintPage';
+import { AdminReservationsPage } from '@/pages/admin/AdminReservationsPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -91,6 +94,22 @@ export function App() {
                 }
               />
               <Route
+                path="/reservations"
+                element={
+                  <StorefrontLayout>
+                    <ReservationsPage />
+                  </StorefrontLayout>
+                }
+              />
+              <Route
+                path="/reservations/:code"
+                element={
+                  <StorefrontLayout>
+                    <ReservationConfirmPage />
+                  </StorefrontLayout>
+                }
+              />
+              <Route
                 path="/styleguide"
                 element={
                   <StorefrontLayout>
@@ -138,6 +157,14 @@ export function App() {
                 element={
                   <AdminLayout>
                     <AdminTablesPrintPage />
+                  </AdminLayout>
+                }
+              />
+              <Route
+                path="/admin/reservations"
+                element={
+                  <AdminLayout>
+                    <AdminReservationsPage />
                   </AdminLayout>
                 }
               />
