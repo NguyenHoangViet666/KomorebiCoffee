@@ -11,6 +11,7 @@ import { publicRouter } from './routes/public.js';
 import { ordersRouter } from './routes/orders.js';
 import { tablesRouter } from './routes/tables.js';
 import { reservationsRouter } from './routes/reservations.js';
+import { meRouter } from './routes/me.js';
 import { adminRouter } from './routes/admin.js';
 
 export function createApp() {
@@ -50,6 +51,7 @@ export function createApp() {
   app.use(attachUser);
 
   app.use('/api/auth', authRouter);
+  app.use('/api/me', meRouter);
   app.use('/api', publicRouter);
   app.use('/api', ordersRouter);
   app.use('/api', tablesRouter);

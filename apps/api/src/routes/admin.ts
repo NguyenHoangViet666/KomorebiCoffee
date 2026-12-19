@@ -8,6 +8,7 @@ import { adminMenuRouter } from './admin-menu.js';
 import { adminTablesRouter } from './admin-tables.js';
 import { adminReservationsRouter } from './admin-reservations.js';
 import { adminStatsRouter } from './admin-stats.js';
+import { adminStaffRouter } from './admin-staff.js';
 
 export const adminRouter = Router();
 
@@ -19,6 +20,7 @@ adminRouter.use(adminMenuRouter);
 adminRouter.use(adminTablesRouter);
 adminRouter.use(adminReservationsRouter);
 adminRouter.use(adminStatsRouter);
+adminRouter.use(adminStaffRouter);
 
 adminRouter.get('/settings', requireRole('ADMIN'), async (_req, res, next) => {
   try {

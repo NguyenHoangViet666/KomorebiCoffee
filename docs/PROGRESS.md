@@ -13,9 +13,20 @@
 | **M4** — Admin layout, Kanban realtime, Menu CRUD | ✅ Hoàn thành | Commit `79cbe26` |
 | **M5** — Bàn, QR, Dine-in, Gọi nhân viên, In QR | ✅ Hoàn thành | Commit `f51a7fc` |
 | **M6** — Đặt bàn (khách + admin) | ✅ Hoàn thành | Commit `09be140` |
-| **M7** — Thống kê & xuất CSV | ✅ Hoàn thành | API thống kê chỉ tính `COMPLETED` + chặn `STAFF` (403), xuất CSV UTF-8 BOM, biểu đồ Recharts tự style editorial + top 10 + heatmap giờ cao điểm, 21 tests pass |
-| **M8** — Tài khoản khách, nhân viên, cài đặt quán | 🔄 Đang thực hiện | |
-| **M9** — Đánh bóng UI toàn site, responsive 6 độ rộng, README | ⏳ Chưa làm | |
+| **M7** — Thống kê & xuất CSV | ✅ Hoàn thành | Commit `5a29e80` |
+| **M8** — Tài khoản khách, nhân viên, cài đặt quán | ✅ Hoàn thành | Tài khoản `/account` + `/api/me/*`, quản lý nhân viên `/admin/staff` (★), cài đặt quán `/admin/settings` (★), code-split `/admin/*`, 23 tests pass |
+| **M9** — Đánh bóng UI toàn site, responsive 6 độ rộng, README | 🔄 Đang thực hiện | |
+
+## Chi tiết M8 (Đã xong)
+- **Tài khoản khách hàng (`/account/login`, `/account/register`, `/account`):**
+  - API `GET /api/me/orders` và `GET /api/me/reservations` (trả về lịch sử đơn có link tracking và lịch sử đặt bàn theo tài khoản).
+  - Giao diện cập nhật hồ sơ (`PATCH /api/auth/me`), đổi mật khẩu, xem lịch sử đơn & đặt bàn, đăng xuất.
+- **Quản lý nhân viên (`/admin/staff`, chỉ `ADMIN` ★):**
+  - API `GET /api/admin/staff`, `POST /api/admin/staff`, `PATCH /api/admin/staff/:id` (đổi vai trò `ADMIN`/`STAFF`, khoá/mở tài khoản, chặn tự khoá hoặc tự hạ quyền chính mình).
+- **Cài đặt quán (`/admin/settings`, chỉ `ADMIN` ★):**
+  - Sửa tên quán, địa chỉ, số điện thoại, giờ mở cửa 7 ngày trong tuần (`Asia/Ho_Chi_Minh`), phí giao hàng, ngưỡng miễn phí giao hàng, và công tắc `forceOpen` (luôn mở khi demo).
+- **Tối ưu bundle:** Code-split toàn bộ các trang `/admin/*` bằng `React.lazy` + `Suspense` để tách Recharts & `@dnd-kit` khỏi bundle khách hàng.
+- **Kiểm thử:** `staff-and-me.test.ts` xác nhận `STAFF` bị chặn 403 trên `/api/admin/staff`, `ADMIN` tạo/khoá nhân viên và customer đọc lịch sử `/api/me/*`; tổng 23/23 tests pass.
 
 ## Chi tiết M7 (Đã xong)
 - **Stats API (`admin-stats.ts`, chỉ `ADMIN` ★):**
