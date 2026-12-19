@@ -8,6 +8,9 @@ import { StorefrontLayout } from '@/components/layout/StorefrontLayout';
 import { ToastViewport } from '@/components/ui/EditorialPrimitives';
 import { HomePage } from '@/pages/HomePage';
 import { MenuPage } from '@/pages/MenuPage';
+import { CartPage } from '@/pages/CartPage';
+import { CheckoutPage } from '@/pages/CheckoutPage';
+import { OrderTrackingPage } from '@/pages/OrderTrackingPage';
 import { StyleguidePage } from '@/pages/StyleguidePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
@@ -44,6 +47,30 @@ export function App() {
                 element={
                   <StorefrontLayout>
                     <MenuPage />
+                  </StorefrontLayout>
+                }
+              />
+              <Route
+                path="/cart"
+                element={
+                  <StorefrontLayout>
+                    <CartPage />
+                  </StorefrontLayout>
+                }
+              />
+              <Route
+                path="/checkout"
+                element={
+                  <StorefrontLayout>
+                    <CheckoutPage />
+                  </StorefrontLayout>
+                }
+              />
+              <Route
+                path="/orders/track/:trackingToken"
+                element={
+                  <StorefrontLayout>
+                    <OrderTrackingPage />
                   </StorefrontLayout>
                 }
               />

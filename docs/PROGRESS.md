@@ -8,25 +8,20 @@
 |---|---|---|
 | **M0** — Monorepo, Docker, Tooling, CI | ✅ Hoàn thành | Commit `092012b` |
 | **M1** — Prisma schema, migration, seed, auth | ✅ Hoàn thành | Commit `8dfc943` |
-| **M2** — Design system, Home, Menu, i18n 7 ngôn ngữ | ✅ Hoàn thành | Design system editorial, WebGL shader nắng xuyên lá, Preloader kanji, Home storytelling, Menu Lưới ⇄ Danh sách giấy, chi tiết món shared-element/bottom sheet, 7 ngôn ngữ + lazy CJK font, đã chụp màn hình kiểm duyệt và sửa 4 điểm UI |
-| **M3** — Cart, Checkout, Thanh toán demo, Tracking realtime | 🔄 Đang thực hiện | |
-| **M4** — Admin layout, Kanban realtime, Menu CRUD | ⏳ Chưa làm | |
+| **M2** — Design system, Home, Menu, i18n 7 ngôn ngữ | ✅ Hoàn thành | Commit `7be764a` |
+| **M3** — Cart, Checkout, Thanh toán demo, Tracking realtime | ✅ Hoàn thành | Server-side pricing + snapshot, mã đơn `KMB-YYMMDD-NNN`, thanh toán demo thẻ test/QR/tiền mặt, tracking realtime Socket.IO + huỷ đơn có xác nhận, 17 tests pass |
+| **M4** — Admin layout, Kanban realtime, Menu CRUD | 🔄 Đang thực hiện | |
 | **M5** — Bàn, QR, Dine-in, Gọi nhân viên, In QR | ⏳ Chưa làm | |
 | **M6** — Đặt bàn (khách + admin) | ⏳ Chưa làm | |
 | **M7** — Thống kê & xuất CSV | ⏳ Chưa làm | |
 | **M8** — Tài khoản khách, nhân viên, cài đặt quán | ⏳ Chưa làm | |
 | **M9** — Đánh bóng UI toàn site, responsive 6 độ rộng, README | ⏳ Chưa làm | |
 
-## Chi tiết M2 (Đã xong)
-- **Design System & `/styleguide`:** Đầy đủ design token mục 7.2, `motion.ts`, `sound.ts` (Web Audio API tự tổng hợp âm thanh tách/chuông gió/chuông đồng/báo đơn), `EditorialPrimitives`, line-art SVG tự vẽ cho Empty/Error/404.
-- **Preloader & Hero:** Preloader lần đầu mỗi phiên (`sessionStorage`) vẽ nét SVG `stroke-dashoffset` chữ "木漏れ日" kèm bộ đếm `000 → 100` theo tiến độ font + ảnh hero, click/nhấn phím bỏ qua; Hero bất đối xứng với WebGL shader (`ogl`, lazy-load 4.9 kB) bóng nắng xuyên lá phản ứng chuột, chữ `Komorebi` SplitText, parallax ảnh đôi.
-- **Trang chủ Editorial:** Khối món nổi bật bất đối xứng (`No. 01 / 04`), Marquee phản ứng vận tốc cuộn Lenis, `BeanToCupStory` scroll-pinned 4 chương (`01 — 04`), câu chuyện quán + pull quote, giờ mở cửa + OpenStreetMap iframe.
-- **Trang Thực đơn `/menu`:** 42 món đủ 7 ngôn ngữ, tìm kiếm + 5 bộ lọc tag, thanh danh mục dính có scroll spy, chuyển đổi Lưới ⇄ Thực đơn giấy (có ảnh preview theo con trỏ trên desktop) bằng Motion layout animation, chi tiết món shared-element `layoutId` (modal trên desktop, bottom sheet kéo thả trên mobile), món bay vào giỏ, optimistic UI + toast hoàn tác 5s.
-- **Đa ngôn ngữ 7 ngôn ngữ (`vi`, `en`, `ja`, `zh`, `ko`, `de`, `ru`):** Đã kiểm chứng 100% key parity bằng Vitest; lazy-load font CJK (`@fontsource/noto-sans-jp|sc|kr`, `noto-serif-sc|kr`) chỉ khi ngôn ngữ tương ứng được chọn.
-- **Kiểm tra trực quan (mục 7.8):** Chụp ảnh kiểm duyệt trực tiếp trên desktop & mobile 390px:
-  - 42/42 ảnh menu tải sạch, không lỗi console, không tràn ngang ở 390px & 1440px, chuyển sang tiếng Nhật (`日本語`) mượt không vỡ font hay lọt key thô.
-  - Đã phát hiện và khắc phục ngay 4 điểm: thay ảnh hero tránh chữ in sẵn trên bảng hiệu quán, sửa lưới ảnh đôi hero không bị rớt dòng, tăng độ sáng giấy washi cho shader nắng xuyên lá, ẩn thanh cuộn ngang mặc định của thanh danh mục & cân đối toggle Lưới ⇄ Danh sách trên mobile.
-
-## Ghi chú môi trường
-- `gh` CLI chưa cài → commit local theo Conventional Commits.
-- Đang chạy `mysqld` cô lập tại `127.0.0.1:3307`; `docker-compose.yml` giữ nguyên chuẩn mục 12.
+## Chi tiết M3 (Đã xong)
+- **Orders & Payments API (`apps/api/src/routes/orders.ts`):**
+  - `POST /api/orders`: tự tính lại toàn bộ giá từ DB (không tin giá client), snapshot tên món/tuỳ chọn theo ngôn ngữ đơn, kiểm tra giờ mở cửa (`isShopOpenNow`), tự động áp phí giao hàng 15.000 ₫ và miễn phí từ 200.000 ₫, sinh mã `KMB-YYMMDD-NNN` + `trackingToken` 32 ký tự, phát `order:created` qua Socket.IO.
+  - `GET /api/orders/track/:trackingToken`, `POST /api/orders/track/:trackingToken/cancel` (chỉ khi `PENDING`).
+  - `POST /api/payments/:orderId/mock`: hỗ trợ `MOCK_CARD` (chỉ nhận `4242 4242 4242 4242` thành công và `4000 0000 0000 0002` thất bại, chỉ lưu 4 số cuối vào `providerRef`), `MOCK_EWALLET` (`KOMOREBI-DEMO-<orderCode>`), `CASH`. Thất bại giữ đơn `PENDING` + `FAILED` để thử lại.
+  - `PATCH /api/admin/orders/:id/status` + `mark-paid`: kiểm tra luồng chuyển trạng thái hợp lệ và ghi `OrderStatusHistory`.
+- **Storefront M3:** `/cart`, `/checkout` (validate inline SĐT VN, hẹn giờ bước 15 phút, nhãn *"Chế độ demo — không trừ tiền thật"*, QR ví điện tử + mô phỏng 2 giây, retry khi thẻ lỗi), `/orders/track/:trackingToken` (timeline realtime Socket.IO + tự đồng bộ khi kết nối lại, hộp thoại xác nhận huỷ đơn).
+- **Kiểm thử:** 17 tests pass (shared 4, api 8 gồm pricing/delivery/mock-card/state-machine, web 5 gồm cart/i18n/checkout inline validation).
