@@ -30,6 +30,7 @@ export interface AdminTableDto {
   qrToken: string;
   isActive: boolean;
   qrUrl: string;
+  qrDataUrl?: string;
   activeOrderCount: number;
 }
 
@@ -172,7 +173,10 @@ export function AdminTablesPage() {
               <div className="flex gap-4">
                 <div className="w-24 h-24 border border-line bg-paper p-1 shrink-0">
                   <img
-                    src={`/api/admin/tables/${tbl.id}/qr.png?v=${qrVersion}-${tbl.qrToken.slice(-4)}`}
+                    src={
+                      tbl.qrDataUrl ??
+                      `/api/admin/tables/${tbl.id}/qr.png?v=${qrVersion}-${tbl.qrToken.slice(-4)}`
+                    }
                     alt={`QR ${tbl.code}`}
                     className="w-full h-full object-contain"
                   />

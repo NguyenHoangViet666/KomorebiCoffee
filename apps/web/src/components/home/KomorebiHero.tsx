@@ -118,7 +118,7 @@ export function KomorebiHero({ settings, introDone }: KomorebiHeroProps) {
   return (
     <section
       ref={rootRef}
-      className="relative overflow-hidden border-b border-line bg-paper pt-8 pb-16 md:pt-14 md:pb-24"
+      className="relative overflow-hidden border-b border-line bg-paper pt-6 pb-12 md:pt-9 md:pb-16"
     >
       {/* Komorebi dappled sunlight WebGL shader layer */}
       <Suspense fallback={null}>
@@ -127,7 +127,7 @@ export function KomorebiHero({ settings, introDone }: KomorebiHeroProps) {
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 md:px-10">
         {/* Top magazine masthead rail */}
-        <div className="hero-meta-stagger flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+        <div className="hero-meta-stagger flex flex-wrap items-center justify-between gap-4 border-b border-line pb-3.5">
           <span className="font-mono text-caption uppercase tracking-[0.2em] text-ink-muted">
             {t('home.issueLabel')}
           </span>
@@ -148,7 +148,7 @@ export function KomorebiHero({ settings, introDone }: KomorebiHeroProps) {
         </div>
 
         {/* Monumental editorial title row with broken-grid vertical kanji */}
-        <div className="mt-8 md:mt-12 grid grid-cols-4 md:grid-cols-12 gap-6 items-start">
+        <div className="mt-6 md:mt-8 grid grid-cols-4 md:grid-cols-12 gap-6 items-start">
           <div className="col-span-4 md:col-span-10 overflow-hidden">
             <h1
               ref={titleRef}
@@ -157,7 +157,7 @@ export function KomorebiHero({ settings, introDone }: KomorebiHeroProps) {
               Komorebi
             </h1>
           </div>
-          <div className="hidden md:flex md:col-span-2 justify-end pt-3">
+          <div className="hidden md:flex md:col-span-2 justify-end pt-2">
             <span
               aria-hidden="true"
               className="hero-meta-stagger writing-vertical font-display text-3xl lg:text-4xl tracking-[0.38em] text-accent/80"
@@ -168,9 +168,9 @@ export function KomorebiHero({ settings, introDone }: KomorebiHeroProps) {
         </div>
 
         {/* Asymmetric broken-grid photography + manifesto + CTAs */}
-        <div className="mt-10 md:mt-14 grid grid-cols-4 md:grid-cols-12 gap-6 md:gap-8 items-end">
+        <div className="mt-6 md:mt-9 grid grid-cols-4 md:grid-cols-12 gap-6 md:gap-8 items-end">
           {/* Left editorial column: tagline & CTAs */}
-          <div className="col-span-4 md:col-span-4 space-y-7 md:pb-6 order-2 md:order-1">
+          <div className="col-span-4 md:col-span-4 space-y-5 md:pb-4 order-2 md:order-1">
             <p className="hero-meta-stagger text-base md:text-lg text-ink leading-[1.7] max-w-sm">
               {t('brand.tagline')}
             </p>

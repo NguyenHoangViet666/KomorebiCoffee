@@ -297,14 +297,26 @@ export function HomePage({ introDone }: { introDone: boolean }) {
               </div>
             </div>
 
-            {/* Embedded OpenStreetMap iframe (no API key needed) */}
-            <div className="col-span-4 md:col-span-7">
-              <div className="border border-line bg-paper overflow-hidden aspect-[16/11]">
+            {/* Embedded OpenStreetMap iframe strictly clipped inside editorial map frame (no API key needed) */}
+            <div className="col-span-4 md:col-span-7 min-w-0">
+              <div className="relative isolate border border-line bg-paper overflow-hidden aspect-[16/11]">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-paper"
+                >
+                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+                    10.7772° N · 106.7009° E
+                  </p>
+                  <p className="mt-2 font-display text-2xl text-ink">Komorebi Coffee Saigon</p>
+                  <p className="mt-1 text-xs text-ink-muted">
+                    {settings?.address ?? '42 Lý Tự Trọng, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh'}
+                  </p>
+                </div>
                 <iframe
                   title="Komorebi Coffee Saigon Map"
                   src="https://www.openstreetmap.org/export/embed.html?bbox=106.6960%2C10.7735%2C106.7060%2C10.7810&layer=mapnik&marker=10.7772%2C106.7009"
                   loading="lazy"
-                  className="w-full h-full grayscale-[45%] contrast-[96%] sepia-[12%]"
+                  className="relative z-10 block w-full h-full border-0"
                 />
               </div>
               <FigureCaption

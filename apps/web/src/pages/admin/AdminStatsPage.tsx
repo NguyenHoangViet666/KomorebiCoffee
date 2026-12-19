@@ -140,30 +140,33 @@ export function AdminStatsPage() {
         <>
           {/* Monumental Mincho KPI Strip */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="border border-line bg-surface p-6">
+            <div className="min-w-0 overflow-hidden border border-line bg-surface p-6">
               <p className="font-mono text-caption uppercase tracking-[0.18em] text-ink-muted">
                 {t('admin:stats.revenueTotal')}
               </p>
-              <p className="mt-4 font-display text-4xl lg:text-5xl text-accent">
+              <p className="mt-4 font-display text-2xl lg:text-3xl xl:text-[2.15rem] leading-tight text-accent whitespace-nowrap">
                 <CountUpNumber
                   value={data.summary.totalRevenue}
                   formatter={(v) => formatVnd(v, locale)}
                 />
               </p>
             </div>
-            <div className="border border-line bg-surface p-6">
+            <div className="min-w-0 overflow-hidden border border-line bg-surface p-6">
               <p className="font-mono text-caption uppercase tracking-[0.18em] text-ink-muted">
                 {t('admin:stats.completedOrders')}
               </p>
-              <p className="mt-4 font-display text-4xl lg:text-5xl text-ink">
-                <CountUpNumber value={data.summary.completedOrders} />
+              <p className="mt-4 font-display text-2xl lg:text-3xl xl:text-[2.15rem] leading-tight text-ink whitespace-nowrap">
+                <CountUpNumber
+                  value={data.summary.completedOrders}
+                  formatter={(v) => new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : locale).format(v)}
+                />
               </p>
             </div>
-            <div className="border border-line bg-surface p-6">
+            <div className="min-w-0 overflow-hidden border border-line bg-surface p-6">
               <p className="font-mono text-caption uppercase tracking-[0.18em] text-ink-muted">
                 {t('admin:stats.avgOrderValue')}
               </p>
-              <p className="mt-4 font-display text-4xl lg:text-5xl text-ink">
+              <p className="mt-4 font-display text-2xl lg:text-3xl xl:text-[2.15rem] leading-tight text-ink whitespace-nowrap">
                 <CountUpNumber
                   value={data.summary.averageOrderValue}
                   formatter={(v) => formatVnd(v, locale)}

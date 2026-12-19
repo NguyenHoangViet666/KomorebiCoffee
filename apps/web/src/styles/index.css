@@ -55,7 +55,7 @@
     margin: 0;
     background-color: var(--color-paper);
     color: var(--color-ink);
-    overflow-x: hidden;
+    overflow-x: clip;
     position: relative;
   }
 

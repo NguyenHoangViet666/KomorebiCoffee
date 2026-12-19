@@ -80,11 +80,9 @@ export function BeanToCupStory() {
           stInstance = ScrollTrigger.create({
             trigger: sectionRef.current,
             start: 'top top',
-            end: '+=1800',
-            pin: true,
-            pinSpacing: true,
-            anticipatePin: 1,
-            scrub: 0.4,
+            end: 'bottom bottom',
+            invalidateOnRefresh: true,
+            scrub: 0.2,
             onUpdate: (self) => {
               const idx = Math.min(3, Math.floor(self.progress * 4));
               setActiveIndex(idx);
@@ -105,11 +103,31 @@ export function BeanToCupStory() {
 
   const active = chapters[activeIndex] ?? chapters[0]!;
 
+  const jumpToChapter = (idx: number) => {
+    setActiveIndex(idx);
+    if (typeof window !== 'undefined' && window.innerWidth >= 1024 && sectionRef.current && !reduced) {
+      const rect = sectionRef.current.getBoundingClientRect();
+      const sectionTop = rect.top + window.scrollY;
+      const scrollable = Math.max(0, sectionRef.current.offsetHeight - window.innerHeight);
+      const targetY = sectionTop + (scrollable * (idx + 0.15)) / chapters.length;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section ref={sectionRef} className="bg-paper border-y border-line py-20 lg:py-0">
-      {/* Desktop pinned storytelling layout */}
-      <div className="hidden lg:flex min-h-screen max-w-[1440px] mx-auto px-10 flex-col justify-center">
-        <EditorialIndex label={t('home.storyIndex')} className="mb-10" />
+    <section
+      ref={sectionRef}
+      className={`relative bg-paper border-y border-line py-20 lg:py-0 ${
+        reduced ? '' : 'lg:h-[260vh]'
+      }`}
+    >
+      {/* Desktop sticky storytelling layout — avoids DOM pin-spacer overlaps */}
+      <div
+        className={`hidden lg:flex max-w-[1440px] mx-auto px-10 flex-col justify-center ${
+          reduced ? 'min-h-[680px] py-16' : 'sticky top-16 h-[calc(100vh-4rem)]'
+        }`}
+      >
+        <EditorialIndex label={t('home.storyIndex')} className="mb-8" />
 
         <div className="grid grid-cols-12 gap-12 items-center">
           {/* Left 5 cols: Chapter progress rail + active chapter text */}
@@ -125,7 +143,7 @@ export function BeanToCupStory() {
               <span className="text-ink-muted">04</span>
             </div>
 
-            <div className="min-h-[220px] flex flex-col justify-center">
+            <div className="min-h-[200px] flex flex-col justify-center">
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-3">
                 {active.meta}
               </p>
@@ -139,7 +157,7 @@ export function BeanToCupStory() {
                 <button
                   key={ch.num}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => jumpToChapter(idx)}
                   className={`text-left py-2 border-t-2 transition-colors ${
                     idx === activeIndex
                       ? 'border-accent text-ink'
@@ -155,7 +173,7 @@ export function BeanToCupStory() {
 
           {/* Right 7 cols: Cross-fading layered editorial plates */}
           <div className="col-span-7 flex justify-end">
-            <div className="relative w-full max-w-[560px] aspect-[3/4] border border-line bg-line/30 overflow-hidden">
+            <div className="relative w-full max-w-[480px] aspect-[3/4] max-h-[70vh] border border-line bg-line/30 overflow-hidden">
               {chapters.map((ch, idx) => (
                 <img
                   key={ch.num}

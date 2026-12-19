@@ -11,9 +11,13 @@ export function LenisProvider({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const reduced = useReducedMotionPref();
   const velocityRef = useRef(0);
+  const lenisRef = useRef<{ scrollTo: (target: number, opts?: { immediate?: boolean }) => void } | null>(
+    null,
+  );
   const isAdmin = pathname.startsWith('/admin');
 
   useEffect(() => {
+    lenisRef.current?.scrollTo(0, { immediate: true });
     window.scrollTo(0, 0);
   }, [pathname]);
 
@@ -43,6 +47,7 @@ export function LenisProvider({ children }: { children: ReactNode }) {
           smoothWheel: true,
           touchMultiplier: 1.4,
         });
+        lenisRef.current = lenis;
 
         lenis.on('scroll', (e: { velocity: number }) => {
           velocityRef.current = e.velocity;
@@ -58,6 +63,7 @@ export function LenisProvider({ children }: { children: ReactNode }) {
         cleanup = () => {
           gsap.ticker.remove(tick);
           lenis.destroy();
+          lenisRef.current = null;
           velocityRef.current = 0;
         };
       } catch {

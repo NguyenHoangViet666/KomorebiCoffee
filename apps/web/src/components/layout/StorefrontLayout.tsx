@@ -109,16 +109,45 @@ export function StorefrontLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-paper text-ink flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:bg-ink focus:text-paper focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.16em]"
+      >
+        Skip to content
+      </a>
       <Header />
       <FullscreenMenu />
       <CartDrawer />
       <FlyToCartOverlay />
 
+      {/* Thin editorial ink transition hairline & subtle washi veil on route change */}
+      {!reduced && (
+        <>
+          <motion.div
+            key={`bar-${pathname}`}
+            aria-hidden="true"
+            initial={{ scaleX: 0, opacity: 1 }}
+            animate={{ scaleX: 1, opacity: 0 }}
+            transition={{ duration: 0.65, ease: MOTION.ease.expo }}
+            className="fixed top-0 inset-x-0 h-[2px] bg-accent origin-left z-[90] pointer-events-none"
+          />
+          <motion.div
+            key={`veil-${pathname}`}
+            aria-hidden="true"
+            initial={{ opacity: 0.42 }}
+            animate={{ opacity: 0 }}
+            transition={{ duration: 0.45, ease: MOTION.ease.expo }}
+            className="fixed inset-0 bg-paper z-[89] pointer-events-none"
+          />
+        </>
+      )}
+
       <motion.main
+        id="main-content"
         key={pathname}
-        initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduced ? 0.18 : 0.45, ease: MOTION.ease.expo }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: reduced ? 0.16 : 0.4, ease: MOTION.ease.expo }}
         className="flex-1 pt-16"
       >
         {children}

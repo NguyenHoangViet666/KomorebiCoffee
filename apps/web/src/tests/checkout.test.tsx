@@ -62,7 +62,7 @@ describe('CheckoutPage inline validation', () => {
 
     render(
       <QueryClientProvider client={qc}>
-        <MemoryRouter>
+        <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <CheckoutPage />
         </MemoryRouter>
       </QueryClientProvider>,

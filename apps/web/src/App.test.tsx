@@ -39,7 +39,7 @@ describe('i18n 7-language parity & LanguageSwitcher', () => {
   it('switches language via LanguageSwitcher and updates <html lang>', async () => {
     await i18n.changeLanguage('vi');
     const user = userEvent.setup();
-    render(<LanguageSwitcher />);
+    const { unmount } = render(<LanguageSwitcher />);
 
     const jaBtn = screen.getByRole('button', { name: '日本語' });
     await user.click(jaBtn);
@@ -57,6 +57,7 @@ describe('i18n 7-language parity & LanguageSwitcher', () => {
       expect(document.documentElement.lang).toBe('de');
     });
 
+    unmount();
     await i18n.changeLanguage('vi');
   });
 });

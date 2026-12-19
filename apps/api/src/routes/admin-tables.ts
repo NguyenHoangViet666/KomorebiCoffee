@@ -45,20 +45,34 @@ adminTablesRouter.get('/tables', async (_req, res, next) => {
       },
     });
 
-    res.json({
-      tables: tables.map((t) => ({
-        id: t.id,
-        code: t.code,
-        name: t.name,
-        seats: t.seats,
-        area: t.area,
-        qrToken: t.qrToken,
-        isActive: t.isActive,
-        qrUrl: buildQrUrl(t.qrToken),
-        activeOrders: t.orders,
-        activeOrderCount: t.orders.length,
-      })),
-    });
+    const tablesWithQr = await Promise.all(
+      tables.map(async (t) => {
+        const qrUrl = buildQrUrl(t.qrToken);
+        const qrDataUrl = await QRCode.toDataURL(qrUrl, {
+          width: 320,
+          margin: 2,
+          color: {
+            dark: '#1C1C1A',
+            light: '#FAFAF7',
+          },
+        });
+        return {
+          id: t.id,
+          code: t.code,
+          name: t.name,
+          seats: t.seats,
+          area: t.area,
+          qrToken: t.qrToken,
+          isActive: t.isActive,
+          qrUrl,
+          qrDataUrl,
+          activeOrders: t.orders,
+          activeOrderCount: t.orders.length,
+        };
+      }),
+    );
+
+    res.json({ tables: tablesWithQr });
   } catch (err) {
     next(err);
   }
