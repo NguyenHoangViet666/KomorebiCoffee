@@ -9,6 +9,7 @@ import { errorHandler } from './middleware/error.js';
 import { authRouter } from './routes/auth.js';
 import { publicRouter } from './routes/public.js';
 import { ordersRouter } from './routes/orders.js';
+import { tablesRouter } from './routes/tables.js';
 import { adminRouter } from './routes/admin.js';
 
 export function createApp() {
@@ -50,6 +51,7 @@ export function createApp() {
   app.use('/api/auth', authRouter);
   app.use('/api', publicRouter);
   app.use('/api', ordersRouter);
+  app.use('/api', tablesRouter);
   app.use('/api/admin', adminRouter);
 
   app.use('/api/*', (_req, res) => {

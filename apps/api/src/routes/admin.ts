@@ -5,6 +5,7 @@ import { getShopSettings } from '../lib/settings.js';
 import { requireRole } from '../middleware/auth.js';
 import { adminOrdersRouter } from './admin-orders.js';
 import { adminMenuRouter } from './admin-menu.js';
+import { adminTablesRouter } from './admin-tables.js';
 
 export const adminRouter = Router();
 
@@ -13,6 +14,7 @@ adminRouter.use(requireRole('STAFF', 'ADMIN'));
 
 adminRouter.use(adminOrdersRouter);
 adminRouter.use(adminMenuRouter);
+adminRouter.use(adminTablesRouter);
 
 adminRouter.get('/settings', requireRole('ADMIN'), async (_req, res, next) => {
   try {

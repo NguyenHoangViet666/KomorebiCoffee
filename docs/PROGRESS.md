@@ -10,22 +10,15 @@
 | **M1** — Prisma schema, migration, seed, auth | ✅ Hoàn thành | Commit `8dfc943` |
 | **M2** — Design system, Home, Menu, i18n 7 ngôn ngữ | ✅ Hoàn thành | Commit `7be764a` |
 | **M3** — Cart, Checkout, Thanh toán demo, Tracking realtime | ✅ Hoàn thành | Commit `164448f` |
-| **M4** — Admin layout, Kanban realtime, Menu CRUD | ✅ Hoàn thành | Dashboard KPI Mincho, Kanban `@dnd-kit` realtime + chuông báo + in phiếu 80mm + danh sách phân trang, CRUD Menu/Danh mục/Tuỳ chọn 7 ngôn ngữ + upload ảnh `sharp`, đã kiểm chứng E2E thực tế |
-| **M5** — Bàn, QR, Dine-in, Gọi nhân viên, In QR | 🔄 Đang thực hiện | |
-| **M6** — Đặt bàn (khách + admin) | ⏳ Chưa làm | |
+| **M4** — Admin layout, Kanban realtime, Menu CRUD | ✅ Hoàn thành | Commit `79cbe26` |
+| **M5** — Bàn, QR, Dine-in, Gọi nhân viên, In QR | ✅ Hoàn thành | CRUD bàn, QR PNG, trang in A4 `/admin/tables/print`, tái tạo QR huỷ link cũ, chế độ dine-in `/t/:qrToken`, gọi nhân viên chống spam 60s realtime, 18 tests pass |
+| **M6** — Đặt bàn (khách + admin) | 🔄 Đang thực hiện | |
 | **M7** — Thống kê & xuất CSV | ⏳ Chưa làm | |
 | **M8** — Tài khoản khách, nhân viên, cài đặt quán | ⏳ Chưa làm | |
 | **M9** — Đánh bóng UI toàn site, responsive 6 độ rộng, README | ⏳ Chưa làm | |
 
-## Chi tiết M4 (Đã xong)
-- **Admin API (`admin-orders.ts`, `admin-menu.ts`):**
-  - `GET /api/admin/dashboard` (doanh thu hôm nay chỉ trả cho `ADMIN`, ẩn với `STAFF`), `GET /api/admin/staff-calls`, `PATCH /api/admin/staff-calls/:id/resolve`.
-  - `GET /api/admin/orders` (Kanban & List phân trang + lọc loại đơn, từ khoá, khoảng ngày), `GET /api/admin/orders/:id`.
-  - Full CRUD `categories` (kèm reorder), `menu-items` (kèm toggle `availability` tức thì, reorder, 7 ngôn ngữ), `option-groups`, và `POST /api/admin/uploads/image` (`multer` 2MB + kiểm tra định dạng ảnh thực tế + `sharp` resize ≤ 1200px WebP).
-- **Admin UI (`/admin/login`, `/admin`, `/admin/orders`, `/admin/menu`):**
-  - Cùng hệ thống design token & thẩm mỹ tạp chí editorial với phía khách, ẩn mục chỉ ADMIN khỏi STAFF.
-  - Kanban kéo thả `@dnd-kit` chỉ cho phép thả vào cột trạng thái hợp lệ + nút chuyển nhanh bàn phím, chuông báo đơn mới bật mặc định, chi tiết đơn + đánh dấu đã thu tiền mặt + mẫu in phiếu nhiệt 80mm (`@media print`).
-  - Form món có đủ 7 tab ngôn ngữ, bật/tắt hết hàng lạc quan (optimistic UI) ngay trên danh sách, xác nhận khi huỷ đơn hoặc xoá danh mục/món.
-- **Kiểm chứng E2E & trực quan (mục 7.8):**
-  - Đã đặt đơn guest `KMB-261219-006` qua `/checkout` thẻ test `4242...` → hiển thị ngay trên Kanban `/admin/orders` → chuyển trạng thái `CONFIRMED → PREPARING → READY → COMPLETED` → trang `/orders/track/:token` hiển thị `HOÀN THÀNH` đủ 5 mốc thời gian.
-  - Phát hiện và sửa ngay lỗi `Intl.DateTimeFormat` (`dateStyle`/`timeStyle` không kết hợp cùng `hour`/`minute`) + hoàn thiện bố cục đôi ảnh Hero 8+4=12 cột.
+## Chi tiết M5 (Đã xong)
+- **Public Table API (`tables.ts`):** `GET /api/tables/by-token/:qrToken`, `GET /api/tables/by-token/:qrToken/orders`, `POST /api/tables/by-token/:qrToken/call-staff` (chống spam 60 giây/bàn trả `429 STAFF_CALL_COOLDOWN`, phát realtime `staffcall:created` tới room `admin`).
+- **Admin Table API (`admin-tables.ts`):** CRUD `tables`, `POST /api/admin/tables/:id/regenerate-qr` (đổi token, vô hiệu hoá link QR cũ), `GET /api/admin/tables/:id/qr.png` (xuất ảnh PNG QR chuẩn từ thư viện `qrcode`).
+- **Giao diện M5:** `/t/:qrToken` (bật chế độ tại bàn trên header, gọi nhân viên có đếm ngược 60s, xem danh sách đơn trong phiên cập nhật realtime qua Socket.IO `table:<qrToken>`), `/admin/tables` (quản lý bàn, tải/tạo lại QR, hiển thị số đơn đang mở), `/admin/tables/print` (lưới in khổ A4 `@media print`).
+- **Kiểm thử:** `tables.test.ts` pass toàn bộ (tạo bàn, PNG QR, cooldown 60s, regenerate QR làm hết hạn link cũ); tổng 18 tests pass, lint/typecheck/build sạch.

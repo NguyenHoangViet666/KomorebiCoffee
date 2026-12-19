@@ -11,6 +11,7 @@ import { MenuPage } from '@/pages/MenuPage';
 import { CartPage } from '@/pages/CartPage';
 import { CheckoutPage } from '@/pages/CheckoutPage';
 import { OrderTrackingPage } from '@/pages/OrderTrackingPage';
+import { TableDineInPage } from '@/pages/TableDineInPage';
 import { StyleguidePage } from '@/pages/StyleguidePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { AdminLayout } from '@/components/admin/AdminLayout';
@@ -18,6 +19,8 @@ import { AdminLoginPage } from '@/pages/admin/AdminLoginPage';
 import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
 import { AdminOrdersPage } from '@/pages/admin/AdminOrdersPage';
 import { AdminMenuPage } from '@/pages/admin/AdminMenuPage';
+import { AdminTablesPage } from '@/pages/admin/AdminTablesPage';
+import { AdminTablesPrintPage } from '@/pages/admin/AdminTablesPrintPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -80,6 +83,14 @@ export function App() {
                 }
               />
               <Route
+                path="/t/:qrToken"
+                element={
+                  <StorefrontLayout>
+                    <TableDineInPage />
+                  </StorefrontLayout>
+                }
+              />
+              <Route
                 path="/styleguide"
                 element={
                   <StorefrontLayout>
@@ -111,6 +122,22 @@ export function App() {
                 element={
                   <AdminLayout>
                     <AdminMenuPage />
+                  </AdminLayout>
+                }
+              />
+              <Route
+                path="/admin/tables"
+                element={
+                  <AdminLayout>
+                    <AdminTablesPage />
+                  </AdminLayout>
+                }
+              />
+              <Route
+                path="/admin/tables/print"
+                element={
+                  <AdminLayout>
+                    <AdminTablesPrintPage />
                   </AdminLayout>
                 }
               />
