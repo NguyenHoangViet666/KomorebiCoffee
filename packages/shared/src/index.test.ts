@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   canTransitionOrderStatus,
+  formatShopDateTime,
   formatVnd,
   resolveTranslation,
   vnPhoneSchema,
@@ -37,9 +38,17 @@ describe('@komorebi/shared', () => {
     expect(resolveTranslation(items, 'vi')?.name).toBe('Cà phê sữa đá');
   });
 
-  it('formats VND currency without decimals', () => {
+  it('formats VND currency without decimals and formats shop date/time with custom options', () => {
     const viFormatted = formatVnd(45000, 'vi');
     expect(viFormatted).toContain('45');
     expect(viFormatted).not.toContain(',00');
+
+    const fullStr = formatShopDateTime('2026-12-19T14:30:00Z', 'vi');
+    expect(fullStr.length).toBeGreaterThan(5);
+    const timeOnly = formatShopDateTime('2026-12-19T14:30:00Z', 'vi', {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+    expect(timeOnly).toContain('21:30');
   });
 });

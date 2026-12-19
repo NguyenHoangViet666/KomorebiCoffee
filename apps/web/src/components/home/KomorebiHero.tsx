@@ -186,7 +186,7 @@ export function KomorebiHero({ settings, introDone }: KomorebiHeroProps) {
                 </Button>
               </Link>
             </div>
-            <div className="hero-meta-stagger pt-4 border-t border-line flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
+            <div className="hero-meta-stagger pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
               <span>42 Lý Tự Trọng · Q.1</span>
               <span className="inline-flex items-center gap-1 text-ink">
                 {t('home.scrollCue')}
@@ -198,7 +198,7 @@ export function KomorebiHero({ settings, introDone }: KomorebiHeroProps) {
           {/* Right asymmetric visual spread: main sunlit coffee plate + overlapping vertical matcha study */}
           <div className="col-span-4 md:col-span-8 relative order-1 md:order-2">
             <div className="grid grid-cols-4 md:grid-cols-12 gap-4 items-end">
-              <figure className="hero-plate-main col-span-4 md:col-span-9 overflow-hidden">
+              <figure className="hero-plate-main col-span-4 md:col-span-8 overflow-hidden">
                 <div className="aspect-[16/10] overflow-hidden bg-line/40 border border-line">
                   <img
                     src="/uploads/seed/editorial-hero.webp"
@@ -213,7 +213,7 @@ export function KomorebiHero({ settings, introDone }: KomorebiHeroProps) {
                 </figcaption>
               </figure>
 
-              <figure className="hero-plate-side hidden md:block md:col-span-4 md:-ml-12 relative z-10 mb-4 bg-paper p-2 border border-line shadow-overlay">
+              <figure className="hero-plate-side hidden md:block md:col-span-4 md:-ml-10 relative z-10 mb-5 bg-paper p-2 border border-line shadow-overlay">
                 <div className="aspect-[3/4] overflow-hidden bg-line/40">
                   <img
                     src="/uploads/seed/editorial-hero-side.webp"

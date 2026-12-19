@@ -42,12 +42,10 @@ export function formatShopDateTime(
   options?: Intl.DateTimeFormatOptions,
 ): string {
   const d = typeof date === 'string' ? new Date(date) : date;
-  return new Intl.DateTimeFormat(toIntlLocale(locale), {
-    timeZone: SHOP_TIMEZONE,
-    dateStyle: 'medium',
-    timeStyle: 'short',
-    ...options,
-  }).format(d);
+  const formatOpts: Intl.DateTimeFormatOptions = options
+    ? { timeZone: SHOP_TIMEZONE, ...options }
+    : { timeZone: SHOP_TIMEZONE, dateStyle: 'medium', timeStyle: 'short' };
+  return new Intl.DateTimeFormat(toIntlLocale(locale), formatOpts).format(d);
 }
 
 /**

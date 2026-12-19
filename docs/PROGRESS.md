@@ -9,19 +9,23 @@
 | **M0** — Monorepo, Docker, Tooling, CI | ✅ Hoàn thành | Commit `092012b` |
 | **M1** — Prisma schema, migration, seed, auth | ✅ Hoàn thành | Commit `8dfc943` |
 | **M2** — Design system, Home, Menu, i18n 7 ngôn ngữ | ✅ Hoàn thành | Commit `7be764a` |
-| **M3** — Cart, Checkout, Thanh toán demo, Tracking realtime | ✅ Hoàn thành | Server-side pricing + snapshot, mã đơn `KMB-YYMMDD-NNN`, thanh toán demo thẻ test/QR/tiền mặt, tracking realtime Socket.IO + huỷ đơn có xác nhận, 17 tests pass |
-| **M4** — Admin layout, Kanban realtime, Menu CRUD | 🔄 Đang thực hiện | |
-| **M5** — Bàn, QR, Dine-in, Gọi nhân viên, In QR | ⏳ Chưa làm | |
+| **M3** — Cart, Checkout, Thanh toán demo, Tracking realtime | ✅ Hoàn thành | Commit `164448f` |
+| **M4** — Admin layout, Kanban realtime, Menu CRUD | ✅ Hoàn thành | Dashboard KPI Mincho, Kanban `@dnd-kit` realtime + chuông báo + in phiếu 80mm + danh sách phân trang, CRUD Menu/Danh mục/Tuỳ chọn 7 ngôn ngữ + upload ảnh `sharp`, đã kiểm chứng E2E thực tế |
+| **M5** — Bàn, QR, Dine-in, Gọi nhân viên, In QR | 🔄 Đang thực hiện | |
 | **M6** — Đặt bàn (khách + admin) | ⏳ Chưa làm | |
 | **M7** — Thống kê & xuất CSV | ⏳ Chưa làm | |
 | **M8** — Tài khoản khách, nhân viên, cài đặt quán | ⏳ Chưa làm | |
 | **M9** — Đánh bóng UI toàn site, responsive 6 độ rộng, README | ⏳ Chưa làm | |
 
-## Chi tiết M3 (Đã xong)
-- **Orders & Payments API (`apps/api/src/routes/orders.ts`):**
-  - `POST /api/orders`: tự tính lại toàn bộ giá từ DB (không tin giá client), snapshot tên món/tuỳ chọn theo ngôn ngữ đơn, kiểm tra giờ mở cửa (`isShopOpenNow`), tự động áp phí giao hàng 15.000 ₫ và miễn phí từ 200.000 ₫, sinh mã `KMB-YYMMDD-NNN` + `trackingToken` 32 ký tự, phát `order:created` qua Socket.IO.
-  - `GET /api/orders/track/:trackingToken`, `POST /api/orders/track/:trackingToken/cancel` (chỉ khi `PENDING`).
-  - `POST /api/payments/:orderId/mock`: hỗ trợ `MOCK_CARD` (chỉ nhận `4242 4242 4242 4242` thành công và `4000 0000 0000 0002` thất bại, chỉ lưu 4 số cuối vào `providerRef`), `MOCK_EWALLET` (`KOMOREBI-DEMO-<orderCode>`), `CASH`. Thất bại giữ đơn `PENDING` + `FAILED` để thử lại.
-  - `PATCH /api/admin/orders/:id/status` + `mark-paid`: kiểm tra luồng chuyển trạng thái hợp lệ và ghi `OrderStatusHistory`.
-- **Storefront M3:** `/cart`, `/checkout` (validate inline SĐT VN, hẹn giờ bước 15 phút, nhãn *"Chế độ demo — không trừ tiền thật"*, QR ví điện tử + mô phỏng 2 giây, retry khi thẻ lỗi), `/orders/track/:trackingToken` (timeline realtime Socket.IO + tự đồng bộ khi kết nối lại, hộp thoại xác nhận huỷ đơn).
-- **Kiểm thử:** 17 tests pass (shared 4, api 8 gồm pricing/delivery/mock-card/state-machine, web 5 gồm cart/i18n/checkout inline validation).
+## Chi tiết M4 (Đã xong)
+- **Admin API (`admin-orders.ts`, `admin-menu.ts`):**
+  - `GET /api/admin/dashboard` (doanh thu hôm nay chỉ trả cho `ADMIN`, ẩn với `STAFF`), `GET /api/admin/staff-calls`, `PATCH /api/admin/staff-calls/:id/resolve`.
+  - `GET /api/admin/orders` (Kanban & List phân trang + lọc loại đơn, từ khoá, khoảng ngày), `GET /api/admin/orders/:id`.
+  - Full CRUD `categories` (kèm reorder), `menu-items` (kèm toggle `availability` tức thì, reorder, 7 ngôn ngữ), `option-groups`, và `POST /api/admin/uploads/image` (`multer` 2MB + kiểm tra định dạng ảnh thực tế + `sharp` resize ≤ 1200px WebP).
+- **Admin UI (`/admin/login`, `/admin`, `/admin/orders`, `/admin/menu`):**
+  - Cùng hệ thống design token & thẩm mỹ tạp chí editorial với phía khách, ẩn mục chỉ ADMIN khỏi STAFF.
+  - Kanban kéo thả `@dnd-kit` chỉ cho phép thả vào cột trạng thái hợp lệ + nút chuyển nhanh bàn phím, chuông báo đơn mới bật mặc định, chi tiết đơn + đánh dấu đã thu tiền mặt + mẫu in phiếu nhiệt 80mm (`@media print`).
+  - Form món có đủ 7 tab ngôn ngữ, bật/tắt hết hàng lạc quan (optimistic UI) ngay trên danh sách, xác nhận khi huỷ đơn hoặc xoá danh mục/món.
+- **Kiểm chứng E2E & trực quan (mục 7.8):**
+  - Đã đặt đơn guest `KMB-261219-006` qua `/checkout` thẻ test `4242...` → hiển thị ngay trên Kanban `/admin/orders` → chuyển trạng thái `CONFIRMED → PREPARING → READY → COMPLETED` → trang `/orders/track/:token` hiển thị `HOÀN THÀNH` đủ 5 mốc thời gian.
+  - Phát hiện và sửa ngay lỗi `Intl.DateTimeFormat` (`dateStyle`/`timeStyle` không kết hợp cùng `hour`/`minute`) + hoàn thiện bố cục đôi ảnh Hero 8+4=12 cột.

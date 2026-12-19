@@ -13,6 +13,11 @@ import { CheckoutPage } from '@/pages/CheckoutPage';
 import { OrderTrackingPage } from '@/pages/OrderTrackingPage';
 import { StyleguidePage } from '@/pages/StyleguidePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminLoginPage } from '@/pages/admin/AdminLoginPage';
+import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
+import { AdminOrdersPage } from '@/pages/admin/AdminOrdersPage';
+import { AdminMenuPage } from '@/pages/admin/AdminMenuPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -80,6 +85,33 @@ export function App() {
                   <StorefrontLayout>
                     <StyleguidePage />
                   </StorefrontLayout>
+                }
+              />
+
+              {/* Admin routes (no preloader, no Lenis smooth scroll inside panels) */}
+              <Route path="/admin/login" element={<AdminLoginPage />} />
+              <Route
+                path="/admin"
+                element={
+                  <AdminLayout>
+                    <AdminDashboardPage />
+                  </AdminLayout>
+                }
+              />
+              <Route
+                path="/admin/orders"
+                element={
+                  <AdminLayout>
+                    <AdminOrdersPage />
+                  </AdminLayout>
+                }
+              />
+              <Route
+                path="/admin/menu"
+                element={
+                  <AdminLayout>
+                    <AdminMenuPage />
+                  </AdminLayout>
                 }
               />
               <Route
