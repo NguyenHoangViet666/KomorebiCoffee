@@ -1,0 +1,91 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      TZ: ${TZ:-Asia/Ho_Chi_Minh}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-komorebi_root_dev}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-komorebi}
+      MYSQL_USER: ${MYSQL_USER:-komorebi}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-komorebi_dev_password}
+    command:
+      - --innodb-buffer-pool-size=128M
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --max-connections=60
+    ports:
+      - "${MYSQL_HOST_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    mem_limit: 384m
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      TZ: ${TZ:-Asia/Ho_Chi_Minh}
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: 4000
+      DATABASE_URL: mysql://${MYSQL_USER:-komorebi}:${MYSQL_PASSWORD:-komorebi_dev_password}@mysql:3306/${MYSQL_DATABASE:-komorebi}
+      JWT_SECRET: ${JWT_SECRET:-komorebi_dev_jwt_secret_change_in_production_32chars_min}
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:5173}
+      UPLOAD_DIR: /app/apps/api/uploads
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@komorebi.local}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-KomorebiAdmin!2026}
+      SEED_STAFF_EMAIL: ${SEED_STAFF_EMAIL:-staff@komorebi.local}
+      SEED_STAFF_PASSWORD: ${SEED_STAFF_PASSWORD:-KomorebiStaff!2026}
+      SEED_CUSTOMER_PASSWORD: ${SEED_CUSTOMER_PASSWORD:-KomorebiGuest!2026}
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./packages/shared/src:/app/packages/shared/src
+      - ./apps/api/src:/app/apps/api/src
+      - ./apps/api/prisma:/app/apps/api/prisma
+      - uploads:/app/apps/api/uploads
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    mem_limit: 384m
+    depends_on:
+      - api
+    environment:
+      TZ: ${TZ:-Asia/Ho_Chi_Minh}
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:4000}
+      VITE_WS_URL: ${VITE_WS_URL:-http://localhost:4000}
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./packages/shared/src:/app/packages/shared/src
+      - ./apps/web/src:/app/apps/web/src
+      - ./apps/web/index.html:/app/apps/web/index.html
+
+  adminer:
+    image: adminer:4
+    profiles: ["tools"]
+    restart: unless-stopped
+    mem_limit: 128m
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql_data:
+  uploads:

@@ -1,0 +1,24 @@
+FROM node:20-alpine
+
+RUN apk add --no-cache openssl libc6-compat
+
+WORKDIR /app
+
+COPY package.json package-lock.json* ./
+COPY packages/shared/package.json ./packages/shared/
+COPY apps/api/package.json ./apps/api/
+COPY apps/web/package.json ./apps/web/
+
+RUN npm install
+
+COPY tsconfig.base.json ./
+COPY packages/shared ./packages/shared
+COPY apps/api ./apps/api
+
+RUN npm run build -w @komorebi/shared
+
+WORKDIR /app/apps/api
+
+EXPOSE 4000
+
+CMD ["sh", "-c", "if [ -f prisma/schema.prisma ]; then npx prisma generate && npx prisma migrate deploy; fi && npm run dev"]
