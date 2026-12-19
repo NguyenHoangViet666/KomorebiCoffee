@@ -37,7 +37,8 @@
     "title": "订单摘要",
     "deliveryFee": "配送费",
     "free": "免费",
-    "total": "总计"
+    "total": "总计",
+    "discount": "优惠减免"
   },
   "submit": "提交订单",
   "validation": {
@@ -50,7 +51,8 @@
     "liveConnected": "实时同步中",
     "cancelOrder": "取消订单",
     "cancelConfirmTitle": "确定取消订单 {{code}} 吗？",
-    "cancelConfirmDesc": "取消后将无法恢复。"
+    "cancelConfirmDesc": "取消后将无法恢复。",
+    "brewingHint": "咖啡师正在手工现萃制作中，完成后页面将实时更新。"
   },
   "status": {
     "PENDING": "待确认",
@@ -65,5 +67,13 @@
     "PAID": "已支付",
     "FAILED": "支付失败",
     "REFUNDED": "已退款"
+  },
+  "voucher": {
+    "label": "优惠码",
+    "placeholder": "输入优惠码 (如 KOMOREBI10)",
+    "apply": "使用",
+    "remove": "移除",
+    "applied": "已应用 {{code}}",
+    "hint": "演示优惠码：KOMOREBI10 (-10%) · CHAOQUAN (-20,000 ₫)"
   }
 }

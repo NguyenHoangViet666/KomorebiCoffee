@@ -4,18 +4,26 @@
 
 ## Ảnh chụp màn hình thực tế
 
-### Trang chủ editorial & Storytelling cuộn trang ("Từ hạt đến ly")
-![Trang chủ Komorebi Coffee](docs/screenshots/home-desktop.png)
+### Trang chủ editorial (WebGL Nắng Xuyên Lá 2.0 + Custom Editorial Cursor) & Storytelling 1:1 Scrub Curtain
+![Trang chủ Komorebi Coffee với Shader 2.0 và Custom Cursor](docs/screenshots/home-desktop.png)
 ![Storytelling Từ hạt đến ly](docs/screenshots/story-desktop.png)
 
-### Thực đơn Lưới ⇄ Thực đơn giấy, đa ngôn ngữ (7 thứ tiếng) & Mobile
+### Thực đơn Lưới ⇄ Thực đơn giấy, Hồ sơ hương vị (Tasting Notes), Ghép món 1 chạm & Đánh giá đã mua
 ![Thực đơn Komorebi Coffee (Tiếng Việt)](docs/screenshots/menu-desktop.png)
 ![Thực đơn Komorebi Coffee (Tiếng Nhật — 日本語)](docs/screenshots/menu-ja.png)
+![Hồ sơ hương vị Tasting Notes](docs/screenshots/tasting-modal.png)
+![Gợi ý ghép món 1 chạm và đánh giá đã xác thực](docs/screenshots/pairing-reviews.png)
 ![Thực đơn trên di động 390px](docs/screenshots/menu-mobile.png)
 
-### Cổng quản trị (`/admin`): Kanban realtime, Thống kê 90 ngày & In mã QR A4
+### Mã giảm giá (Voucher), Theo dõi Pour-Over trực tiếp & Sơ đồ 3 khu bàn đặt chỗ
+![Áp mã giảm giá KOMOREBI10 khi thanh toán](docs/screenshots/checkout-voucher.png)
+![Theo dõi đơn hàng Đang pha chế với minh hoạ Pour-Over](docs/screenshots/tracking-pourover.png)
+![Sơ đồ 3 khu bàn trực tiếp khi đặt bàn](docs/screenshots/reservations-floorplan.png)
+
+### Cổng quản trị (`/admin`): Kanban realtime, Thống kê 90 ngày, Mã giảm giá & In mã QR A4
 ![Bảng Kanban đơn hàng realtime](docs/screenshots/admin-kanban.png)
 ![Thống kê doanh thu 90 ngày](docs/screenshots/admin-stats.png)
+![Quản lý mã giảm giá ADMIN](docs/screenshots/admin-vouchers.png)
 ![Trang in mã QR bàn A4](docs/screenshots/admin-qr-print.png)
 
 ---
@@ -24,19 +32,15 @@
 
 - **Trải nghiệm khách hàng:**
   - Thiết kế tạp chí editorial Nhật Bản (giấy washi `#FAFAF7`, duy nhất 1 màu nhấn matcha `#3F5B4A`, lưới 12 cột bất đối xứng, font Shippori Mincho / Noto Serif / Noto Sans / IBM Plex Mono, hỗ trợ lazy-load font CJK).
-  - Preloader nét bút Kanji `木漏れ日` + đếm tiến độ tài nguyên, shader WebGL nắng xuyên lá (`ogl`), hero GSAP `SplitText` + parallax, storytelling 4 chương dính cuộn (`ScrollTrigger`), velocity marquee (`Lenis`), chuyển trang mượt, shared-element modal/bottom-sheet, món bay vào giỏ, hoàn tác (Undo) và âm thanh phản hồi nhẹ (Web Audio API).
-  - Thực đơn 42 món đủ 7 ngôn ngữ (`vi`, `en`, `ja`, `zh`, `ko`, `de`, `ru`), chuyển đổi **Lưới ảnh ⇄ Thực đơn giấy** kèm xem ảnh theo chuột trên desktop, lọc tag & tìm kiếm tức thời.
-  - Đặt món guest hoặc tài khoản cho 3 chế độ: **Tại bàn (QR `/t/:qrToken`)**, **Đến lấy (`PICKUP`)**, **Giao hàng (`DELIVERY`, 15.000 ₫ — miễn phí từ 200.000 ₫)**.
+  - **Motion WÀO v2:** Preloader 2.0 (chữ Mincho `木漏れ日` ink-wash + con dấu `木` + odometer trượt từng chữ số + cửa Shoji tách đôi), WebGL Shader nắng xuyên lá 2.0 (bóng tán lá nhiều tầng + tia nắng xiên + phản hồi quán tính theo chuột & cuộn trang), Custom Editorial Cursor (vòng tròn vệ tinh mở rộng thành nhãn `XEM` / `THÊM` / `CUỘN`), Magnetic CTA, Shoji Page Transitions, storytelling 4 chương **1:1 scrubbed vertical curtain wipe**, opposing scroll parallax cho Featured Spread, ảnh nổi nghiêng theo vận tốc chuột ở Thực đơn giấy, và minh hoạ rót cà phê **Pour-Over** động khi đơn đang pha chế (`PREPARING`).
+  - Thực đơn 42 món đủ 7 ngôn ngữ (`vi`, `en`, `ja`, `zh`, `ko`, `de`, `ru`), chuyển đổi **Lưới ảnh ⇄ Thực đơn giấy**, **Hồ sơ hương vị (Tasting Notes)** 5 nấc, **Gợi ý ghép món 1 chạm (Pairing)** và **Đánh giá từ khách đã mua thật** (chỉ tài khoản có đơn `COMPLETED` chứa món đó).
+  - Đặt món guest hoặc tài khoản cho 3 chế độ: **Tại bàn (QR `/t/:qrToken`)**, **Đến lấy (`PICKUP`)**, **Giao hàng (`DELIVERY`, 15.000 ₫ — miễn phí từ 200.000 ₫)**; hỗ trợ **Mã giảm giá / Voucher** xác thực 100% ở server (`KOMOREBI10`, `CHAOQUAN`).
   - Thanh toán giả lập chế độ demo (Thẻ test, Ví điện tử QR mô phỏng 2 giây, Tiền mặt) & theo dõi đơn realtime qua Socket.IO.
-  - Đặt bàn trực tuyến: khung giờ 30 phút (giữ chỗ 90 phút), tự động xếp bàn trống nhỏ nhất đủ ghế, chống đặt trùng.
+  - Đặt bàn trực tuyến: khung giờ 30 phút (giữ chỗ 90 phút), **Sơ đồ 3 khu bàn trực tiếp** (*Quầy bar · Trong nhà · Ban công*), chọn khu ưu tiên, tự động xếp bàn trống nhỏ nhất đủ ghế, chống đặt trùng.
 - **Cổng quản trị (`/admin`):**
-  - Chung hệ thiết kế editorial tối giản, tối ưu thao tác nhanh (không bật smooth scroll gây cản thao tác).
-  - Phân quyền rõ ràng giữa `ADMIN` và `STAFF` (ẩn và chặn API 403 đối với Thống kê, Nhân viên, Cài đặt quán khi là `STAFF`).
-  - Bảng đơn hàng Kanban kéo-thả (`@dnd-kit`) chỉ cho phép chuyển trạng thái hợp lệ + nút bàn phím + chuông báo + in hóa đơn 80mm.
-  - Quản lý thực đơn 7 ngôn ngữ + bật/tắt hết món tức thời + tải ảnh tự nén (`sharp`).
-  - Quản lý bàn, tạo/đổi mã QR vô hiệu hoá mã cũ, tiếp nhận & xử lý "Gọi nhân viên" realtime, in lưới QR chuẩn khổ A4.
-  - Quản lý đặt bàn theo dòng thời gian từng bàn, thêm khách đặt qua điện thoại.
-  - Thống kê doanh thu 90 ngày (chỉ tính đơn `COMPLETED`), biểu đồ Recharts được style lại theo token, Top 10 bán chạy, heatmap giờ cao điểm, xuất CSV UTF-8 BOM.
+  - Chung hệ thiết kế editorial tối giản, tối ưu thao tác nhanh (không bật smooth scroll hay custom cursor gây cản thao tác).
+  - Phân quyền rõ ràng giữa `ADMIN` và `STAFF` (ẩn và chặn API `403` đối với Thống kê, Mã giảm giá, Nhân viên, Cài đặt quán khi là `STAFF`).
+  - Bảng đơn hàng Kanban kéo-thả (`@dnd-kit`), quản lý thực đơn 7 ngôn ngữ, quản lý bàn & in QR A4, quản lý đặt bàn, **quản lý mã giảm giá (`/admin/vouchers` ★)**, thống kê doanh thu 90 ngày + xuất CSV UTF-8 BOM.
 
 ---
 
@@ -101,12 +105,14 @@ Mật khẩu mẫu được định nghĩa trong `.env.example` (chỉ dùng cho
 | `CUSTOMER` | `minh@komorebi.local` | `KomorebiGuest!2026` | Có sẵn lịch sử đơn hàng & đặt bàn mẫu |
 | `CUSTOMER` | `hana@komorebi.local` | `KomorebiGuest!2026` | Tài khoản khách hàng mẫu |
 
-## Thẻ test thanh toán giả lập (Chế độ demo — không trừ tiền thật)
+## Mã giảm giá & thẻ test thanh toán giả lập (Chế độ demo — không trừ tiền thật)
 
-| Kết quả mong đợi | Số thẻ test |
-|---|---|
-| Thanh toán thành công | `4242 4242 4242 4242` |
-| Thanh toán thất bại (thử lại được) | `4000 0000 0000 0002` |
+| Loại | Mã / Số thẻ | Hiệu lực |
+|---|---|---|
+| Mã giảm giá theo `%` | `KOMOREBI10` | Giảm 10% (tối đa 30.000 ₫) cho đơn từ 80.000 ₫ |
+| Mã giảm giá tiền cố định | `CHAOQUAN` | Giảm thẳng 20.000 ₫ cho đơn từ 100.000 ₫ |
+| Thẻ thanh toán thành công | `4242 4242 4242 4242` | Xác nhận `PAID` ngay lập tức |
+| Thẻ thanh toán thất bại | `4000 0000 0000 0002` | Báo lỗi `402` và cho phép thử lại |
 
 ---
 

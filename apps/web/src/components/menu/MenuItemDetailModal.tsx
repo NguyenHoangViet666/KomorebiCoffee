@@ -1,14 +1,49 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, type PanInfo } from 'motion/react';
-import { Check, Minus, Plus, X } from 'lucide-react';
+import { Check, Minus, Plus, Sparkles, Star, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { formatVnd, normalizeLocale } from '@komorebi/shared';
-import type { MenuItemDto } from '@/lib/api';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { formatVnd, getTastingProfile, normalizeLocale } from '@komorebi/shared';
+import { ApiError, apiFetch, type MenuItemDto, type MenuResponse } from '@/lib/api';
 import { useCartStore, type CartSelectedOption } from '@/stores/cartStore';
 import { useUIStore } from '@/stores/uiStore';
 import { MOTION, useReducedMotionPref } from '@/lib/motion';
 import { playAddToCartSound, triggerHaptic } from '@/lib/sound';
 import { Badge, Button } from '@/components/ui/EditorialPrimitives';
+
+interface ItemReviewsResponse {
+  averageRating: number;
+  totalCount: number;
+  canReview: boolean;
+  hasReviewed: boolean;
+  reviews: Array<{
+    id: string;
+    rating: number;
+    comment: string;
+    authorName: string;
+    createdAt: string;
+  }>;
+}
+
+function TastingBar({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+        {label}
+      </span>
+      <div className="flex items-center gap-1" aria-label={`${label}: ${value} of 5`}>
+        {[1, 2, 3, 4, 5].map((level) => (
+          <span
+            key={level}
+            className={`h-1.5 w-4 transition-colors ${
+              level <= value ? 'bg-accent' : 'bg-line'
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 interface MenuItemDetailModalProps {
   item: MenuItemDto | null;
@@ -30,6 +65,97 @@ export function MenuItemDetailModal({ item, onClose }: MenuItemDetailModalProps)
   const [note, setNote] = useState('');
   const [validationError, setValidationError] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewComment, setReviewComment] = useState('');
+  const [submittingReview, setSubmittingReview] = useState(false);
+  const queryClient = useQueryClient();
+
+  const { data: reviewData } = useQuery({
+    queryKey: ['item-reviews', item?.id],
+    queryFn: () => apiFetch<ItemReviewsResponse>(`/api/menu/items/${item!.id}/reviews`),
+    enabled: Boolean(item?.id),
+    staleTime: 30_000,
+  });
+
+  const tastingProfile = useMemo(
+    () => (item ? getTastingProfile(item.slug, item.categorySlug, item.tags) : null),
+    [item],
+  );
+
+  // Resolve 2 curated complementary pairings from cached menu data
+  const pairingSuggestions = useMemo<MenuItemDto[]>(() => {
+    if (!item || !tastingProfile) return [];
+    const cachedMenu = queryClient.getQueryData<MenuResponse>(['menu', locale]);
+    if (!cachedMenu) return [];
+    const candidates: MenuItemDto[] = [];
+    for (const catSlug of tastingProfile.pairCategorySlugs) {
+      const cat = cachedMenu.categories.find((c) => c.slug === catSlug);
+      if (!cat) continue;
+      for (const candidate of cat.items) {
+        if (candidate.id !== item.id && candidate.isAvailable) {
+          candidates.push(candidate);
+        }
+      }
+    }
+    return candidates.slice(0, 2);
+  }, [item, tastingProfile, queryClient, locale]);
+
+  const handleQuickAddPairing = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    paired: MenuItemDto,
+  ) => {
+    const defaultOpts = paired.optionGroups.flatMap((grp) => {
+      const def =
+        grp.options.find((o) => o.isDefault) ?? (grp.isRequired ? grp.options[0] : undefined);
+      return def
+        ? [
+            {
+              optionId: def.id,
+              groupName: grp.name,
+              optionName: def.name,
+              priceDelta: def.priceDelta,
+            },
+          ]
+        : [];
+    });
+    addItem({
+      menuItemId: paired.id,
+      slug: paired.slug,
+      name: paired.name,
+      imageUrl: paired.imageUrl,
+      basePrice: paired.basePrice,
+      quantity: 1,
+      selectedOptions: defaultOpts,
+    });
+    const rect = e.currentTarget.getBoundingClientRect();
+    launchFlyToCart(rect.left + rect.width / 2, rect.top + rect.height / 2, paired.imageUrl);
+    playAddToCartSound(soundEnabled);
+    triggerHaptic(15);
+    pushToast({ message: t('cart:addedToast', { name: paired.name }), variant: 'success' });
+  };
+
+  const handleSubmitReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!item || reviewComment.trim().length < 2) return;
+    setSubmittingReview(true);
+    try {
+      await apiFetch(`/api/menu/items/${item.id}/reviews`, {
+        method: 'POST',
+        body: JSON.stringify({ rating: reviewRating, comment: reviewComment.trim() }),
+      });
+      setReviewComment('');
+      void queryClient.invalidateQueries({ queryKey: ['item-reviews', item.id] });
+      void queryClient.invalidateQueries({ queryKey: ['menu', locale] });
+      pushToast({ message: t('menu:detail.reviewSaved'), variant: 'success' });
+    } catch (err) {
+      pushToast({
+        message: err instanceof ApiError ? err.message : t('common:errors.genericDesc'),
+        variant: 'error',
+      });
+    } finally {
+      setSubmittingReview(false);
+    }
+  };
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
@@ -254,6 +380,41 @@ export function MenuItemDetailModal({ item, onClose }: MenuItemDetailModalProps)
               <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
                 <p className="text-sm text-ink-muted leading-relaxed">{item.description}</p>
 
+                {/* Minimalist Japanese Tasting Notes Card */}
+                {tastingProfile && (
+                  <section className="border border-line bg-paper p-4 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                        {t('menu:detail.tastingTitle')}
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {tastingProfile.notes.map((n) => (
+                          <span
+                            key={n}
+                            className="font-mono text-[10px] text-ink-muted px-1.5 py-0.5 border border-line bg-surface"
+                          >
+                            {n}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+                      <TastingBar
+                        label={tastingProfile.isFood ? t('menu:detail.richness') : t('menu:detail.body')}
+                        value={tastingProfile.body}
+                      />
+                      <TastingBar
+                        label={
+                          tastingProfile.isFood ? t('menu:detail.texture') : t('menu:detail.acidity')
+                        }
+                        value={tastingProfile.acidity}
+                      />
+                      <TastingBar label={t('menu:detail.sweetness')} value={tastingProfile.sweetness} />
+                      <TastingBar label={t('menu:detail.caffeine')} value={tastingProfile.caffeine} />
+                    </div>
+                  </section>
+                )}
+
                 {item.optionGroups.map((grp) => {
                   const selectedIds = selectedByGroup[grp.id] ?? [];
                   return (
@@ -337,6 +498,142 @@ export function MenuItemDetailModal({ item, onClose }: MenuItemDetailModalProps)
                 {validationError && (
                   <p className="text-xs font-mono text-danger">{validationError}</p>
                 )}
+
+                {/* 1-Tap Editorial Pairing Suggestions */}
+                {pairingSuggestions.length > 0 && (
+                  <section className="border-t border-line pt-5 space-y-3">
+                    <p className="flex items-center gap-1.5 font-mono text-caption uppercase tracking-[0.18em] text-ink-muted">
+                      <Sparkles size={13} strokeWidth={1.25} className="text-accent" />
+                      <span>{t('menu:detail.pairingTitle')}</span>
+                    </p>
+                    <div className="grid grid-cols-1 gap-2.5">
+                      {pairingSuggestions.map((paired) => (
+                        <div
+                          key={paired.id}
+                          className="flex items-center gap-3 p-2.5 border border-line bg-paper"
+                        >
+                          <img
+                            src={paired.imageUrl ?? '/uploads/seed/menu-latte.webp'}
+                            alt={paired.name}
+                            className="w-11 h-14 object-cover border border-line shrink-0"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-medium text-ink leading-snug">{paired.name}</p>
+                            <p className="font-mono text-xs text-ink-muted tabular-nums mt-0.5">
+                              {formatVnd(paired.basePrice, locale)}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={(e) => handleQuickAddPairing(e, paired)}
+                            aria-label={`${t('menu:detail.addPairing')} ${paired.name}`}
+                            className="px-3 py-2 border border-line bg-surface hover:border-accent hover:bg-accent hover:text-paper font-mono text-[10px] uppercase tracking-[0.14em] shrink-0 whitespace-nowrap transition-colors"
+                          >
+                            + {t('menu:detail.addPairing')}
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {/* Verified-Buyer Reviews */}
+                <section className="border-t border-line pt-5 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-mono text-caption uppercase tracking-[0.18em] text-ink-muted">
+                      {t('menu:detail.reviewsTitle')}
+                    </h3>
+                    {reviewData && reviewData.totalCount > 0 && (
+                      <span className="inline-flex items-center gap-1 font-mono text-xs text-accent tabular-nums">
+                        <Star size={12} strokeWidth={1.5} className="fill-accent text-accent" />
+                        <span>
+                          {reviewData.averageRating.toFixed(1)} ({reviewData.totalCount})
+                        </span>
+                      </span>
+                    )}
+                  </div>
+
+                  {reviewData && reviewData.reviews.length > 0 ? (
+                    <ul className="space-y-2.5">
+                      {reviewData.reviews.slice(0, 4).map((rev) => (
+                        <li key={rev.id} className="p-3 border border-line bg-paper space-y-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-medium text-ink">{rev.authorName}</span>
+                            <span className="inline-flex items-center gap-0.5 text-accent">
+                              {Array.from({ length: 5 }).map((_, i) => (
+                                <Star
+                                  key={i}
+                                  size={10}
+                                  strokeWidth={1.5}
+                                  className={i < rev.rating ? 'fill-accent text-accent' : 'text-line'}
+                                />
+                              ))}
+                            </span>
+                          </div>
+                          <p className="text-xs text-ink-muted leading-relaxed">{rev.comment}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-xs text-ink-muted">{t('menu:detail.noReviews')}</p>
+                  )}
+
+                  {reviewData?.canReview ? (
+                    <form
+                      onSubmit={handleSubmitReview}
+                      className="p-3.5 border border-line bg-paper space-y-2.5"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+                          {t('menu:detail.writeReview')}
+                        </span>
+                        <div className="inline-flex items-center gap-1">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <button
+                              key={star}
+                              type="button"
+                              aria-label={`${star} stars`}
+                              onClick={() => setReviewRating(star)}
+                              className="p-0.5"
+                            >
+                              <Star
+                                size={14}
+                                strokeWidth={1.5}
+                                className={
+                                  star <= reviewRating
+                                    ? 'fill-accent text-accent'
+                                    : 'text-ink-muted/40'
+                                }
+                              />
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <textarea
+                        rows={2}
+                        minLength={2}
+                        maxLength={500}
+                        required
+                        value={reviewComment}
+                        onChange={(e) => setReviewComment(e.target.value)}
+                        placeholder={t('menu:detail.reviewPlaceholder')}
+                        className="w-full px-3 py-2 bg-surface border border-line text-xs text-ink focus:border-accent focus:outline-none"
+                      />
+                      <Button
+                        type="submit"
+                        variant="secondary"
+                        size="sm"
+                        loading={submittingReview}
+                      >
+                        {t('menu:detail.reviewSubmit')}
+                      </Button>
+                    </form>
+                  ) : (
+                    <p className="font-mono text-[10px] text-ink-muted">
+                      {t('menu:detail.reviewOnlyBuyers')}
+                    </p>
+                  )}
+                </section>
               </div>
 
               {/* Sticky footer: Quantity + Add to bag */}

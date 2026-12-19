@@ -37,7 +37,8 @@
     "title": "Order Summary",
     "deliveryFee": "Delivery Fee",
     "free": "Free",
-    "total": "Total"
+    "total": "Total",
+    "discount": "Promo discount"
   },
   "submit": "Place Order",
   "validation": {
@@ -50,7 +51,8 @@
     "liveConnected": "Live updates active",
     "cancelOrder": "Cancel Order",
     "cancelConfirmTitle": "Cancel order {{code}}?",
-    "cancelConfirmDesc": "This action cannot be undone once cancelled."
+    "cancelConfirmDesc": "This action cannot be undone once cancelled.",
+    "brewingHint": "Our barista is hand-brewing your order fresh — this page updates live when ready."
   },
   "status": {
     "PENDING": "Pending",
@@ -65,5 +67,13 @@
     "PAID": "Paid",
     "FAILED": "Payment Failed",
     "REFUNDED": "Refunded"
+  },
+  "voucher": {
+    "label": "Promo Code",
+    "placeholder": "Enter code (e.g. KOMOREBI10)",
+    "apply": "Apply",
+    "remove": "Remove",
+    "applied": "Applied {{code}}",
+    "hint": "Demo codes: KOMOREBI10 (-10%) · CHAOQUAN (-20,000 ₫)"
   }
 }

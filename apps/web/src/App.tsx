@@ -54,6 +54,9 @@ const AdminStaffPage = lazy(() =>
 const AdminSettingsPage = lazy(() =>
   import('@/pages/admin/AdminSettingsPage').then((m) => ({ default: m.AdminSettingsPage })),
 );
+const AdminVouchersPage = lazy(() =>
+  import('@/pages/admin/AdminVouchersPage').then((m) => ({ default: m.AdminVouchersPage })),
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -237,6 +240,14 @@ export function App() {
                   element={
                     <AdminLayout adminOnly>
                       <AdminStatsPage />
+                    </AdminLayout>
+                  }
+                />
+                <Route
+                  path="/admin/vouchers"
+                  element={
+                    <AdminLayout adminOnly>
+                      <AdminVouchersPage />
                     </AdminLayout>
                   }
                 />

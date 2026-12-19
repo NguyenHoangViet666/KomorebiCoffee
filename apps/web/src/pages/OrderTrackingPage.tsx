@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { Check, Clock, Radio, XCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -13,6 +14,7 @@ import { ApiError, apiFetch } from '@/lib/api';
 import { getSocket } from '@/lib/socket';
 import { useUIStore } from '@/stores/uiStore';
 import { playOrderSuccessBell } from '@/lib/sound';
+import { useReducedMotionPref } from '@/lib/motion';
 import {
   Badge,
   Button,
@@ -33,6 +35,8 @@ export interface TrackedOrderDto {
   note: string | null;
   scheduledFor: string | null;
   subtotal: number;
+  voucherCode?: string | null;
+  discountAmount?: number;
   deliveryFee: number;
   total: number;
   paymentMethod: 'MOCK_CARD' | 'MOCK_EWALLET' | 'CASH';
@@ -64,6 +68,83 @@ const TIMELINE_STEPS: OrderStatus[] = [
   'READY',
   'COMPLETED',
 ];
+
+function PourOverBrewVisual({ label, hint }: { label: string; hint: string }) {
+  const reduced = useReducedMotionPref();
+  return (
+    <div className="mt-6 pt-6 border-t border-line flex flex-col sm:flex-row items-center gap-6 bg-paper/70 p-5 border">
+      <svg
+        viewBox="0 0 120 96"
+        className="w-28 h-24 shrink-0 text-accent"
+        fill="none"
+        aria-hidden="true"
+      >
+        {/* Minimalist gooseneck kettle spout */}
+        <path
+          d="M14 26 C26 24, 34 18, 46 18 L52 18"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        {/* Animated water pour stream into V60 dripper */}
+        <motion.path
+          d="M52 19 C54 30, 56 40, 58 50"
+          stroke="currentColor"
+          strokeWidth="1.35"
+          strokeDasharray="4 4"
+          animate={reduced ? undefined : { strokeDashoffset: [0, -16] }}
+          transition={{ duration: 0.9, repeat: Infinity, ease: 'linear' }}
+        />
+        {/* V60 dripper + carafe */}
+        <path
+          d="M40 42 H76 L64 60 H52 Z"
+          stroke="#1C1C1A"
+          strokeWidth="1.35"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M44 60 H72 L78 86 H38 Z"
+          stroke="#1C1C1A"
+          strokeWidth="1.35"
+          strokeLinejoin="round"
+        />
+        {/* Gently breathing brewed coffee surface */}
+        <motion.path
+          d="M42 74 Q58 71 74 74 L76 84 H40 Z"
+          fill="currentColor"
+          fillOpacity="0.22"
+          animate={reduced ? undefined : { opacity: [0.18, 0.35, 0.18] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        {/* Rising warm steam wisps */}
+        {[50, 60, 70].map((cx, i) => (
+          <motion.path
+            key={cx}
+            d={`M${cx} 36 Q${cx - 3} 28 ${cx + 2} 20`}
+            stroke="currentColor"
+            strokeWidth="1.1"
+            strokeLinecap="round"
+            initial={{ opacity: 0.25, y: 2 }}
+            animate={reduced ? undefined : { opacity: [0.15, 0.75, 0.15], y: [3, -6, 3] }}
+            transition={{
+              duration: 2.6,
+              delay: i * 0.45,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+          />
+        ))}
+      </svg>
+      <div className="space-y-1 text-center sm:text-left">
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+          92°C · SLOW BAR IN PROGRESS
+        </p>
+        <p className="font-display text-xl text-ink">{label}</p>
+        <p className="text-xs text-ink-muted">{hint}</p>
+      </div>
+    </div>
+  );
+}
 
 export function OrderTrackingPage() {
   const { trackingToken } = useParams<{ trackingToken: string }>();
@@ -323,6 +404,13 @@ export function OrderTrackingPage() {
             })}
           </ol>
         )}
+
+        {order.status === 'PREPARING' && (
+          <PourOverBrewVisual
+            label={t('checkout:status.PREPARING')}
+            hint={t('checkout:tracking.brewingHint')}
+          />
+        )}
       </section>
 
       {/* Receipt snapshot + Customer info */}
@@ -354,6 +442,17 @@ export function OrderTrackingPage() {
           </ul>
 
           <div className="border-t border-line pt-4 space-y-1.5 text-sm">
+            {(order.discountAmount ?? 0) > 0 && (
+              <div className="flex justify-between text-accent">
+                <span>
+                  {t('checkout:summary.discount')}
+                  {order.voucherCode ? ` (${order.voucherCode})` : ''}
+                </span>
+                <span className="font-mono tabular-nums">
+                  −{formatVnd(order.discountAmount ?? 0, locale)}
+                </span>
+              </div>
+            )}
             <div className="flex justify-between text-ink-muted">
               <span>{t('checkout:summary.deliveryFee')}</span>
               <span className="font-mono tabular-nums">

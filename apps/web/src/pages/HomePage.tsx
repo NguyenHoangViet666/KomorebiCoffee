@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowUpRight, Clock, MapPin, Phone, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { formatVnd, normalizeLocale } from '@komorebi/shared';
 import { fetchMenu, fetchPublicSettings, type MenuItemDto } from '@/lib/api';
+import { useReducedMotionPref } from '@/lib/motion';
 import { KomorebiHero } from '@/components/home/KomorebiHero';
 import { BeanToCupStory } from '@/components/home/BeanToCupStory';
 import {
@@ -12,6 +14,7 @@ import {
   LineReveal,
   VelocityMarquee,
 } from '@/components/motion/RevealPrimitives';
+import { Magnetic } from '@/components/motion/Magnetic';
 import {
   Badge,
   Button,
@@ -22,6 +25,30 @@ import {
 import { MenuItemDetailModal } from '@/components/menu/MenuItemDetailModal';
 
 const DAY_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
+
+function ParallaxPlate({
+  children,
+  offset = 24,
+  className = '',
+}: {
+  children: ReactNode;
+  offset?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotionPref();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [offset, -offset]);
+
+  return (
+    <motion.div ref={ref} style={{ y }} className={`will-change-transform ${className}`}>
+      {children}
+    </motion.div>
+  );
+}
 
 export function HomePage({ introDone }: { introDone: boolean }) {
   const { t, i18n } = useTranslation(['common', 'menu']);
@@ -108,44 +135,55 @@ export function HomePage({ introDone }: { introDone: boolean }) {
               const colClass = colPatterns[idx % colPatterns.length];
 
               return (
-                <article
+                <ParallaxPlate
                   key={item.id}
-                  onClick={() => setSelectedItem(item)}
-                  className={`${colClass} group cursor-pointer`}
+                  offset={idx % 2 === 0 ? 22 : -22}
+                  className={colClass}
                 >
-                  <figure>
-                    <div className="relative">
-                      <ClipImage
-                        src={item.imageUrl ?? '/uploads/seed/menu-latte.webp'}
-                        alt={item.name}
-                        aspectClass="aspect-[4/5]"
-                        hoverCaption={`${t('menu:customize')} · ${formatVnd(item.basePrice, locale)}`}
-                        layoutId={`menu-img-${item.id}`}
-                        className="border border-line"
-                      />
-                      <button
-                        type="button"
-                        aria-label={`${t('menu:addToCart')} ${item.name}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedItem(item);
-                        }}
-                        className="absolute top-3 right-3 w-11 h-11 bg-paper/92 border border-line text-ink hover:bg-accent hover:text-paper hover:border-accent flex items-center justify-center transition-colors"
-                      >
-                        <Plus size={16} strokeWidth={1.25} />
-                      </button>
-                    </div>
+                  <article
+                    data-cursor="XEM"
+                    onClick={() => setSelectedItem(item)}
+                    className="group cursor-pointer"
+                  >
+                    <figure>
+                      <div className="relative">
+                        <ClipImage
+                          src={item.imageUrl ?? '/uploads/seed/menu-latte.webp'}
+                          alt={item.name}
+                          aspectClass="aspect-[4/5]"
+                          hoverCaption={`${t('menu:customize')} · ${formatVnd(item.basePrice, locale)}`}
+                          layoutId={`menu-img-${item.id}`}
+                          className="border border-line"
+                        />
+                        <div className="absolute top-3 right-3">
+                          <Magnetic strength={0.3}>
+                            <button
+                              type="button"
+                              data-cursor="THÊM"
+                              aria-label={`${t('menu:addToCart')} ${item.name}`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedItem(item);
+                              }}
+                              className="w-11 h-11 bg-paper/92 border border-line text-ink hover:bg-accent hover:text-paper hover:border-accent flex items-center justify-center transition-colors"
+                            >
+                              <Plus size={16} strokeWidth={1.25} />
+                            </button>
+                          </Magnetic>
+                        </div>
+                      </div>
 
-                    <FigureCaption
-                      index={`Fig. ${String(idx + 1).padStart(2, '0')}`}
-                      title={item.name}
-                      meta={formatVnd(item.basePrice, locale)}
-                    />
-                    <p className="mt-2.5 text-sm text-ink-muted leading-relaxed line-clamp-2 max-w-md">
-                      {item.description}
-                    </p>
-                  </figure>
-                </article>
+                      <FigureCaption
+                        index={`Fig. ${String(idx + 1).padStart(2, '0')}`}
+                        title={item.name}
+                        meta={formatVnd(item.basePrice, locale)}
+                      />
+                      <p className="mt-2.5 text-sm text-ink-muted leading-relaxed line-clamp-2 max-w-md">
+                        {item.description}
+                      </p>
+                    </figure>
+                  </article>
+                </ParallaxPlate>
               );
             })}
           </div>
@@ -182,32 +220,38 @@ export function HomePage({ introDone }: { introDone: boolean }) {
             </blockquote>
 
             <div className="pt-2">
-              <Link to="/reservations">
-                <Button variant="secondary">{t('common:home.ctaReserve')}</Button>
-              </Link>
+              <Magnetic>
+                <Link to="/reservations">
+                  <Button variant="secondary">{t('common:home.ctaReserve')}</Button>
+                </Link>
+              </Magnetic>
             </div>
           </div>
 
           <div className="col-span-4 md:col-span-5 space-y-6">
-            <figure>
-              <ClipImage
-                src="/uploads/seed/editorial-space.webp"
-                alt="Komorebi Coffee minimalist wood interior"
-                aspectClass="aspect-[16/10]"
-                className="border border-line"
-              />
-              <FigureCaption index="Fig. 07" title="Saigon Space · Raw Oak & Washi" />
-            </figure>
+            <ParallaxPlate offset={18}>
+              <figure data-cursor="XEM">
+                <ClipImage
+                  src="/uploads/seed/editorial-space.webp"
+                  alt="Komorebi Coffee minimalist wood interior"
+                  aspectClass="aspect-[16/10]"
+                  className="border border-line"
+                />
+                <FigureCaption index="Fig. 07" title="Saigon Space · Raw Oak & Washi" />
+              </figure>
+            </ParallaxPlate>
 
-            <figure className="md:w-4/5 md:ml-auto">
-              <ClipImage
-                src="/uploads/seed/editorial-craft.webp"
-                alt="Barista hand-pouring coffee"
-                aspectClass="aspect-[3/4]"
-                className="border border-line"
-              />
-              <FigureCaption index="Fig. 08" title="Slow Bar Craft" />
-            </figure>
+            <ParallaxPlate offset={-20} className="md:w-4/5 md:ml-auto">
+              <figure data-cursor="XEM">
+                <ClipImage
+                  src="/uploads/seed/editorial-craft.webp"
+                  alt="Barista hand-pouring coffee"
+                  aspectClass="aspect-[3/4]"
+                  className="border border-line"
+                />
+                <FigureCaption index="Fig. 08" title="Slow Bar Craft" />
+              </figure>
+            </ParallaxPlate>
           </div>
         </div>
       </section>

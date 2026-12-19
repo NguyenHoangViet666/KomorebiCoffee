@@ -28,6 +28,22 @@
     "noteLabel": "バリスタへのメモ",
     "notePlaceholder": "例：氷別添え、熱めなど",
     "quantity": "数量",
-    "requiredMissing": "必須項目をすべて選択してください"
+    "requiredMissing": "必須項目をすべて選択してください",
+    "tastingTitle": "テイスティングノート",
+    "body": "コク",
+    "richness": "濃厚さ",
+    "acidity": "酸味",
+    "texture": "食感",
+    "sweetness": "甘み",
+    "caffeine": "カフェイン",
+    "pairingTitle": "おすすめのペアリング",
+    "addPairing": "一緒に追加",
+    "reviewsTitle": "購入者の感想",
+    "noReviews": "まだレビューはありません。",
+    "writeReview": "感想を書く",
+    "reviewPlaceholder": "香りや後味の印象を教えてください…",
+    "reviewSubmit": "レビューを投稿",
+    "reviewOnlyBuyers": "この商品を含む完了済み注文があるお客様のみ投稿できます。",
+    "reviewSaved": "レビューを投稿しました。ありがとうございます！"
   }
 }

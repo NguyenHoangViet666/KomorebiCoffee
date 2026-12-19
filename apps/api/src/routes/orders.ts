@@ -11,6 +11,7 @@ import {
 import { prisma } from '../lib/prisma.js';
 import { getShopSettings, isShopOpenNow } from '../lib/settings.js';
 import { emitOrderCreated, emitOrderUpdated } from '../lib/socket.js';
+import { evaluateVoucher } from '../lib/vouchers.js';
 import { AppError } from '../middleware/error.js';
 
 export const ordersRouter = Router();
@@ -215,67 +216,94 @@ ordersRouter.post('/orders', orderCreateLimiter, async (req, res, next) => {
       });
     }
 
+    let voucherId: string | null = null;
+    let voucherCode: string | null = null;
+    let discountAmount = 0;
+
+    if (input.voucherCode && input.voucherCode.trim().length > 0) {
+      const evaluated = await evaluateVoucher(input.voucherCode, subtotal);
+      voucherId = evaluated.voucher.id;
+      voucherCode = evaluated.voucher.code;
+      discountAmount = evaluated.discountAmount;
+    }
+
     const deliveryFee =
       input.type === 'DELIVERY'
         ? subtotal >= settings.freeDeliveryThreshold
           ? 0
           : settings.deliveryFee
         : 0;
-    const total = subtotal + deliveryFee;
+    const total = Math.max(0, subtotal - discountAmount) + deliveryFee;
 
     const trackingToken = crypto.randomBytes(16).toString('hex'); // 32 hex chars
 
-    // Create order with retry in case of concurrent daily order code collision
+    // Create order (and atomically consume voucher if applied)
     let createdOrder = null;
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const code = await generateDailyOrderCode();
       try {
-        createdOrder = await prisma.order.create({
-          data: {
-            code,
-            type: input.type,
-            status: 'PENDING',
-            userId: req.user?.id ?? null,
-            tableId: table?.id ?? null,
-            customerName:
-              input.customerName?.trim() || (table ? table.name : req.user?.name ?? 'Guest'),
-            phone: input.phone?.trim() || req.user?.phone || null,
-            address: input.type === 'DELIVERY' ? input.address?.trim() ?? null : null,
-            note: input.note?.trim() || null,
-            scheduledFor: input.scheduledFor ? new Date(input.scheduledFor) : null,
-            subtotal,
-            deliveryFee,
-            total,
-            paymentMethod: input.paymentMethod,
-            paymentStatus: 'UNPAID',
-            trackingToken,
-            locale,
-            items: {
-              create: preparedItems,
-            },
-            statusHistory: {
-              create: {
-                fromStatus: null,
-                toStatus: 'PENDING',
-                changedByUserId: req.user?.id ?? null,
+        createdOrder = await prisma.$transaction(async (tx) => {
+          if (voucherId) {
+            const v = await tx.voucher.findUnique({ where: { id: voucherId } });
+            if (!v || !v.isActive || (v.maxUses !== null && v.usedCount >= v.maxUses)) {
+              throw new AppError(400, 'VOUCHER_EXHAUSTED', 'This promo code is no longer available');
+            }
+            await tx.voucher.update({
+              where: { id: voucherId },
+              data: { usedCount: { increment: 1 } },
+            });
+          }
+
+          return tx.order.create({
+            data: {
+              code,
+              type: input.type,
+              status: 'PENDING',
+              userId: req.user?.id ?? null,
+              tableId: table?.id ?? null,
+              customerName:
+                input.customerName?.trim() || (table ? table.name : req.user?.name ?? 'Guest'),
+              phone: input.phone?.trim() || req.user?.phone || null,
+              address: input.type === 'DELIVERY' ? input.address?.trim() ?? null : null,
+              note: input.note?.trim() || null,
+              scheduledFor: input.scheduledFor ? new Date(input.scheduledFor) : null,
+              subtotal,
+              voucherCode,
+              discountAmount,
+              deliveryFee,
+              total,
+              paymentMethod: input.paymentMethod,
+              paymentStatus: 'UNPAID',
+              trackingToken,
+              locale,
+              items: {
+                create: preparedItems,
               },
+              statusHistory: {
+                create: {
+                  fromStatus: null,
+                  toStatus: 'PENDING',
+                  changedByUserId: req.user?.id ?? null,
+                },
+              },
+              payments:
+                input.paymentMethod === 'CASH'
+                  ? {
+                      create: {
+                        method: 'CASH',
+                        amount: total,
+                        status: 'UNPAID',
+                        providerRef: 'CASH',
+                      },
+                    }
+                  : undefined,
             },
-            payments:
-              input.paymentMethod === 'CASH'
-                ? {
-                    create: {
-                      method: 'CASH',
-                      amount: total,
-                      status: 'UNPAID',
-                      providerRef: 'CASH',
-                    },
-                  }
-                : undefined,
-          },
-          include: ORDER_DETAIL_INCLUDE,
+            include: ORDER_DETAIL_INCLUDE,
+          });
         });
         break;
       } catch (err: unknown) {
+        if (err instanceof AppError) throw err;
         const prismaErr = err as { code?: string };
         if (prismaErr?.code === 'P2002' && attempt < 2) {
           continue;

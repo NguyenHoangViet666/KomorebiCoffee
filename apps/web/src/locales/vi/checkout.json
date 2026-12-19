@@ -37,7 +37,8 @@
     "title": "Tóm tắt đơn hàng",
     "deliveryFee": "Phí giao hàng",
     "free": "Miễn phí",
-    "total": "Tổng cộng"
+    "total": "Tổng cộng",
+    "discount": "Giảm giá ưu đãi"
   },
   "submit": "Đặt món ngay",
   "validation": {
@@ -50,7 +51,8 @@
     "liveConnected": "Đang đồng bộ trực tiếp",
     "cancelOrder": "Huỷ đơn hàng",
     "cancelConfirmTitle": "Xác nhận huỷ đơn {{code}}?",
-    "cancelConfirmDesc": "Hành động này không thể hoàn tác sau khi đơn được huỷ."
+    "cancelConfirmDesc": "Hành động này không thể hoàn tác sau khi đơn được huỷ.",
+    "brewingHint": "Barista đang pha chế thủ công — trạng thái sẽ tự cập nhật ngay khi sẵn sàng."
   },
   "status": {
     "PENDING": "Chờ xác nhận",
@@ -65,5 +67,13 @@
     "PAID": "Đã thanh toán",
     "FAILED": "Thanh toán lỗi",
     "REFUNDED": "Đã hoàn tiền"
+  },
+  "voucher": {
+    "label": "Mã ưu đãi",
+    "placeholder": "Nhập mã (vd: KOMOREBI10)",
+    "apply": "Áp dụng",
+    "remove": "Gỡ mã",
+    "applied": "Đã áp dụng mã {{code}}",
+    "hint": "Mã thử nghiệm: KOMOREBI10 (-10%) · CHAOQUAN (-20.000 ₫)"
   }
 }

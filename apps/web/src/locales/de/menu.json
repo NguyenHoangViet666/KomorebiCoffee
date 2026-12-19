@@ -28,6 +28,22 @@
     "noteLabel": "Hinweis für den Barista",
     "notePlaceholder": "z. B. Eis separat, extra heiß...",
     "quantity": "Menge",
-    "requiredMissing": "Bitte alle Pflichtoptionen wählen"
+    "requiredMissing": "Bitte alle Pflichtoptionen wählen",
+    "tastingTitle": "Geschmacksprofil",
+    "body": "Körper",
+    "richness": "Fülle",
+    "acidity": "Säure",
+    "texture": "Textur",
+    "sweetness": "Süße",
+    "caffeine": "Koffein",
+    "pairingTitle": "Passt wunderbar zu",
+    "addPairing": "Dazu legen",
+    "reviewsTitle": "Verifizierte Gästestimmen",
+    "noReviews": "Noch keine Bewertungen für diesen Artikel.",
+    "writeReview": "Ihre Verkostungsnotiz",
+    "reviewPlaceholder": "Beschreiben Sie Aroma, Balance oder Genussmoment...",
+    "reviewSubmit": "Bewertung senden",
+    "reviewOnlyBuyers": "Nur Gäste mit einer abgeschlossenen Bestellung dieses Artikels können bewerten.",
+    "reviewSaved": "Vielen Dank für Ihre Bewertung!"
   }
 }

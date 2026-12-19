@@ -28,6 +28,22 @@
     "noteLabel": "Note for the barista",
     "notePlaceholder": "e.g. ice on the side, extra hot...",
     "quantity": "Quantity",
-    "requiredMissing": "Please complete all required selections"
+    "requiredMissing": "Please complete all required selections",
+    "tastingTitle": "Tasting Profile",
+    "body": "Body",
+    "richness": "Richness",
+    "acidity": "Acidity",
+    "texture": "Texture",
+    "sweetness": "Sweetness",
+    "caffeine": "Caffeine",
+    "pairingTitle": "Pairs nicely with",
+    "addPairing": "Add pairing",
+    "reviewsTitle": "Verified Guest Notes",
+    "noReviews": "No tasting notes yet for this item.",
+    "writeReview": "Share your tasting note",
+    "reviewPlaceholder": "Describe the aroma, balance, or pairing experience...",
+    "reviewSubmit": "Post review",
+    "reviewOnlyBuyers": "Only guests with a completed order containing this item can leave a review.",
+    "reviewSaved": "Thank you for sharing your review!"
   }
 }

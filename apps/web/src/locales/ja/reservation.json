@@ -27,5 +27,14 @@
     "COMPLETED": "利用完了",
     "CANCELLED": "キャンセル",
     "NO_SHOW": "無断キャンセル"
+  },
+  "floorPlan": {
+    "title": "3エリア空席マップ",
+    "subtitle": "{{time}} のご希望エリアを選択できます（最適な空席を自動で割り当てます）。",
+    "anyArea": "指定なし",
+    "available": "空席",
+    "booked": "予約済",
+    "tooSmall": "席数不足",
+    "preferredArea": "希望エリア"
   }
 }

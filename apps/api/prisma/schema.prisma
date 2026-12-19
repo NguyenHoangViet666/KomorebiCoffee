@@ -55,6 +55,11 @@ enum ReservationStatus {
   NO_SHOW
 }
 
+enum VoucherDiscountType {
+  PERCENT
+  FIXED
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -72,6 +77,7 @@ model User {
   reservations         Reservation[]
   statusChanges        OrderStatusHistory[]
   resolvedStaffCalls   StaffCall[]
+  reviews              Review[]
 }
 
 model Category {
@@ -116,6 +122,7 @@ model MenuItem {
   translations MenuItemTranslation[]
   optionGroups MenuItemOptionGroup[]
   orderItems   OrderItem[]
+  reviews      Review[]
 
   @@index([categoryId, sortOrder])
 }
@@ -233,9 +240,11 @@ model Order {
   address       String?       @db.VarChar(300)
   note          String?       @db.Text
   scheduledFor  DateTime?
-  subtotal      Int
-  deliveryFee   Int           @default(0)
-  total         Int
+  subtotal       Int
+  voucherCode    String?       @db.VarChar(40)
+  discountAmount Int           @default(0)
+  deliveryFee    Int           @default(0)
+  total          Int
   paymentMethod PaymentMethod
   paymentStatus PaymentStatus @default(UNPAID)
   trackingToken String        @unique @db.VarChar(64)
@@ -345,4 +354,36 @@ model Setting {
   value     Json
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Voucher {
+  id            String              @id @default(cuid())
+  code          String              @unique @db.VarChar(40)
+  description   String              @default("") @db.VarChar(200)
+  discountType  VoucherDiscountType
+  discountValue Int
+  minSubtotal   Int                 @default(0)
+  maxDiscount   Int?
+  maxUses       Int?
+  usedCount     Int                 @default(0)
+  expiresAt     DateTime?
+  isActive      Boolean             @default(true)
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  userId     String
+  menuItemId String
+  rating     Int
+  comment    String   @db.Text
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, menuItemId])
+  @@index([menuItemId, createdAt])
 }

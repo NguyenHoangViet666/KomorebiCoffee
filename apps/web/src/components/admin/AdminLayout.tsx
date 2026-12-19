@@ -11,6 +11,7 @@ import {
   QrCode,
   ReceiptText,
   Settings,
+  Ticket,
   Users,
   Volume2,
   VolumeX,
@@ -71,6 +72,7 @@ export function AdminLayout({
     { to: '/admin/tables', label: t('admin:nav.tables'), icon: QrCode, adminOnly: false },
     { to: '/admin/reservations', label: t('admin:nav.reservations'), icon: CalendarClock, adminOnly: false },
     { to: '/admin/stats', label: t('admin:nav.stats'), icon: BarChart3, adminOnly: true },
+    { to: '/admin/vouchers', label: t('admin:nav.vouchers'), icon: Ticket, adminOnly: true },
     { to: '/admin/staff', label: t('admin:nav.staff'), icon: Users, adminOnly: true },
     { to: '/admin/settings', label: t('admin:nav.settings'), icon: Settings, adminOnly: true },
   ];

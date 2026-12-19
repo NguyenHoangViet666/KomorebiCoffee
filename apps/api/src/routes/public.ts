@@ -89,24 +89,26 @@ publicRouter.get('/settings/public', async (_req, res, next) => {
 publicRouter.get('/menu', async (req, res, next) => {
   try {
     const locale = resolveRequestLocale(req);
-    const categories = await prisma.category.findMany({
-      where: { isActive: true },
-      orderBy: { sortOrder: 'asc' },
-      include: {
-        translations: true,
-        items: {
-          orderBy: { sortOrder: 'asc' },
-          include: {
-            translations: true,
-            optionGroups: {
-              orderBy: { sortOrder: 'asc' },
-              include: {
-                optionGroup: {
-                  include: {
-                    translations: true,
-                    options: {
-                      orderBy: { sortOrder: 'asc' },
-                      include: { translations: true },
+    const [categories, reviewAggs] = await Promise.all([
+      prisma.category.findMany({
+        where: { isActive: true },
+        orderBy: { sortOrder: 'asc' },
+        include: {
+          translations: true,
+          items: {
+            orderBy: { sortOrder: 'asc' },
+            include: {
+              translations: true,
+              optionGroups: {
+                orderBy: { sortOrder: 'asc' },
+                include: {
+                  optionGroup: {
+                    include: {
+                      translations: true,
+                      options: {
+                        orderBy: { sortOrder: 'asc' },
+                        include: { translations: true },
+                      },
                     },
                   },
                 },
@@ -114,8 +116,23 @@ publicRouter.get('/menu', async (req, res, next) => {
             },
           },
         },
-      },
-    });
+      }),
+      prisma.review.groupBy({
+        by: ['menuItemId'],
+        _avg: { rating: true },
+        _count: { rating: true },
+      }),
+    ]);
+
+    const ratingMap = new Map(
+      reviewAggs.map((r) => [
+        r.menuItemId,
+        {
+          avg: r._avg.rating ? Math.round(r._avg.rating * 10) / 10 : 0,
+          count: r._count.rating,
+        },
+      ]),
+    );
 
     const data = categories.map((cat) => {
       const catTr = resolveTranslation(cat.translations, locale);
@@ -126,6 +143,7 @@ publicRouter.get('/menu', async (req, res, next) => {
         name: catTr?.name ?? cat.slug,
         items: cat.items.map((item) => {
           const itemTr = resolveTranslation(item.translations, locale);
+          const rating = ratingMap.get(item.id);
           return {
             id: item.id,
             categoryId: item.categoryId,
@@ -139,6 +157,8 @@ publicRouter.get('/menu', async (req, res, next) => {
             isFeatured: item.isFeatured,
             sortOrder: item.sortOrder,
             tags: Array.isArray(item.tags) ? (item.tags as string[]) : [],
+            ratingAvg: rating?.avg ?? 0,
+            ratingCount: rating?.count ?? 0,
             optionGroups: item.optionGroups.map((link) =>
               serializeOptionGroup(link.optionGroup, locale),
             ),

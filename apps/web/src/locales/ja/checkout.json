@@ -37,7 +37,8 @@
     "title": "ご注文内容",
     "deliveryFee": "配達料",
     "free": "無料",
-    "total": "合計"
+    "total": "合計",
+    "discount": "クーポン割引"
   },
   "submit": "注文を確定する",
   "validation": {
@@ -50,7 +51,8 @@
     "liveConnected": "リアルタイム接続中",
     "cancelOrder": "注文をキャンセル",
     "cancelConfirmTitle": "注文 {{code}} をキャンセルしますか？",
-    "cancelConfirmDesc": "キャンセル後は元に戻せません。"
+    "cancelConfirmDesc": "キャンセル後は元に戻せません。",
+    "brewingHint": "バリスタが丁寧に抽出中です。準備ができ次第リアルタイムで更新されます。"
   },
   "status": {
     "PENDING": "確認待ち",
@@ -65,5 +67,13 @@
     "PAID": "支払い済み",
     "FAILED": "決済失敗",
     "REFUNDED": "返金済み"
+  },
+  "voucher": {
+    "label": "クーポンコード",
+    "placeholder": "コードを入力 (例: KOMOREBI10)",
+    "apply": "適用",
+    "remove": "解除",
+    "applied": "{{code}} を適用しました",
+    "hint": "デモコード: KOMOREBI10 (-10%) · CHAOQUAN (-20,000 ₫)"
   }
 }

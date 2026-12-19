@@ -27,5 +27,14 @@
     "COMPLETED": "已完成",
     "CANCELLED": "已取消",
     "NO_SHOW": "未到店"
+  },
+  "floorPlan": {
+    "title": "三区实时桌位图",
+    "subtitle": "可为 {{time}} 选择偏好区域（系统仍会自动分配最合适的空桌）。",
+    "anyArea": "任意区域",
+    "available": "空闲",
+    "booked": "已预订",
+    "tooSmall": "座位数不足",
+    "preferredArea": "偏好区域"
   }
 }

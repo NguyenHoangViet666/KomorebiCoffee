@@ -65,6 +65,7 @@ export const createOrderSchema = z
     note: z.string().trim().max(500).optional(),
     scheduledFor: z.string().datetime().nullable().optional(),
     paymentMethod: paymentMethodSchema,
+    voucherCode: z.string().trim().max(40).optional(),
     locale: localeSchema.default('vi'),
     items: z.array(orderItemInputSchema).min(1).max(50),
   })
@@ -130,7 +131,37 @@ export const createReservationSchema = z.object({
   name: z.string().trim().min(1).max(100),
   phone: vnPhoneSchema,
   email: z.string().trim().email().optional().or(z.literal('')).transform((v) => (v === '' ? undefined : v)),
+  preferredArea: z.string().trim().max(80).optional(),
   note: z.string().trim().max(400).optional(),
+});
+
+export const voucherDiscountTypeSchema = z.enum(['PERCENT', 'FIXED']);
+
+export const validateVoucherSchema = z.object({
+  code: z.string().trim().min(1).max(40),
+  subtotal: z.number().int().min(0),
+});
+
+export const createVoucherSchema = z.object({
+  code: z
+    .string()
+    .trim()
+    .min(2)
+    .max(40)
+    .regex(/^[A-Za-z0-9_-]+$/, 'INVALID_VOUCHER_CODE'),
+  description: z.string().trim().max(200).default(''),
+  discountType: voucherDiscountTypeSchema,
+  discountValue: z.number().int().min(1).max(10000000),
+  minSubtotal: z.number().int().min(0).max(50000000).default(0),
+  maxDiscount: z.number().int().min(1000).max(10000000).nullable().optional(),
+  maxUses: z.number().int().min(1).max(1000000).nullable().optional(),
+  expiresAt: z.string().datetime().nullable().optional(),
+  isActive: z.boolean().default(true),
+});
+
+export const createReviewSchema = z.object({
+  rating: z.number().int().min(1).max(5),
+  comment: z.string().trim().min(2).max(500),
 });
 
 export const updateOrderStatusSchema = z.object({

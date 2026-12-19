@@ -10,7 +10,8 @@
     "staff": "Staff",
     "settings": "Settings",
     "storefront": "View Storefront",
-    "logout": "Sign Out"
+    "logout": "Sign Out",
+    "vouchers": "Vouchers"
   },
   "login": {
     "eyebrow": "Internal Operations",
@@ -108,5 +109,21 @@
     "title": "Shop Settings",
     "forceOpen": "Force Open Override (allows testing orders at any hour)",
     "saved": "Shop settings saved."
+  },
+  "vouchers": {
+    "eyebrow": "Promotions · ADMIN Only",
+    "title": "Promo Codes & Vouchers",
+    "addVoucher": "Create Voucher",
+    "code": "Code",
+    "description": "Description",
+    "type": "Discount Type",
+    "value": "Value",
+    "minSubtotal": "Min Subtotal (VND)",
+    "maxDiscount": "Max Discount (VND)",
+    "maxUses": "Usage Limit",
+    "expiresAt": "Expires At",
+    "active": "Active",
+    "inactive": "Paused",
+    "deleteConfirm": "Delete this voucher code?"
   }
 }

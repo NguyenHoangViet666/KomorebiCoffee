@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +10,7 @@ import { MobileBottomNav } from './MobileBottomNav';
 import { FullscreenMenu } from './FullscreenMenu';
 import { CartDrawer } from './CartDrawer';
 import { FlyToCartOverlay } from '@/components/motion/RevealPrimitives';
+import { EditorialCursor } from '@/components/motion/EditorialCursor';
 
 export function Footer() {
   const { t } = useTranslation('common');
@@ -106,6 +107,12 @@ export function Footer() {
 export function StorefrontLayout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const reduced = useReducedMotionPref();
+  const mountedRef = useRef(false);
+  const showShojiCurtain = mountedRef.current && !reduced;
+
+  useEffect(() => {
+    mountedRef.current = true;
+  }, []);
 
   return (
     <div className="min-h-screen bg-paper text-ink flex flex-col">
@@ -119,26 +126,34 @@ export function StorefrontLayout({ children }: { children: ReactNode }) {
       <FullscreenMenu />
       <CartDrawer />
       <FlyToCartOverlay />
+      <EditorialCursor />
 
-      {/* Thin editorial ink transition hairline & subtle washi veil on route change */}
-      {!reduced && (
+      {/* Tactile Shoji curtain & ink sweep on route navigation (skips initial mount owned by Preloader) */}
+      {showShojiCurtain && (
         <>
           <motion.div
             key={`bar-${pathname}`}
             aria-hidden="true"
             initial={{ scaleX: 0, opacity: 1 }}
             animate={{ scaleX: 1, opacity: 0 }}
-            transition={{ duration: 0.65, ease: MOTION.ease.expo }}
-            className="fixed top-0 inset-x-0 h-[2px] bg-accent origin-left z-[90] pointer-events-none"
+            transition={{ duration: 0.68, ease: MOTION.ease.expo }}
+            className="fixed top-0 inset-x-0 h-[2px] bg-accent origin-left z-[92] pointer-events-none"
           />
           <motion.div
-            key={`veil-${pathname}`}
+            key={`shoji-${pathname}`}
             aria-hidden="true"
-            initial={{ opacity: 0.42 }}
-            animate={{ opacity: 0 }}
-            transition={{ duration: 0.45, ease: MOTION.ease.expo }}
-            className="fixed inset-0 bg-paper z-[89] pointer-events-none"
-          />
+            initial={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 0.96 }}
+            animate={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.96 }}
+            transition={{ duration: 0.54, ease: MOTION.ease.expo }}
+            className="fixed inset-0 bg-paper z-[91] pointer-events-none flex items-center justify-center border-b border-line"
+          >
+            <div className="flex items-center gap-3 text-ink-muted/70">
+              <span className="font-display text-2xl tracking-[0.3em]">木漏れ日</span>
+              <span className="w-6 h-6 border border-accent/60 text-accent font-display text-[10px] flex items-center justify-center">
+                木
+              </span>
+            </div>
+          </motion.div>
         </>
       )}
 
@@ -147,7 +162,7 @@ export function StorefrontLayout({ children }: { children: ReactNode }) {
         key={pathname}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: reduced ? 0.16 : 0.4, ease: MOTION.ease.expo }}
+        transition={{ duration: reduced ? 0.16 : 0.42, ease: MOTION.ease.expo }}
         className="flex-1 pt-16"
       >
         {children}

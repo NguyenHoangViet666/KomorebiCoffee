@@ -10,7 +10,8 @@
     "staff": "Nhân viên",
     "settings": "Cài đặt quán",
     "storefront": "Xem trang khách",
-    "logout": "Đăng xuất"
+    "logout": "Đăng xuất",
+    "vouchers": "Mã giảm giá"
   },
   "login": {
     "eyebrow": "Cổng vận hành nội bộ",
@@ -108,5 +109,21 @@
     "title": "Cài đặt Komorebi",
     "forceOpen": "Bật mở cửa thủ công (forceOpen — hỗ trợ test mọi giờ)",
     "saved": "Đã lưu cài đặt quán."
+  },
+  "vouchers": {
+    "eyebrow": "Ưu đãi & Khuyến mãi · Chỉ ADMIN",
+    "title": "Quản lý mã giảm giá",
+    "addVoucher": "Tạo mã giảm giá",
+    "code": "Mã code",
+    "description": "Mô tả",
+    "type": "Loại giảm",
+    "value": "Giá trị",
+    "minSubtotal": "Đơn tối thiểu (₫)",
+    "maxDiscount": "Giảm tối đa (₫)",
+    "maxUses": "Giới hạn lượt",
+    "expiresAt": "Hạn dùng",
+    "active": "Đang mở",
+    "inactive": "Tạm ngưng",
+    "deleteConfirm": "Xoá mã giảm giá này?"
   }
 }

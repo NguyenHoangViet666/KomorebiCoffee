@@ -15,7 +15,25 @@
 | **M6** — Đặt bàn (khách + admin) | ✅ Hoàn thành | Commit `09be140` |
 | **M7** — Thống kê & xuất CSV | ✅ Hoàn thành | Commit `5a29e80` |
 | **M8** — Tài khoản khách, nhân viên, cài đặt quán | ✅ Hoàn thành | Commit `4231913` |
-| **M9** — Đánh bóng UI toàn site, responsive 6 độ rộng, README | ✅ Hoàn thành | Hoàn tất toàn bộ kiểm chứng trình duyệt, sửa 4 điểm thị giác, cập nhật ảnh chụp README & checklist mục 16 |
+| **M9** — Đánh bóng UI toàn site, responsive 6 độ rộng, README | ✅ Hoàn thành | Commit `939a995` |
+| **v2** — Nâng cấp Motion WÀO & Tính năng Quán Thực Tế | ✅ Hoàn thành | WebGL Shader 2.0, Preloader 2.0 Shoji, Custom Editorial Cursor, Magnetic CTA, 1:1 Scrubbed Curtain Story, Parallax, Velocity-Tilt Paper Menu, Pour-Over Tracking + Tasting Notes/Pairing, Voucher Full-Stack & `/admin/vouchers`, Sơ đồ 3 khu bàn trực tiếp, Đánh giá từ khách đã mua thật (`25/25` tests pass) |
+
+---
+
+## Chi tiết nâng cấp v2 (Motion WÀO & Tính năng Quán Thực Tế)
+- **Phase 1 — Motion WÀO:**
+  - `KomorebiLightCanvas.tsx`: Shader WebGL 2.0 mô phỏng bóng tán lá hữu cơ nhiều tầng + tia nắng xiên ấm + phản hồi quán tính vén tán lá theo con trỏ chuột & góc cuộn trang.
+  - `Preloader.tsx` & `KomorebiHero.tsx`: Chữ Mincho `木漏れ日` mở dần kiểu ink-wash + con dấu `木` + bộ đếm odometer trượt dọc + thoát bằng **cửa Shoji tách đôi** đồng bộ scale Hero.
+  - `StorefrontLayout.tsx`: Chuyển trang bằng **Shoji Curtain Transition** + vạch mực matcha.
+  - `BeanToCupStory.tsx`: **1:1 scrubbed vertical curtain wipe** (`clip-path: inset(...)` + micro-zoom) ăn khớp từng pixel cuộn + thanh tiến độ liên tục.
+  - `EditorialCursor.tsx` & `Magnetic.tsx`: Con trỏ vệ tinh 60fps trên desktop mở rộng thành nhãn editorial (`XEM`, `THÊM`, `CUỘN`), tự đồng bộ khi cuộn/đóng modal; nút CTA & `+` hút nhẹ magnetic.
+  - `HomePage.tsx`, `MenuPage.tsx`, `OrderTrackingPage.tsx`: Opposing scroll parallax cho Featured Spread & Editorial Essay; ảnh nổi nghiêng theo vận tốc chuột (`rotate ±7°`) ở Thực đơn giấy; minh hoạ **Pour-Over** + hơi nóng chuyển động khi đơn ở trạng thái `PREPARING`.
+- **Phase 2 — Tính năng Quán Thực Tế:**
+  - **Tasting Notes & 1-Tap Pairing (`packages/shared/src/tasting.ts`, `MenuItemDetailModal.tsx`):** Thang đo hương vị 5 nấc cho đủ 42 món + gợi ý 1 chạm ghép bánh Nhật/đồ uống tương ứng.
+  - **Voucher Full-Stack (Prisma migration `20261219173600_add_vouchers_and_reviews`, `vouchers.ts`, `admin-vouchers.ts`, `CheckoutPage.tsx`, `AdminVouchersPage.tsx`):** Xác thực & khấu trừ authoritative ở server trong transaction chống vượt `maxUses`, mã seed `KOMOREBI10` & `CHAOQUAN`, trang quản lý `/admin/vouchers` (chỉ `ADMIN`, chặn `STAFF` 403).
+  - **Sơ đồ 3 khu bàn trực tiếp (`reservations.ts`, `ReservationsPage.tsx`):** Hiển thị 12 bàn theo 3 khu (*Quầy bar · Trong nhà · Ban công*) cập nhật theo từng khung giờ 30 phút, cho phép chọn khu ưu tiên.
+  - **Đánh giá từ khách đã mua thật (`reviews.ts`, `MenuItemDetailModal.tsx`):** Chặn `403` nếu khách chưa có đơn `COMPLETED` chứa món đó; hiển thị điểm sao xác thực `★` ngay trên thẻ món `/menu`.
+- **Kiểm chứng v2:** `25/25` unit & Supertest integration tests pass (gồm `vouchers-and-reviews.test.ts` + 7-language key parity), `0` lỗi lint/typecheck, rà soát trực quan 12 ảnh chụp màn hình và push lên GitHub.
 
 ---
 

@@ -28,6 +28,22 @@
     "noteLabel": "给咖啡师的备注",
     "notePlaceholder": "例如：冰块分装、少奶泡...",
     "quantity": "数量",
-    "requiredMissing": "请完成所有必选项"
+    "requiredMissing": "请完成所有必选项",
+    "tastingTitle": "风味轮廓",
+    "body": "醇厚度",
+    "richness": "浓郁度",
+    "acidity": "果酸",
+    "texture": "口感",
+    "sweetness": "甜度",
+    "caffeine": "咖啡因",
+    "pairingTitle": "推荐搭配",
+    "addPairing": "一键加购",
+    "reviewsTitle": "已购顾客评价",
+    "noReviews": "暂无该饮品的评价。",
+    "writeReview": "写下您的品鉴笔记",
+    "reviewPlaceholder": "分享香气、甜度或搭配体验…",
+    "reviewSubmit": "提交评价",
+    "reviewOnlyBuyers": "仅已完成包含此商品订单的顾客可发表评价。",
+    "reviewSaved": "感谢您的评价！"
   }
 }

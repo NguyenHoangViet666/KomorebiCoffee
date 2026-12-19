@@ -71,27 +71,36 @@ export async function findBestFreeTable(
   partySize: number,
   startAt: Date,
   durationMin: number,
-): Promise<{ id: string; code: string; name: string; seats: number } | null> {
+  preferredArea?: string,
+): Promise<{ id: string; code: string; name: string; seats: number; area: string | null } | null> {
   const tables = await prisma.diningTable.findMany({
     where: { isActive: true, seats: { gte: partySize } },
     orderBy: [{ seats: 'asc' }, { code: 'asc' }],
-    select: { id: true, code: true, name: true, seats: true },
+    select: { id: true, code: true, name: true, seats: true, area: true },
   });
 
   if (tables.length === 0) return null;
+
+  const normalizedPref = preferredArea?.trim().toLowerCase();
+  const orderedTables = normalizedPref
+    ? [
+        ...tables.filter((t) => (t.area ?? '').trim().toLowerCase() === normalizedPref),
+        ...tables.filter((t) => (t.area ?? '').trim().toLowerCase() !== normalizedPref),
+      ]
+    : tables;
 
   const windowStart = new Date(startAt.getTime() - 180 * 60_000);
   const windowEnd = new Date(startAt.getTime() + (durationMin + 180) * 60_000);
   const existing = await prisma.reservation.findMany({
     where: {
-      tableId: { in: tables.map((t) => t.id) },
+      tableId: { in: orderedTables.map((t) => t.id) },
       status: { in: [...ACTIVE_RES_STATUSES] },
       startAt: { gte: windowStart, lte: windowEnd },
     },
     select: { tableId: true, startAt: true, durationMin: true },
   });
 
-  for (const tbl of tables) {
+  for (const tbl of orderedTables) {
     const busy = existing.some(
       (r) => r.tableId === tbl.id && intervalsOverlap(startAt, durationMin, r.startAt, r.durationMin),
     );
@@ -104,11 +113,12 @@ export async function findBestFreeTable(
 const availabilityQuerySchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   partySize: z.coerce.number().int().min(1).max(12),
+  time: z.string().regex(/^\d{2}:\d{2}$/).optional(),
 });
 
 reservationsRouter.get('/reservations/availability', async (req, res, next) => {
   try {
-    const { date, partySize } = availabilityQuerySchema.parse(req.query);
+    const { date, partySize, time } = availabilityQuerySchema.parse(req.query);
     const settings = await getShopSettings();
     const { dayStart, dayEnd, dayKey } = getDateBoundsVn(date);
     const hours = settings.openingHours[dayKey];
@@ -117,12 +127,12 @@ reservationsRouter.get('/reservations/availability', async (req, res, next) => {
     const maxDateMs = new Date(`${todayStr}T00:00:00Z`).getTime() + 30 * 24 * 60 * 60 * 1000;
     const reqDateMs = new Date(`${date}T00:00:00Z`).getTime();
     if (reqDateMs < new Date(`${todayStr}T00:00:00Z`).getTime() || reqDateMs > maxDateMs) {
-      res.json({ date, partySize, slots: [] });
+      res.json({ date, partySize, slots: [], floorPlan: [] });
       return;
     }
 
     if (!hours || hours.closed) {
-      res.json({ date, partySize, slots: [] });
+      res.json({ date, partySize, slots: [], floorPlan: [] });
       return;
     }
 
@@ -130,11 +140,11 @@ reservationsRouter.get('/reservations/availability', async (req, res, next) => {
     const closeMin = parseTimeToMinutes(hours.close);
     const durationMin = DEFAULT_RESERVATION_DURATION_MIN;
 
-    const [tables, existingRes] = await Promise.all([
+    const [allTables, existingRes] = await Promise.all([
       prisma.diningTable.findMany({
-        where: { isActive: true, seats: { gte: partySize } },
+        where: { isActive: true },
         orderBy: [{ seats: 'asc' }, { code: 'asc' }],
-        select: { id: true, seats: true },
+        select: { id: true, code: true, name: true, seats: true, area: true },
       }),
       prisma.reservation.findMany({
         where: {
@@ -146,6 +156,7 @@ reservationsRouter.get('/reservations/availability', async (req, res, next) => {
       }),
     ]);
 
+    const fittingTables = allTables.filter((t) => t.seats >= partySize);
     const nowMs = Date.now();
     const slots: Array<{ time: string; available: boolean; freeTables: number; canRequestPending: boolean }> = [];
 
@@ -159,7 +170,7 @@ reservationsRouter.get('/reservations/availability', async (req, res, next) => {
       if (startAt.getTime() <= nowMs) continue;
 
       let freeTables = 0;
-      for (const tbl of tables) {
+      for (const tbl of fittingTables) {
         const busy = existingRes.some(
           (r) =>
             r.tableId === tbl.id &&
@@ -176,7 +187,34 @@ reservationsRouter.get('/reservations/availability', async (req, res, next) => {
       });
     }
 
-    res.json({ date, partySize, durationMin, slots });
+    // Build live 3-zone floor plan snapshot for the requested slot (or earliest available slot)
+    const activeTime = time ?? slots.find((s) => s.available)?.time ?? slots[0]?.time;
+    const floorPlan = activeTime
+      ? (() => {
+          const slotStart = parseVnDateTime(date, activeTime);
+          return allTables
+            .slice()
+            .sort((a, b) => a.code.localeCompare(b.code))
+            .map((tbl) => {
+              const busy = existingRes.some(
+                (r) =>
+                  r.tableId === tbl.id &&
+                  intervalsOverlap(slotStart, durationMin, r.startAt, r.durationMin),
+              );
+              return {
+                id: tbl.id,
+                code: tbl.code,
+                name: tbl.name,
+                seats: tbl.seats,
+                area: tbl.area ?? 'Trong nhà',
+                available: !busy,
+                fitsParty: tbl.seats >= partySize,
+              };
+            });
+        })()
+      : [];
+
+    res.json({ date, partySize, durationMin, activeTime: activeTime ?? null, slots, floorPlan });
   } catch (err) {
     next(err);
   }
@@ -220,7 +258,12 @@ reservationsRouter.post('/reservations', async (req, res, next) => {
       throw new AppError(400, 'PAST_TIME_NOT_ALLOWED', 'Cannot book a reservation time in the past');
     }
 
-    const freeTable = await findBestFreeTable(input.partySize, startAt, durationMin);
+    const freeTable = await findBestFreeTable(
+      input.partySize,
+      startAt,
+      durationMin,
+      input.preferredArea,
+    );
     const code = `RSV-${input.date.replace(/-/g, '').slice(2)}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
     const cancelToken = crypto.randomBytes(16).toString('hex');
 

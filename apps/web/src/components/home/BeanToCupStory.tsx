@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { useGSAP } from '@gsap/react';
-import { useReducedMotionPref } from '@/lib/motion';
+import { MOTION, useReducedMotionPref } from '@/lib/motion';
 import { EditorialIndex } from '@/components/ui/EditorialPrimitives';
 
 const CHAPTER_IMAGES = [
@@ -19,13 +20,18 @@ const CHAPTER_META = [
 ];
 
 /**
- * Scroll-pinned 4-chapter editorial storytelling section ("Từ hạt đến ly").
- * Pins smoothly on desktop with GSAP ScrollTrigger (01 — 04 progress indicator);
- * degrades gracefully to a readable vertical magazine sequence on mobile or reduced-motion.
+ * Scroll-scrubbed 4-chapter editorial storytelling ("Từ hạt đến ly"):
+ * - Desktop: Sticky frame inside a 300vh container driven 1:1 by GSAP ScrollTrigger.
+ * - Each subsequent plate wipes upward via continuous clip-path inset() + micro-zoom scale,
+ *   while the 01—04 progress bar fills fluidly with zero React render jank.
+ * - Mobile / reduced-motion: Clean vertical magazine sequence.
  */
 export function BeanToCupStory() {
   const { t } = useTranslation('common');
   const sectionRef = useRef<HTMLElement>(null);
+  const progressBarRef = useRef<HTMLSpanElement>(null);
+  const plateRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const imgRefs = useRef<Array<HTMLImageElement | null>>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const reduced = useReducedMotionPref();
 
@@ -60,10 +66,39 @@ export function BeanToCupStory() {
     },
   ];
 
+  const applyProgress = (p: number) => {
+    const clamped = Math.max(0, Math.min(1, p));
+    if (progressBarRef.current) {
+      progressBarRef.current.style.transform = `scaleX(${Math.max(0.06, clamped)})`;
+    }
+
+    // 3 transitions across 4 chapters: [0..1/3], [1/3..2/3], [2/3..1]
+    const seg = 1 / 3;
+    for (let i = 0; i < 4; i++) {
+      const plate = plateRefs.current[i];
+      const img = imgRefs.current[i];
+      if (!plate || !img) continue;
+      if (i === 0) {
+        plate.style.clipPath = 'inset(0% 0% 0% 0%)';
+        const drift = 1 + Math.min(1, clamped / seg) * 0.05;
+        img.style.transform = `scale(${drift.toFixed(4)})`;
+      } else {
+        const start = (i - 1) * seg;
+        const local = Math.max(0, Math.min(1, (clamped - start) / seg));
+        const topClip = (1 - local) * 100;
+        plate.style.clipPath = `inset(${topClip.toFixed(2)}% 0% 0% 0%)`;
+        const scale = 1.1 - local * 0.1;
+        img.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+    }
+  };
+
   useGSAP(
     () => {
       if (reduced || typeof window === 'undefined') return;
       if (window.innerWidth < 1024) return;
+
+      applyProgress(0);
 
       let cancelled = false;
       let stInstance: { kill: () => void } | null = null;
@@ -82,10 +117,11 @@ export function BeanToCupStory() {
             start: 'top top',
             end: 'bottom bottom',
             invalidateOnRefresh: true,
-            scrub: 0.2,
+            scrub: true,
             onUpdate: (self) => {
-              const idx = Math.min(3, Math.floor(self.progress * 4));
-              setActiveIndex(idx);
+              applyProgress(self.progress);
+              const nextIdx = Math.min(3, Math.floor(self.progress * 3.999));
+              setActiveIndex((prev) => (prev === nextIdx ? prev : nextIdx));
             },
           });
         } catch {
@@ -109,8 +145,9 @@ export function BeanToCupStory() {
       const rect = sectionRef.current.getBoundingClientRect();
       const sectionTop = rect.top + window.scrollY;
       const scrollable = Math.max(0, sectionRef.current.offsetHeight - window.innerHeight);
-      const targetY = sectionTop + (scrollable * (idx + 0.15)) / chapters.length;
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
+      const targetProgress = idx === 0 ? 0.02 : idx === 3 ? 0.99 : idx / 3;
+      applyProgress(targetProgress);
+      window.scrollTo({ top: sectionTop + scrollable * targetProgress, behavior: 'smooth' });
     }
   };
 
@@ -118,10 +155,10 @@ export function BeanToCupStory() {
     <section
       ref={sectionRef}
       className={`relative bg-paper border-y border-line py-20 lg:py-0 ${
-        reduced ? '' : 'lg:h-[260vh]'
+        reduced ? '' : 'lg:h-[300vh]'
       }`}
     >
-      {/* Desktop sticky storytelling layout — avoids DOM pin-spacer overlaps */}
+      {/* Desktop sticky 1:1 scrubbed storytelling frame */}
       <div
         className={`hidden lg:flex max-w-[1440px] mx-auto px-10 flex-col justify-center ${
           reduced ? 'min-h-[680px] py-16' : 'sticky top-16 h-[calc(100vh-4rem)]'
@@ -130,28 +167,50 @@ export function BeanToCupStory() {
         <EditorialIndex label={t('home.storyIndex')} className="mb-8" />
 
         <div className="grid grid-cols-12 gap-12 items-center">
-          {/* Left 5 cols: Chapter progress rail + active chapter text */}
+          {/* Left 5 cols: Continuous progress rail + masked chapter text transition */}
           <div className="col-span-5 space-y-8">
             <div className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.2em]">
-              <span className="text-accent">{active.num}</span>
-              <span className="h-px w-16 bg-line relative overflow-hidden">
+              <span className="text-accent tabular-nums">{active.num}</span>
+              <span className="h-[2px] w-24 bg-line relative overflow-hidden">
                 <span
-                  className="absolute inset-y-0 left-0 bg-accent transition-all duration-500 ease-expo"
-                  style={{ width: `${((activeIndex + 1) / chapters.length) * 100}%` }}
+                  ref={progressBarRef}
+                  className="absolute inset-0 bg-accent origin-left will-change-transform"
+                  style={{
+                    transform: reduced
+                      ? `scaleX(${(activeIndex + 1) / chapters.length})`
+                      : 'scaleX(0.06)',
+                  }}
                 />
               </span>
               <span className="text-ink-muted">04</span>
             </div>
 
-            <div className="min-h-[200px] flex flex-col justify-center">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-3">
-                {active.meta}
-              </p>
-              <h2 className="font-display text-h1 text-ink leading-[1.08]">{active.title}</h2>
-              <p className="mt-5 text-body text-ink-muted max-w-md">{active.body}</p>
+            <div className="min-h-[210px] flex flex-col justify-center overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active.num}
+                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: reduced ? 0.14 : 0.34, ease: MOTION.ease.expo },
+                  }}
+                  exit={
+                    reduced
+                      ? { opacity: 0, transition: { duration: 0.1 } }
+                      : { opacity: 0, y: -12, transition: { duration: 0.14, ease: 'easeIn' } }
+                  }
+                >
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-3">
+                    {active.meta}
+                  </p>
+                  <h2 className="font-display text-h1 text-ink leading-[1.08]">{active.title}</h2>
+                  <p className="mt-5 text-body text-ink-muted max-w-md">{active.body}</p>
+                </motion.div>
+              </AnimatePresence>
             </div>
 
-            {/* Interactive chapter jump buttons so keyboard/click users never feel locked */}
+            {/* Interactive chapter jump buttons */}
             <div className="grid grid-cols-4 gap-2 pt-4 border-t border-line">
               {chapters.map((ch, idx) => (
                 <button
@@ -171,23 +230,43 @@ export function BeanToCupStory() {
             </div>
           </div>
 
-          {/* Right 7 cols: Cross-fading layered editorial plates */}
+          {/* Right 7 cols: Stacked editorial plates wiped via continuous 1:1 clip-path curtain */}
           <div className="col-span-7 flex justify-end">
-            <div className="relative w-full max-w-[480px] aspect-[3/4] max-h-[70vh] border border-line bg-line/30 overflow-hidden">
+            <div
+              data-cursor="CUỘN"
+              className="relative w-full max-w-[490px] aspect-[3/4] max-h-[70vh] border border-line bg-line/30 overflow-hidden"
+            >
               {chapters.map((ch, idx) => (
-                <img
+                <div
                   key={ch.num}
-                  src={ch.img}
-                  alt={ch.title}
-                  loading="lazy"
-                  className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-expo ${
-                    idx === activeIndex
-                      ? 'opacity-100 scale-100'
-                      : 'opacity-0 scale-105 pointer-events-none'
-                  }`}
-                />
+                  ref={(el) => {
+                    plateRefs.current[idx] = el;
+                  }}
+                  style={{
+                    zIndex: idx + 1,
+                    clipPath:
+                      reduced
+                        ? idx === activeIndex
+                          ? 'inset(0% 0% 0% 0%)'
+                          : 'inset(100% 0% 0% 0%)'
+                        : idx === 0
+                          ? 'inset(0% 0% 0% 0%)'
+                          : 'inset(100% 0% 0% 0%)',
+                  }}
+                  className="absolute inset-0 overflow-hidden will-change-[clip-path]"
+                >
+                  <img
+                    ref={(el) => {
+                      imgRefs.current[idx] = el;
+                    }}
+                    src={ch.img}
+                    alt={ch.title}
+                    loading="eager"
+                    className="w-full h-full object-cover will-change-transform"
+                  />
+                </div>
               ))}
-              <div className="absolute bottom-4 left-4 right-4 bg-paper/92 backdrop-blur-sm border border-line px-4 py-2.5 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em]">
+              <div className="absolute bottom-4 left-4 right-4 z-20 bg-paper/92 backdrop-blur-sm border border-line px-4 py-2.5 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em]">
                 <span>Fig. {active.num}</span>
                 <span className="text-ink-muted">{active.meta}</span>
               </div>

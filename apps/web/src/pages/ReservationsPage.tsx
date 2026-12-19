@@ -9,15 +9,27 @@ import { playOrderSuccessBell } from '@/lib/sound';
 import { useUIStore } from '@/stores/uiStore';
 import { Button, EditorialIndex, Skeleton } from '@/components/ui/EditorialPrimitives';
 
+interface FloorPlanTable {
+  id: string;
+  code: string;
+  name: string;
+  seats: number;
+  area: string;
+  available: boolean;
+  fitsParty: boolean;
+}
+
 interface AvailabilityResponse {
   date: string;
   partySize: number;
+  activeTime?: string | null;
   slots: Array<{
     time: string;
     available: boolean;
     freeTables: number;
     canRequestPending: boolean;
   }>;
+  floorPlan?: FloorPlanTable[];
 }
 
 function getVnDateString(offsetDays = 0): string {
@@ -40,6 +52,7 @@ export function ReservationsPage() {
   const [date, setDate] = useState(minDate);
   const [partySize, setPartySize] = useState(2);
   const [selectedTime, setSelectedTime] = useState('');
+  const [preferredArea, setPreferredArea] = useState('');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -62,12 +75,26 @@ export function ReservationsPage() {
   }, [authData, name, phone, email]);
 
   const { data: avail, isLoading } = useQuery({
-    queryKey: ['reservation-availability', date, partySize],
+    queryKey: ['reservation-availability', date, partySize, selectedTime],
     queryFn: () =>
       apiFetch<AvailabilityResponse>(
-        `/api/reservations/availability?date=${encodeURIComponent(date)}&partySize=${partySize}`,
+        `/api/reservations/availability?date=${encodeURIComponent(date)}&partySize=${partySize}${
+          selectedTime ? `&time=${encodeURIComponent(selectedTime)}` : ''
+        }`,
       ),
   });
+
+  const floorZones = useMemo(() => {
+    const tables = avail?.floorPlan ?? [];
+    const grouped = new Map<string, FloorPlanTable[]>();
+    for (const tbl of tables) {
+      const zone = tbl.area || 'Trong nhà';
+      const arr = grouped.get(zone) ?? [];
+      arr.push(tbl);
+      grouped.set(zone, arr);
+    }
+    return Array.from(grouped.entries());
+  }, [avail?.floorPlan]);
 
   // Reset selected slot when date/partySize changes and slot no longer present
   useEffect(() => {
@@ -108,6 +135,7 @@ export function ReservationsPage() {
           name: name.trim(),
           phone: phone.trim(),
           email: email.trim() || undefined,
+          preferredArea: preferredArea || undefined,
           note: note.trim() || undefined,
         }),
       });
@@ -241,6 +269,114 @@ export function ReservationsPage() {
               </div>
             )}
           </div>
+
+          {/* Step 2.5: Interactive Architectural 3-Zone Floor Plan */}
+          {floorZones.length > 0 && (selectedTime || avail?.activeTime) && (
+            <div className="space-y-4 border-t border-line pt-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <p className="font-mono text-caption uppercase tracking-[0.18em] text-ink">
+                    {t('reservation:floorPlan.title')}
+                  </p>
+                  <p className="text-xs text-ink-muted mt-1">
+                    {t('reservation:floorPlan.subtitle', {
+                      time: selectedTime || avail?.activeTime || '',
+                    })}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+                  <span className="inline-flex items-center gap-1">
+                    <span className="w-2.5 h-2.5 border border-accent bg-accent-soft inline-block" />
+                    {t('reservation:floorPlan.available')}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <span className="w-2.5 h-2.5 border border-danger/40 bg-danger/10 inline-block" />
+                    {t('reservation:floorPlan.booked')}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <span className="w-2.5 h-2.5 border border-line bg-paper opacity-50 inline-block" />
+                    {t('reservation:floorPlan.tooSmall')}
+                  </span>
+                </div>
+              </div>
+
+              {/* Zone preference selector chips */}
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPreferredArea('')}
+                  className={`px-3 py-1.5 border font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                    preferredArea === ''
+                      ? 'border-accent bg-accent text-paper'
+                      : 'border-line bg-paper text-ink-muted hover:border-ink'
+                  }`}
+                >
+                  {t('reservation:floorPlan.anyArea')}
+                </button>
+                {floorZones.map(([zone]) => (
+                  <button
+                    key={zone}
+                    type="button"
+                    onClick={() => setPreferredArea(zone)}
+                    className={`px-3 py-1.5 border font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                      preferredArea === zone
+                        ? 'border-accent bg-accent text-paper'
+                        : 'border-line bg-paper text-ink-muted hover:border-ink'
+                    }`}
+                  >
+                    {zone}
+                  </button>
+                ))}
+              </div>
+
+              {/* Minimalist 3-Zone Architectural Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {floorZones.map(([zone, tables]) => {
+                  const zoneSelected = preferredArea === zone;
+                  return (
+                    <div
+                      key={zone}
+                      onClick={() => setPreferredArea(zoneSelected ? '' : zone)}
+                      className={`p-3.5 border cursor-pointer transition-colors space-y-2.5 ${
+                        zoneSelected
+                          ? 'border-accent bg-accent-soft/45'
+                          : 'border-line bg-paper hover:border-ink/40'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between border-b border-line pb-1.5">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink">
+                          {zone}
+                        </span>
+                        <span className="font-mono text-[10px] text-accent tabular-nums">
+                          {tables.filter((tb) => tb.available && tb.fitsParty).length}/{tables.length}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {tables.map((tb) => {
+                          const canSeat = tb.available && tb.fitsParty;
+                          return (
+                            <div
+                              key={tb.id}
+                              className={`px-2 py-1.5 border font-mono text-[10px] flex items-center justify-between gap-1 ${
+                                !tb.available
+                                  ? 'border-danger/35 bg-danger/10 text-danger line-through'
+                                  : canSeat
+                                    ? 'border-accent/60 bg-surface text-ink'
+                                    : 'border-line bg-paper/60 text-ink-muted opacity-55'
+                              }`}
+                            >
+                              <span className="font-medium">{tb.code}</span>
+                              <span className="opacity-75">{tb.seats}g</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* Step 3: Guest Details */}
           <div className="space-y-4 border-t border-line pt-6">

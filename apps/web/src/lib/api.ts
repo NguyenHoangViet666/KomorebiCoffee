@@ -90,6 +90,8 @@ export interface MenuItemDto {
   isFeatured: boolean;
   sortOrder: number;
   tags: string[];
+  ratingAvg?: number;
+  ratingCount?: number;
   optionGroups: MenuOptionGroupDto[];
 }
 

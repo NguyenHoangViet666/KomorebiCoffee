@@ -37,7 +37,8 @@
     "title": "Bestellübersicht",
     "deliveryFee": "Liefergebühr",
     "free": "Kostenlos",
-    "total": "Gesamt"
+    "total": "Gesamt",
+    "discount": "Gutscheinrabatt"
   },
   "submit": "Jetzt bestellen",
   "validation": {
@@ -50,7 +51,8 @@
     "liveConnected": "Live-Updates aktiv",
     "cancelOrder": "Bestellung stornieren",
     "cancelConfirmTitle": "Bestellung {{code}} stornieren?",
-    "cancelConfirmDesc": "Nach der Stornierung kann dies nicht rückgängig gemacht werden."
+    "cancelConfirmDesc": "Nach der Stornierung kann dies nicht rückgängig gemacht werden.",
+    "brewingHint": "Unser Barista brüht Ihre Bestellung frisch von Hand — Status aktualisiert sich live."
   },
   "status": {
     "PENDING": "Ausstehend",
@@ -65,5 +67,13 @@
     "PAID": "Bezahlt",
     "FAILED": "Fehlgeschlagen",
     "REFUNDED": "Erstattet"
+  },
+  "voucher": {
+    "label": "Gutscheincode",
+    "placeholder": "Code eingeben (z. B. KOMOREBI10)",
+    "apply": "Einlösen",
+    "remove": "Entfernen",
+    "applied": "{{code}} angewendet",
+    "hint": "Demo-Codes: KOMOREBI10 (-10 %) · CHAOQUAN (-20.000 ₫)"
   }
 }

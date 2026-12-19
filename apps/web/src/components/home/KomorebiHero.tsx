@@ -6,6 +6,7 @@ import { useGSAP } from '@gsap/react';
 import type { PublicSettingsResponse } from '@/lib/api';
 import { MOTION, useReducedMotionPref } from '@/lib/motion';
 import { Button } from '@/components/ui/EditorialPrimitives';
+import { Magnetic } from '@/components/motion/Magnetic';
 
 const KomorebiLightCanvas = lazy(() => import('@/components/motion/KomorebiLightCanvas'));
 
@@ -65,20 +66,28 @@ export function KomorebiHero({ settings, introDone }: KomorebiHeroProps) {
               '.hero-plate-main',
               {
                 clipPath: 'inset(14% 0% 0% 0%)',
-                opacity: 0.3,
-                duration: 1.2,
+                opacity: 0.35,
+                duration: 1.25,
               },
-              '-=0.8',
+              '-=0.82',
+            )
+            .from(
+              '.hero-plate-main img',
+              {
+                scale: 1.12,
+                duration: 1.4,
+              },
+              '<',
             )
             .from(
               '.hero-plate-side',
               {
                 clipPath: 'inset(0% 0% 18% 0%)',
-                y: 36,
+                y: 40,
                 opacity: 0,
-                duration: 1.1,
+                duration: 1.15,
               },
-              '-=0.85',
+              '-=0.95',
             );
 
           // Multi-layer scroll parallax on hero imagery
@@ -175,16 +184,20 @@ export function KomorebiHero({ settings, introDone }: KomorebiHeroProps) {
               {t('brand.tagline')}
             </p>
             <div className="hero-meta-stagger flex flex-wrap gap-3">
-              <Link to="/menu">
-                <Button variant="primary" size="lg">
-                  {t('home.ctaMenu')}
-                </Button>
-              </Link>
-              <Link to="/reservations">
-                <Button variant="secondary" size="lg">
-                  {t('home.ctaReserve')}
-                </Button>
-              </Link>
+              <Magnetic>
+                <Link to="/menu">
+                  <Button variant="primary" size="lg">
+                    {t('home.ctaMenu')}
+                  </Button>
+                </Link>
+              </Magnetic>
+              <Magnetic>
+                <Link to="/reservations">
+                  <Button variant="secondary" size="lg">
+                    {t('home.ctaReserve')}
+                  </Button>
+                </Link>
+              </Magnetic>
             </div>
             <div className="hero-meta-stagger pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
               <span>42 Lý Tự Trọng · Q.1</span>
@@ -198,7 +211,10 @@ export function KomorebiHero({ settings, introDone }: KomorebiHeroProps) {
           {/* Right asymmetric visual spread: main sunlit coffee plate + overlapping vertical matcha study */}
           <div className="col-span-4 md:col-span-8 relative order-1 md:order-2">
             <div className="grid grid-cols-4 md:grid-cols-12 gap-4 items-end">
-              <figure className="hero-plate-main col-span-4 md:col-span-8 overflow-hidden">
+              <figure
+                data-cursor="XEM"
+                className="hero-plate-main col-span-4 md:col-span-8 overflow-hidden"
+              >
                 <div className="aspect-[16/10] overflow-hidden bg-line/40 border border-line">
                   <img
                     src="/uploads/seed/editorial-hero.webp"

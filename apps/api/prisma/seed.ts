@@ -900,6 +900,109 @@ async function seedSampleStaffCall(tables: Array<{ id: string; code: string }>) 
   });
 }
 
+async function seedVouchersAndReviews(
+  menuItems: Array<{ id: string; slug: string }>,
+  customerIds: string[],
+) {
+  const nextYear = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+
+  await prisma.voucher.upsert({
+    where: { code: 'KOMOREBI10' },
+    update: {},
+    create: {
+      code: 'KOMOREBI10',
+      description: 'Giảm 10% (tối đa 30.000 ₫) cho đơn từ 80.000 ₫',
+      discountType: 'PERCENT',
+      discountValue: 10,
+      minSubtotal: 80000,
+      maxDiscount: 30000,
+      maxUses: 500,
+      expiresAt: nextYear,
+      isActive: true,
+    },
+  });
+
+  await prisma.voucher.upsert({
+    where: { code: 'CHAOQUAN' },
+    update: {},
+    create: {
+      code: 'CHAOQUAN',
+      description: 'Giảm thẳng 20.000 ₫ cho đơn từ 100.000 ₫',
+      discountType: 'FIXED',
+      discountValue: 20000,
+      minSubtotal: 100000,
+      maxDiscount: null,
+      maxUses: 300,
+      expiresAt: nextYear,
+      isActive: true,
+    },
+  });
+
+  const [c1, c2] = customerIds;
+  if (!c1 || !c2) return;
+
+  const bySlug = new Map(menuItems.map((m) => [m.slug, m.id]));
+  const sampleReviews = [
+    {
+      userId: c1,
+      slug: 'ca-phe-sua-da',
+      rating: 5,
+      comment: 'Cà phê phin đậm đà, hậu cacao rõ và không bị gắt, đá tan chậm uống rất êm.',
+    },
+    {
+      userId: c2,
+      slug: 'ca-phe-sua-da',
+      rating: 5,
+      comment: 'Rich Cau Dat phin roast balanced beautifully with condensed milk.',
+    },
+    {
+      userId: c1,
+      slug: 'uji-matcha-latte',
+      rating: 5,
+      comment: 'Matcha Uji thơm umami thật, đánh tay mịn với sữa yến mạch cực kỳ hợp.',
+    },
+    {
+      userId: c2,
+      slug: 'ceremonial-matcha-usucha',
+      rating: 5,
+      comment: 'Authentic Uji first-harvest foam with zero bitterness. Peaceful morning ritual.',
+    },
+    {
+      userId: c1,
+      slug: 'hojicha-latte',
+      rating: 4,
+      comment: 'Hương trà rang ấm áp, ít caffeine nên uống buổi chiều rất dễ chịu.',
+    },
+    {
+      userId: c2,
+      slug: 'uji-matcha-tiramisu',
+      rating: 5,
+      comment: 'Silky mascarpone and earthy Uji powder — pairs effortlessly with espresso.',
+    },
+    {
+      userId: c1,
+      slug: 'azuki-dorayaki',
+      rating: 5,
+      comment: 'Vỏ bánh mềm thơm mật ong, nhân đậu đỏ Hokkaido ít ngọt ăn kèm trà rất hợp.',
+    },
+  ];
+
+  for (const rev of sampleReviews) {
+    const itemId = bySlug.get(rev.slug);
+    if (!itemId) continue;
+    await prisma.review.upsert({
+      where: { userId_menuItemId: { userId: rev.userId, menuItemId: itemId } },
+      update: {},
+      create: {
+        userId: rev.userId,
+        menuItemId: itemId,
+        rating: rev.rating,
+        comment: rev.comment,
+      },
+    });
+  }
+}
+
 async function main() {
   console.log('[seed] Starting Komorebi Coffee seed...');
   const uploadDir = path.resolve(__dirname, '..', process.env.UPLOAD_DIR ?? './uploads');
@@ -923,8 +1026,9 @@ async function main() {
   console.log('[seed] Seeding 90-day deterministic order history & today orders...');
   await seedHistoricalAndLiveOrders(menuItems, tables, customers, staff.id);
 
-  console.log('[seed] Seeding upcoming reservations & sample staff call...');
+  console.log('[seed] Seeding upcoming reservations, vouchers, verified reviews & staff call...');
   await seedReservations(tables, customers);
+  await seedVouchersAndReviews(menuItems, customers);
   await seedSampleStaffCall(tables);
 
   console.log('[seed] Komorebi Coffee seed complete!');

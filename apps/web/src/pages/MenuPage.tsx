@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { LayoutGroup, motion } from 'motion/react';
+import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { LayoutGrid, List, Plus, Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
@@ -9,6 +9,7 @@ import { useCartStore } from '@/stores/cartStore';
 import { useUIStore } from '@/stores/uiStore';
 import { playAddToCartSound, triggerHaptic } from '@/lib/sound';
 import { MOTION, useReducedMotionPref } from '@/lib/motion';
+import { Magnetic } from '@/components/motion/Magnetic';
 import {
   Badge,
   Button,
@@ -35,13 +36,40 @@ export function MenuPage() {
   const [activeCategorySlug, setActiveCategorySlug] = useState<string>('');
   const [selectedItem, setSelectedItem] = useState<MenuItemDto | null>(null);
 
-  // Desktop hover preview in paper-list mode
+  // Desktop spring-inertia + velocity-tilt floating photo preview in Paper-List mode
   const [hoveredPreview, setHoveredPreview] = useState<{
     imageUrl: string;
     name: string;
-    x: number;
-    y: number;
   } | null>(null);
+  const previewCardRef = useRef<HTMLDivElement>(null);
+  const previewTargetRef = useRef({ x: 0, y: 0, active: false });
+
+  useEffect(() => {
+    if (viewMode !== 'list' || reduced) return;
+    let curX = previewTargetRef.current.x;
+    let curY = previewTargetRef.current.y;
+    let curRot = 0;
+    let raf = 0;
+
+    const tick = () => {
+      const target = previewTargetRef.current;
+      const el = previewCardRef.current;
+      if (el && target.active) {
+        const dx = target.x - curX;
+        curX += dx * 0.16;
+        curY += (target.y - curY) * 0.16;
+        const targetRot = Math.max(-7, Math.min(7, dx * 0.22));
+        curRot += (targetRot - curRot) * 0.14;
+        const clampedX = Math.min(window.innerWidth - 220, curX + 26);
+        const clampedY = Math.max(84, Math.min(window.innerHeight - 260, curY - 110));
+        el.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0) rotate(${curRot.toFixed(2)}deg)`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [viewMode, reduced]);
 
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
 
@@ -367,8 +395,14 @@ export function MenuPage() {
                   </span>
                 </div>
 
+                <AnimatePresence mode="wait">
                 {viewMode === 'grid' ? (
                   <motion.div
+                    key={`grid-${cat.id}`}
+                    initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
+                    transition={{ duration: reduced ? 0.15 : 0.36, ease: MOTION.ease.expo }}
                     layout
                     className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12"
                   >
@@ -376,6 +410,7 @@ export function MenuPage() {
                       <motion.article
                         key={item.id}
                         layout
+                        data-cursor={item.isAvailable ? 'XEM' : undefined}
                         transition={{ duration: reduced ? 0.15 : 0.4, ease: MOTION.ease.expo }}
                         onClick={() => setSelectedItem(item)}
                         className={`group cursor-pointer flex flex-col ${
@@ -402,14 +437,19 @@ export function MenuPage() {
                               <Badge tone="danger">{t('menu:soldOut')}</Badge>
                             </div>
                           ) : (
-                            <button
-                              type="button"
-                              aria-label={`${t('menu:addQuick')} ${item.name}`}
-                              onClick={(e) => handleQuickAdd(e, item)}
-                              className="absolute bottom-3 right-3 w-11 h-11 bg-paper/94 border border-line text-ink hover:bg-accent hover:text-paper hover:border-accent flex items-center justify-center transition-colors"
-                            >
-                              <Plus size={16} strokeWidth={1.25} />
-                            </button>
+                            <div className="absolute bottom-3 right-3">
+                              <Magnetic strength={0.3}>
+                                <button
+                                  type="button"
+                                  data-cursor="THÊM"
+                                  aria-label={`${t('menu:addQuick')} ${item.name}`}
+                                  onClick={(e) => handleQuickAdd(e, item)}
+                                  className="w-11 h-11 bg-paper/94 border border-line text-ink hover:bg-accent hover:text-paper hover:border-accent flex items-center justify-center transition-colors"
+                                >
+                                  <Plus size={16} strokeWidth={1.25} />
+                                </button>
+                              </Magnetic>
+                            </div>
                           )}
 
                           {item.isFeatured && item.isAvailable && (
@@ -443,6 +483,9 @@ export function MenuPage() {
                               ))}
                             </div>
                             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+                              {item.ratingCount && item.ratingCount > 0
+                                ? `★ ${item.ratingAvg?.toFixed(1)} · `
+                                : ''}
                               {item.isAvailable ? t('menu:customize') : t('menu:soldOut')}
                             </span>
                           </div>
@@ -451,8 +494,13 @@ export function MenuPage() {
                     ))}
                   </motion.div>
                 ) : (
-                  /* Paper-Menu List Mode: Name ············ Price + cursor-following floating thumbnail on desktop */
+                  /* Paper-Menu List Mode: Name ············ Price + velocity-tilting floating thumbnail on desktop */
                   <motion.ul
+                    key={`list-${cat.id}`}
+                    initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
+                    transition={{ duration: reduced ? 0.15 : 0.34, ease: MOTION.ease.expo }}
                     layout
                     className="divide-y divide-line border-b border-line"
                   >
@@ -460,29 +508,24 @@ export function MenuPage() {
                       <motion.li
                         key={item.id}
                         layout
+                        data-cursor={item.isAvailable ? 'XEM' : undefined}
                         transition={{ duration: reduced ? 0.15 : 0.36, ease: MOTION.ease.expo }}
                         onClick={() => setSelectedItem(item)}
                         onMouseEnter={(e) => {
                           if (item.imageUrl) {
-                            setHoveredPreview({
-                              imageUrl: item.imageUrl,
-                              name: item.name,
-                              x: e.clientX,
-                              y: e.clientY,
-                            });
+                            previewTargetRef.current = { x: e.clientX, y: e.clientY, active: true };
+                            setHoveredPreview({ imageUrl: item.imageUrl, name: item.name });
                           }
                         }}
                         onMouseMove={(e) => {
                           if (item.imageUrl) {
-                            setHoveredPreview({
-                              imageUrl: item.imageUrl,
-                              name: item.name,
-                              x: e.clientX,
-                              y: e.clientY,
-                            });
+                            previewTargetRef.current = { x: e.clientX, y: e.clientY, active: true };
                           }
                         }}
-                        onMouseLeave={() => setHoveredPreview(null)}
+                        onMouseLeave={() => {
+                          previewTargetRef.current.active = false;
+                          setHoveredPreview(null);
+                        }}
                         className={`group py-5 cursor-pointer transition-colors hover:bg-surface/70 px-2 -mx-2 ${
                           !item.isAvailable ? 'opacity-55' : ''
                         }`}
@@ -520,28 +563,34 @@ export function MenuPage() {
                     ))}
                   </motion.ul>
                 )}
+                </AnimatePresence>
               </section>
             ))}
           </div>
         </LayoutGroup>
       )}
 
-      {/* Desktop cursor-following photo preview in Paper-List view */}
-      {viewMode === 'list' && hoveredPreview && (
-        <div
-          aria-hidden="true"
-          style={{
-            transform: `translate3d(${Math.min(window.innerWidth - 220, hoveredPreview.x + 24)}px, ${Math.max(84, hoveredPreview.y - 120)}px, 0)`,
-          }}
-          className="hidden lg:block pointer-events-none fixed top-0 left-0 z-50 w-44 aspect-[4/5] bg-surface border border-line shadow-overlay p-1.5 transition-transform duration-150 ease-out"
-        >
-          <img
-            src={hoveredPreview.imageUrl}
-            alt={hoveredPreview.name}
-            className="w-full h-full object-cover"
-          />
-        </div>
-      )}
+      {/* Desktop spring-inertia + velocity-tilting floating photo preview in Paper-List view */}
+      <AnimatePresence>
+        {viewMode === 'list' && hoveredPreview && !reduced && (
+          <motion.div
+            ref={previewCardRef}
+            key="paper-menu-float"
+            aria-hidden="true"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.92 }}
+            transition={{ duration: 0.24, ease: MOTION.ease.expo }}
+            className="hidden lg:block pointer-events-none fixed top-0 left-0 z-50 w-48 aspect-[4/5] bg-surface border border-line shadow-overlay p-1.5 will-change-transform"
+          >
+            <img
+              src={hoveredPreview.imageUrl}
+              alt={hoveredPreview.name}
+              className="w-full h-full object-cover"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <MenuItemDetailModal item={selectedItem} onClose={() => setSelectedItem(null)} />
     </div>

@@ -27,5 +27,14 @@
     "COMPLETED": "Abgeschlossen",
     "CANCELLED": "Storniert",
     "NO_SHOW": "Nicht erschienen"
+  },
+  "floorPlan": {
+    "title": "Live-Sitzplan (3 Bereiche)",
+    "subtitle": "Wählen Sie optional einen Wunschbereich für {{time}} (wir weisen automatisch den passenden freien Tisch zu).",
+    "anyArea": "Beliebiger Bereich",
+    "available": "Frei",
+    "booked": "Belegt",
+    "tooSmall": "Zu klein",
+    "preferredArea": "Wunschbereich"
   }
 }

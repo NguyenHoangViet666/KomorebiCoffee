@@ -27,5 +27,14 @@
     "COMPLETED": "Completed",
     "CANCELLED": "Cancelled",
     "NO_SHOW": "No Show"
+  },
+  "floorPlan": {
+    "title": "Live 3-Zone Floor Plan",
+    "subtitle": "Optionally pick a preferred zone for {{time}} (we still auto-assign the best fitting free table).",
+    "anyArea": "Any zone",
+    "available": "Open",
+    "booked": "Reserved",
+    "tooSmall": "Too small",
+    "preferredArea": "Preferred zone"
   }
 }

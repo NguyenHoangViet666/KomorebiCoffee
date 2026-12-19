@@ -28,6 +28,22 @@
     "noteLabel": "Ghi chú cho barista",
     "notePlaceholder": "Ví dụ: tách riêng đá, ít bọt sữa...",
     "quantity": "Số lượng",
-    "requiredMissing": "Vui lòng chọn đầy đủ các mục bắt buộc"
+    "requiredMissing": "Vui lòng chọn đầy đủ các mục bắt buộc",
+    "tastingTitle": "Hồ sơ hương vị",
+    "body": "Độ đậm",
+    "richness": "Độ béo bùi",
+    "acidity": "Chua thanh",
+    "texture": "Độ xốp giòn",
+    "sweetness": "Độ ngọt",
+    "caffeine": "Caffeine",
+    "pairingTitle": "Gợi ý dùng cùng",
+    "addPairing": "Thêm kèm",
+    "reviewsTitle": "Cảm nhận từ khách đã thưởng thức",
+    "noReviews": "Chưa có đánh giá nào cho món này.",
+    "writeReview": "Viết cảm nhận của bạn",
+    "reviewPlaceholder": "Chia sẻ cảm nhận về hương thơm, độ ngọt hoặc trải nghiệm của bạn...",
+    "reviewSubmit": "Gửi đánh giá",
+    "reviewOnlyBuyers": "Chỉ khách đã có đơn Hoàn thành chứa món này mới có thể đánh giá.",
+    "reviewSaved": "Cảm ơn bạn đã chia sẻ cảm nhận!"
   }
 }

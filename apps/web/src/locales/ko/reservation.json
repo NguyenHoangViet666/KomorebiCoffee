@@ -27,5 +27,14 @@
     "COMPLETED": "이용 완료",
     "CANCELLED": "취소됨",
     "NO_SHOW": "노쇼"
+  },
+  "floorPlan": {
+    "title": "3개 구역 실시간 좌석도",
+    "subtitle": "{{time}} 기준 선호 구역을 선택할 수 있습니다 (가장 알맞은 빈 테이블을 자동 배정합니다).",
+    "anyArea": "구역 무관",
+    "available": "이용 가능",
+    "booked": "예약됨",
+    "tooSmall": "인원 초과",
+    "preferredArea": "선호 구역"
   }
 }

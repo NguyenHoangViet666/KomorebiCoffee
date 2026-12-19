@@ -27,5 +27,14 @@
     "COMPLETED": "Hoàn thành",
     "CANCELLED": "Đã huỷ",
     "NO_SHOW": "Không đến"
+  },
+  "floorPlan": {
+    "title": "Sơ đồ 3 khu bàn trực tiếp",
+    "subtitle": "Chọn khu vực ưu tiên cho khung giờ {{time}} (hệ thống vẫn tự xếp bàn trống phù hợp nhất).",
+    "anyArea": "Bất kỳ khu nào",
+    "available": "Trống",
+    "booked": "Đã giữ",
+    "tooSmall": "Ít ghế hơn",
+    "preferredArea": "Khu vực ưu tiên"
   }
 }

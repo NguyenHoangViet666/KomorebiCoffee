@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import QRCode from 'qrcode';
-import { AlertCircle, Banknote, CreditCard, QrCode, ShieldAlert, UtensilsCrossed } from 'lucide-react';
+import { AlertCircle, Banknote, CreditCard, QrCode, ShieldAlert, Ticket, UtensilsCrossed } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import {
@@ -132,6 +132,16 @@ export function CheckoutPage() {
   const [retryCardNumber, setRetryCardNumber] = useState('4242 4242 4242 4242');
   const [retrying, setRetrying] = useState(false);
 
+  // Promo code / voucher state (validated server-side via POST /api/vouchers/validate)
+  const [voucherInput, setVoucherInput] = useState('');
+  const [appliedVoucher, setAppliedVoucher] = useState<{
+    code: string;
+    description: string;
+    discountAmount: number;
+  } | null>(null);
+  const [voucherError, setVoucherError] = useState<string | null>(null);
+  const [validatingVoucher, setValidatingVoucher] = useState(false);
+
   const { data: settings } = useQuery({
     queryKey: ['public-settings'],
     queryFn: fetchPublicSettings,
@@ -190,7 +200,40 @@ export function CheckoutPage() {
     return subtotal >= threshold ? 0 : fee;
   }, [orderType, settings, subtotal]);
 
-  const total = subtotal + deliveryFee;
+  const discountAmount = appliedVoucher?.discountAmount ?? 0;
+  const total = Math.max(0, subtotal - discountAmount) + deliveryFee;
+
+  const applyVoucherCode = async (rawCode?: string) => {
+    const code = (rawCode ?? voucherInput).trim().toUpperCase();
+    if (!code) return;
+    setVoucherInput(code);
+    setVoucherError(null);
+    setValidatingVoucher(true);
+    try {
+      const res = await apiFetch<{
+        valid: boolean;
+        voucher: { code: string; description: string };
+        discountAmount: number;
+      }>('/api/vouchers/validate', {
+        method: 'POST',
+        body: JSON.stringify({ code, subtotal }),
+      });
+      setAppliedVoucher({
+        code: res.voucher.code,
+        description: res.voucher.description,
+        discountAmount: res.discountAmount,
+      });
+      pushToast({
+        message: t('checkout:voucher.applied', { code: res.voucher.code }),
+        variant: 'success',
+      });
+    } catch (err) {
+      setAppliedVoucher(null);
+      setVoucherError(err instanceof ApiError ? err.message : t('common:errors.genericDesc'));
+    } finally {
+      setValidatingVoucher(false);
+    }
+  };
 
   const scheduleSlots = useMemo(
     () =>
@@ -219,6 +262,7 @@ export function CheckoutPage() {
           note: values.note || undefined,
           scheduledFor: values.scheduledFor === 'ASAP' ? null : values.scheduledFor,
           paymentMethod: values.paymentMethod,
+          voucherCode: appliedVoucher?.code,
           locale,
           items: items.map((i) => ({
             menuItemId: i.menuItemId,
@@ -735,11 +779,87 @@ export function CheckoutPage() {
             ))}
           </ul>
 
+          {/* Promo Code / Voucher Input */}
+          <div className="border-t border-line pt-4 space-y-2.5">
+            <label
+              htmlFor="checkout-voucher-input"
+              className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted"
+            >
+              <Ticket size={13} strokeWidth={1.25} className="text-accent" />
+              <span>{t('checkout:voucher.label')}</span>
+            </label>
+            <div className="flex gap-2">
+              <input
+                id="checkout-voucher-input"
+                type="text"
+                value={voucherInput}
+                onChange={(e) => setVoucherInput(e.target.value.toUpperCase())}
+                placeholder={t('checkout:voucher.placeholder')}
+                className="flex-1 min-w-0 px-3 py-2 bg-paper border border-line font-mono text-xs uppercase focus:border-accent focus:outline-none"
+              />
+              {appliedVoucher ? (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setAppliedVoucher(null);
+                    setVoucherInput('');
+                    setVoucherError(null);
+                  }}
+                >
+                  {t('checkout:voucher.remove')}
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  loading={validatingVoucher}
+                  onClick={() => void applyVoucherCode()}
+                >
+                  {t('checkout:voucher.apply')}
+                </Button>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(['KOMOREBI10', 'CHAOQUAN'] as const).map((demoCode) => (
+                <button
+                  key={demoCode}
+                  type="button"
+                  onClick={() => void applyVoucherCode(demoCode)}
+                  className="px-2 py-0.5 border border-line bg-paper hover:border-accent font-mono text-[10px] tracking-[0.12em] text-ink-muted hover:text-accent transition-colors"
+                >
+                  {demoCode}
+                </button>
+              ))}
+            </div>
+            {appliedVoucher && (
+              <p className="font-mono text-[11px] text-accent">
+                {t('checkout:voucher.applied', { code: appliedVoucher.code })}
+                {appliedVoucher.description ? ` · ${appliedVoucher.description}` : ''}
+              </p>
+            )}
+            {voucherError && (
+              <p role="alert" className="font-mono text-[11px] text-danger">
+                {voucherError}
+              </p>
+            )}
+          </div>
+
           <div className="border-t border-line pt-4 space-y-2 text-sm">
             <div className="flex justify-between">
               <span className="text-ink-muted">{t('cart:subtotal')}</span>
               <span className="font-mono tabular-nums">{formatVnd(subtotal, locale)}</span>
             </div>
+            {discountAmount > 0 && (
+              <div className="flex justify-between text-accent">
+                <span>
+                  {t('checkout:summary.discount')} ({appliedVoucher?.code})
+                </span>
+                <span className="font-mono tabular-nums">−{formatVnd(discountAmount, locale)}</span>
+              </div>
+            )}
             {orderType === 'DELIVERY' && (
               <div className="flex justify-between">
                 <span className="text-ink-muted">{t('checkout:summary.deliveryFee')}</span>
