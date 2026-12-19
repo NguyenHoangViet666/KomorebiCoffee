@@ -1,0 +1,26 @@
+{
+  "eyebrow": "Member Account",
+  "loginTitle": "Sign In",
+  "registerTitle": "Create Account",
+  "fields": {
+    "email": "Email",
+    "password": "Password",
+    "name": "Full Name",
+    "phone": "Phone",
+    "savedAddress": "Saved Delivery Address",
+    "locale": "Preferred Language"
+  },
+  "noAccount": "New to Komorebi?",
+  "hasAccount": "Already have an account?",
+  "logout": "Sign Out",
+  "profileSaved": "Profile updated",
+  "tabs": {
+    "profile": "Profile",
+    "orders": "Order History",
+    "reservations": "Reservations"
+  },
+  "noOrders": "You have no past orders yet.",
+  "noReservations": "You have no reservations yet.",
+  "trackOrder": "Track Order",
+  "guestCheckoutHint": "You can always order as a guest without an account."
+}

@@ -1,0 +1,69 @@
+{
+  "eyebrow": "온라인 주문",
+  "title": "주문 및 결제",
+  "shopClosedBanner": "현재 영업 종료 상태로 신규 주문이 일시 중단되었습니다.",
+  "orderType": {
+    "label": "수령 방식",
+    "PICKUP": "매장 픽업",
+    "DELIVERY": "배달",
+    "DINE_IN": "매장 식사"
+  },
+  "fields": {
+    "name": "성함",
+    "phone": "전화번호 (베트남)",
+    "phoneOptional": "전화번호 (선택)",
+    "address": "배달 주소",
+    "schedule": "수령 희망 시간",
+    "asap": "가능한 빠르게 (약 15분)",
+    "note": "주문 메모"
+  },
+  "payment": {
+    "title": "결제 수단",
+    "demoBadge": "데모 모드 — 실제 결제가 이루어지지 않습니다",
+    "MOCK_CARD": "테스트 카드",
+    "MOCK_EWALLET": "테스트 QR 결제",
+    "CASH": "현금 결제",
+    "cardNumber": "테스트 카드 번호",
+    "cardHint": "성공: 4242 4242 4242 4242 · 실패: 4000 0000 0000 0002",
+    "onlyTestCards": "위에 안내된 테스트 카드만 사용할 수 있습니다",
+    "ewalletInstruction": "아래 데모 QR을 확인한 뒤 결제 완료 버튼을 눌러주세요 (약 2초 소요).",
+    "iHavePaid": "결제를 완료했습니다",
+    "verifying": "데모 결제 확인 중...",
+    "failedTitle": "데모 결제에 실패했습니다",
+    "failedDesc": "주문이 대기 상태로 유지됩니다. 다시 결제를 시도해 주세요.",
+    "retryPayment": "결제 다시 시도"
+  },
+  "summary": {
+    "title": "주문 요약",
+    "deliveryFee": "배달비",
+    "free": "무료",
+    "total": "합계"
+  },
+  "submit": "주문 확정",
+  "validation": {
+    "nameRequired": "성함을 입력해 주세요",
+    "phoneInvalid": "유효한 베트남 전화번호를 입력해 주세요 (예: 0912345678)",
+    "addressRequired": "배달 주소를 입력해 주세요"
+  },
+  "tracking": {
+    "eyebrow": "실시간 주문 현황",
+    "liveConnected": "실시간 연결됨",
+    "cancelOrder": "주문 취소",
+    "cancelConfirmTitle": "주문 {{code}}을(를) 취소할까요?",
+    "cancelConfirmDesc": "취소 후에는 되돌릴 수 없습니다."
+  },
+  "status": {
+    "PENDING": "접수 대기",
+    "CONFIRMED": "주문 확인",
+    "PREPARING": "준비 중",
+    "READY": "준비 완료",
+    "COMPLETED": "완료",
+    "CANCELLED": "취소됨"
+  },
+  "paymentStatus": {
+    "UNPAID": "미결제",
+    "PAID": "결제 완료",
+    "FAILED": "결제 실패",
+    "REFUNDED": "환불됨"
+  }
+}

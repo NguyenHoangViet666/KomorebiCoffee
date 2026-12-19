@@ -1,0 +1,69 @@
+{
+  "eyebrow": "Online-Bestellung",
+  "title": "Kasse",
+  "shopClosedBanner": "Wir haben derzeit geschlossen und nehmen momentan keine Bestellungen an.",
+  "orderType": {
+    "label": "Bestellart",
+    "PICKUP": "Abholung",
+    "DELIVERY": "Lieferung",
+    "DINE_IN": "Vor Ort"
+  },
+  "fields": {
+    "name": "Vollständiger Name",
+    "phone": "Telefonnummer (VN)",
+    "phoneOptional": "Telefonnummer (optional)",
+    "address": "Lieferadresse",
+    "schedule": "Gewünschte Zeit",
+    "asap": "So schnell wie möglich (~15 Min.)",
+    "note": "Bestellhinweis"
+  },
+  "payment": {
+    "title": "Zahlungsmethode",
+    "demoBadge": "Demomodus — keine echte Belastung",
+    "MOCK_CARD": "Demo-Karte",
+    "MOCK_EWALLET": "Demo-E-Wallet QR",
+    "CASH": "Barzahlung",
+    "cardNumber": "Testkartennummer",
+    "cardHint": "Erfolg: 4242 4242 4242 4242 · Fehler: 4000 0000 0000 0002",
+    "onlyTestCards": "Nur die oben genannten Testkarten sind zulässig",
+    "ewalletInstruction": "Scannen Sie den Demo-QR-Code oder klicken Sie zur Bestätigung (~2 Sek.).",
+    "iHavePaid": "Ich habe bezahlt",
+    "verifying": "Demo-Zahlung wird geprüft...",
+    "failedTitle": "Demo-Zahlung fehlgeschlagen",
+    "failedDesc": "Ihre Bestellung bleibt ausstehend. Sie können die Zahlung erneut versuchen.",
+    "retryPayment": "Zahlung wiederholen"
+  },
+  "summary": {
+    "title": "Bestellübersicht",
+    "deliveryFee": "Liefergebühr",
+    "free": "Kostenlos",
+    "total": "Gesamt"
+  },
+  "submit": "Jetzt bestellen",
+  "validation": {
+    "nameRequired": "Bitte Namen eingeben",
+    "phoneInvalid": "Bitte gültige vietnamesische Nummer eingeben (z. B. 0912345678)",
+    "addressRequired": "Bitte Lieferadresse eingeben"
+  },
+  "tracking": {
+    "eyebrow": "Live-Bestellverfolgung",
+    "liveConnected": "Live-Updates aktiv",
+    "cancelOrder": "Bestellung stornieren",
+    "cancelConfirmTitle": "Bestellung {{code}} stornieren?",
+    "cancelConfirmDesc": "Nach der Stornierung kann dies nicht rückgängig gemacht werden."
+  },
+  "status": {
+    "PENDING": "Ausstehend",
+    "CONFIRMED": "Bestätigt",
+    "PREPARING": "In Zubereitung",
+    "READY": "Abholbereit",
+    "COMPLETED": "Abgeschlossen",
+    "CANCELLED": "Storniert"
+  },
+  "paymentStatus": {
+    "UNPAID": "Unbezahlt",
+    "PAID": "Bezahlt",
+    "FAILED": "Fehlgeschlagen",
+    "REFUNDED": "Erstattet"
+  }
+}

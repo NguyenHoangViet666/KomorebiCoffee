@@ -1,0 +1,102 @@
+{
+  "brand": {
+    "name": "Komorebi Coffee",
+    "tagline": "Sonnenlicht zwischen Blättern, verweilend neben einer ruhigen Tasse."
+  },
+  "nav": {
+    "home": "Startseite",
+    "menu": "Menü",
+    "reservations": "Reservieren",
+    "cart": "Warenkorb",
+    "account": "Konto",
+    "admin": "Verwaltung",
+    "styleguide": "Designsystem",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen"
+  },
+  "status": {
+    "open": "Geöffnet",
+    "closed": "Geschlossen",
+    "loading": "Wird geladen..."
+  },
+  "sound": {
+    "on": "Ton: Ein",
+    "off": "Ton: Aus",
+    "toggle": "Soundeffekte umschalten"
+  },
+  "lang": {
+    "label": "Sprache"
+  },
+  "preloader": {
+    "skip": "Klicken oder Taste drücken zum Überspringen"
+  },
+  "home": {
+    "issueLabel": "Saigon-Ausgabe — Morgenlicht & Nachmittagstee",
+    "ctaMenu": "Menü entdecken",
+    "ctaReserve": "Tisch reservieren",
+    "scrollCue": "Scrollen",
+    "featuredIndex": "Nr. 01 / 04 — Haus-Empfehlungen",
+    "featuredTitle": "Unsere liebsten Tassen dieser Saison",
+    "viewAllMenu": "Alle Spezialitäten ansehen",
+    "storyIndex": "Nr. 02 / 04 — Von der Bohne zur Tasse",
+    "chapter1Title": "Nebel des Hochlands",
+    "chapter1Body": "Handgepflückter Arabica und Honig-Robusta aus 1.500 m Höhe für klare Fruchtsüße.",
+    "chapter2Title": "Röstung in kleinen Chargen",
+    "chapter2Body": "Wöchentlich in 5-kg-Chargen schonend geröstet, damit florale Noten und Kakao aufblühen.",
+    "chapter3Title": "Entschleunigte Extraktion",
+    "chapter3Body": "Vom vietnamesischen Phin über den Keramik-V60 bis zum handgeschlagenen Uji-Matcha.",
+    "chapter4Title": "Der Komorebi-Moment",
+    "chapter4Body": "Helles Eichenholz, Washi-Papier und schräges Nachmittagslicht — ein Ort zum Verweilen.",
+    "essayIndex": "Nr. 03 / 04 — Unsere Philosophie",
+    "essayTitle": "Wo vietnamesische Kaffeekunst auf japanische Stille trifft",
+    "essayP1": "Komorebi (木漏れ日) bezeichnet das Sonnenlicht, das durch Blätter fällt. Mitten in Saigon schufen wir einen ruhigen Gegenpol aus Dampf, Holz und frisch gemahlenem Kaffee.",
+    "essayP2": "Unsere Karte verbindet vietnamesischen Phin-Kaffee mit steingemahlenem Uji-Matcha, Kyoto-Hojicha und morgens gebackenem Gebäck.",
+    "pullQuote": "„Eine gute Tasse verlangt keine Eile — nur die richtige Temperatur und einen ruhigen Morgen.“",
+    "visitIndex": "Nr. 04 / 04 — Besuch",
+    "visitTitle": "Öffnungszeiten & Adresse",
+    "hoursHeading": "Öffnungszeiten",
+    "addressHeading": "Adresse",
+    "phoneHeading": "Telefon",
+    "deliveryNote": "Lieferung {{fee}} · Kostenlos ab {{threshold}}"
+  },
+  "days": {
+    "mon": "Montag",
+    "tue": "Dienstag",
+    "wed": "Mittwoch",
+    "thu": "Donnerstag",
+    "fri": "Freitag",
+    "sat": "Samstag",
+    "sun": "Sonntag"
+  },
+  "actions": {
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen",
+    "save": "Speichern",
+    "retry": "Erneut versuchen",
+    "undo": "Rückgängig",
+    "backHome": "Zur Startseite",
+    "close": "Schließen"
+  },
+  "errors": {
+    "genericTitle": "Eine kurze Unterbrechung",
+    "genericDesc": "Die Daten konnten gerade nicht geladen werden. Bitte versuchen Sie es erneut."
+  },
+  "notFound": {
+    "code": "404 — Seite nicht gefunden",
+    "title": "Dieser Lichtstrahl führt noch nirgendwohin",
+    "desc": "Der Link hat sich möglicherweise geändert. Kehren Sie zur Startseite oder zum Menü zurück."
+  },
+  "footer": {
+    "rights": "© {{year}} Komorebi Coffee · Jeden Tag ruhig zubereitet.",
+    "demoNotice": "Demomodus — keine echten Zahlungen."
+  },
+  "dineIn": {
+    "banner": "Tischmodus · {{table}}",
+    "callStaff": "Service rufen",
+    "callSent": "Personal wurde benachrichtigt",
+    "callCooldown": "Bitte {{seconds}}s warten",
+    "myOrders": "Bestellungen an diesem Tisch",
+    "noOrders": "Heute noch keine Bestellungen an diesem Tisch.",
+    "invalidQr": "Dieser Tisch-QR-Code ist ungültig oder wurde erneuert."
+  }
+}

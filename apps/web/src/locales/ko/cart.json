@@ -1,0 +1,14 @@
+{
+  "title": "장바구니",
+  "emptyTitle": "장바구니가 비어 있습니다",
+  "emptyDesc": "오늘의 커피나 갓 구운 디저트를 담아보세요.",
+  "browseMenu": "메뉴 보기",
+  "subtotal": "소계",
+  "checkoutCta": "주문하기",
+  "remove": "삭제",
+  "removedToast": "{{name}} 항목을 삭제했습니다",
+  "addedToast": "{{name}} 장바구니에 담김",
+  "clearCart": "전체 비우기",
+  "freeDeliveryHint": "{{amount}} 더 담으면 무료 배달",
+  "freeDeliveryUnlocked": "무료 배달 조건을 충족했습니다"
+}

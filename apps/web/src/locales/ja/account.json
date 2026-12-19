@@ -1,0 +1,26 @@
+{
+  "eyebrow": "会員アカウント",
+  "loginTitle": "ログイン",
+  "registerTitle": "新規登録",
+  "fields": {
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "name": "お名前",
+    "phone": "電話番号",
+    "savedAddress": "保存済み配送先住所",
+    "locale": "優先言語"
+  },
+  "noAccount": "アカウントをお持ちでないですか？",
+  "hasAccount": "すでにアカウントをお持ちですか？",
+  "logout": "ログアウト",
+  "profileSaved": "プロフィールを更新しました",
+  "tabs": {
+    "profile": "プロフィール",
+    "orders": "注文履歴",
+    "reservations": "予約履歴"
+  },
+  "noOrders": "まだ注文履歴がありません。",
+  "noReservations": "まだ予約履歴がありません。",
+  "trackOrder": "注文を追跡",
+  "guestCheckoutHint": "ログインせずゲスト注文も可能です。"
+}

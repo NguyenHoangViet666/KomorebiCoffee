@@ -1,0 +1,69 @@
+{
+  "eyebrow": "Đặt món trực tuyến",
+  "title": "Hoàn tất đơn hàng",
+  "shopClosedBanner": "Quán hiện đang ngoài giờ phục vụ nên tạm khoá đặt món mới. Hẹn gặp bạn vào khung giờ mở cửa kế tiếp.",
+  "orderType": {
+    "label": "Hình thức nhận món",
+    "PICKUP": "Đến lấy tại quán",
+    "DELIVERY": "Giao hàng tận nơi",
+    "DINE_IN": "Dùng tại bàn"
+  },
+  "fields": {
+    "name": "Họ và tên",
+    "phone": "Số điện thoại (VN)",
+    "phoneOptional": "Số điện thoại (không bắt buộc)",
+    "address": "Địa chỉ giao hàng",
+    "schedule": "Thời gian nhận món",
+    "asap": "Càng sớm càng tốt (~15 phút)",
+    "note": "Ghi chú đơn hàng"
+  },
+  "payment": {
+    "title": "Phương thức thanh toán",
+    "demoBadge": "Chế độ demo — không trừ tiền thật",
+    "MOCK_CARD": "Thẻ thanh toán (Demo)",
+    "MOCK_EWALLET": "Ví điện tử QR (Demo)",
+    "CASH": "Tiền mặt khi nhận / tại quầy",
+    "cardNumber": "Số thẻ test",
+    "cardHint": "Thành công: 4242 4242 4242 4242 · Thất bại: 4000 0000 0000 0002",
+    "onlyTestCards": "Chỉ chấp nhận thẻ test được liệt kê ở trên",
+    "ewalletInstruction": "Quét mã QR mô phỏng bên dưới hoặc nhấn xác nhận để hoàn tất thanh toán demo (chờ 2 giây).",
+    "iHavePaid": "Tôi đã thanh toán",
+    "verifying": "Đang xác nhận giao dịch demo...",
+    "failedTitle": "Thanh toán giả lập thất bại",
+    "failedDesc": "Đơn hàng vẫn được giữ ở trạng thái Chờ xác nhận. Bạn có thể thử thanh toán lại bằng thẻ thành công hoặc ví QR.",
+    "retryPayment": "Thử thanh toán lại"
+  },
+  "summary": {
+    "title": "Tóm tắt đơn hàng",
+    "deliveryFee": "Phí giao hàng",
+    "free": "Miễn phí",
+    "total": "Tổng cộng"
+  },
+  "submit": "Đặt món ngay",
+  "validation": {
+    "nameRequired": "Vui lòng nhập họ tên",
+    "phoneInvalid": "Số điện thoại Việt Nam không hợp lệ (ví dụ: 0912345678)",
+    "addressRequired": "Vui lòng nhập địa chỉ giao hàng chi tiết"
+  },
+  "tracking": {
+    "eyebrow": "Theo dõi đơn trực tiếp",
+    "liveConnected": "Đang đồng bộ trực tiếp",
+    "cancelOrder": "Huỷ đơn hàng",
+    "cancelConfirmTitle": "Xác nhận huỷ đơn {{code}}?",
+    "cancelConfirmDesc": "Hành động này không thể hoàn tác sau khi đơn được huỷ."
+  },
+  "status": {
+    "PENDING": "Chờ xác nhận",
+    "CONFIRMED": "Đã xác nhận",
+    "PREPARING": "Đang pha chế",
+    "READY": "Sẵn sàng nhận",
+    "COMPLETED": "Hoàn thành",
+    "CANCELLED": "Đã huỷ"
+  },
+  "paymentStatus": {
+    "UNPAID": "Chưa thanh toán",
+    "PAID": "Đã thanh toán",
+    "FAILED": "Thanh toán lỗi",
+    "REFUNDED": "Đã hoàn tiền"
+  }
+}

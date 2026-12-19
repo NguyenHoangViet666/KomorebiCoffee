@@ -1,0 +1,33 @@
+{
+  "eyebrow": "季節のメニュー",
+  "title": "メニュー",
+  "subtitle": "ベトナムコーヒー、自家焙煎エスプレッソ、手点て宇治抹茶、朝焼きの菓子。",
+  "searchPlaceholder": "メニューを検索...",
+  "allCategories": "すべて",
+  "viewGrid": "グリッド",
+  "viewList": "リスト",
+  "soldOut": "売切れ",
+  "addQuick": "追加",
+  "addToCart": "カートに入れる",
+  "customize": "カスタム",
+  "itemCount": "{{count}}品",
+  "emptySearchTitle": "該当するメニューが見つかりません",
+  "emptySearchDesc": "フィルターを解除するか、別のキーワードでお試しください。",
+  "clearFilters": "フィルターを解除",
+  "tags": {
+    "hot": "ホット",
+    "iced": "アイス",
+    "vegan": "ヴィーガン",
+    "caffeine-free": "カフェインレス",
+    "bestseller": "人気"
+  },
+  "detail": {
+    "required": "必須",
+    "optional": "任意",
+    "maxSelect": "最大{{max}}つ選択",
+    "noteLabel": "バリスタへのメモ",
+    "notePlaceholder": "例：氷別添え、熱めなど",
+    "quantity": "数量",
+    "requiredMissing": "必須項目をすべて選択してください"
+  }
+}

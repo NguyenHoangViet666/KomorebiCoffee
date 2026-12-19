@@ -1,52 +1,73 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MotionConfig } from 'motion/react';
+import { LenisProvider } from '@/components/motion/LenisProvider';
+import { Preloader } from '@/components/motion/Preloader';
+import { StorefrontLayout } from '@/components/layout/StorefrontLayout';
+import { ToastViewport } from '@/components/ui/EditorialPrimitives';
+import { HomePage } from '@/pages/HomePage';
+import { MenuPage } from '@/pages/MenuPage';
+import { StyleguidePage } from '@/pages/StyleguidePage';
+import { NotFoundPage } from '@/pages/NotFoundPage';
 
-interface HealthState {
-  status: string;
-  service?: string;
-}
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 1,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
 
 export function App() {
-  const [health, setHealth] = useState<HealthState | null>(null);
-
-  useEffect(() => {
-    fetch('/api/health')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: HealthState | null) => setHealth(data))
-      .catch(() => setHealth({ status: 'unreachable' }));
-  }, []);
+  const [introDone, setIntroDone] = useState(false);
+  const handleIntroComplete = useCallback(() => setIntroDone(true), []);
 
   return (
-    <main className="min-h-screen bg-paper text-ink px-6 py-16 md:px-12 flex flex-col justify-between">
-      <div className="flex items-center justify-between border-b border-line pb-4">
-        <span className="font-mono text-caption uppercase tracking-[0.2em] text-ink-muted">
-          No. 00 / M0 Foundation
-        </span>
-        <span className="font-mono text-caption uppercase tracking-[0.2em] text-accent">
-          API: {health?.status ?? 'checking...'}
-        </span>
-      </div>
-
-      <section className="my-24 grid grid-cols-4 md:grid-cols-12 gap-6 items-end">
-        <div className="col-span-4 md:col-span-10">
-          <p className="font-mono text-caption uppercase tracking-[0.2em] text-ink-muted mb-6">
-            Specialty Coffee &amp; Japanese Tea House
-          </p>
-          <h1 className="font-display text-display-xl tracking-tight text-ink">Komorebi</h1>
-        </div>
-        <div className="col-span-4 md:col-span-2 flex md:justify-end">
-          <span
-            aria-hidden="true"
-            className="writing-vertical font-display text-2xl tracking-[0.3em] text-ink-muted"
-          >
-            木漏れ日
-          </span>
-        </div>
-      </section>
-
-      <footer className="border-t border-line pt-4 flex items-center justify-between text-xs font-mono text-ink-muted uppercase tracking-[0.18em]">
-        <span>Komorebi Coffee</span>
-        <span>Washi / Matcha Editorial System</span>
-      </footer>
-    </main>
+    <QueryClientProvider client={queryClient}>
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          <LenisProvider>
+            <Preloader onComplete={handleIntroComplete} />
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <StorefrontLayout>
+                    <HomePage introDone={introDone} />
+                  </StorefrontLayout>
+                }
+              />
+              <Route
+                path="/menu"
+                element={
+                  <StorefrontLayout>
+                    <MenuPage />
+                  </StorefrontLayout>
+                }
+              />
+              <Route
+                path="/styleguide"
+                element={
+                  <StorefrontLayout>
+                    <StyleguidePage />
+                  </StorefrontLayout>
+                }
+              />
+              <Route
+                path="*"
+                element={
+                  <StorefrontLayout>
+                    <NotFoundPage />
+                  </StorefrontLayout>
+                }
+              />
+            </Routes>
+            <ToastViewport />
+          </LenisProvider>
+        </BrowserRouter>
+      </MotionConfig>
+    </QueryClientProvider>
   );
 }

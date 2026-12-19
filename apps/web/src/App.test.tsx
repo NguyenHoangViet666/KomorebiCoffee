@@ -1,20 +1,142 @@
 import { render, screen, waitFor } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
-import { App } from './App';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { SUPPORTED_LOCALES } from '@komorebi/shared';
+import i18n, { resources } from '@/lib/i18n';
+import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
+import {
+  selectCartCount,
+  selectCartSubtotal,
+  useCartStore,
+} from '@/stores/cartStore';
 
-describe('App M0 smoke test', () => {
-  it('renders Komorebi editorial shell', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({ status: 'ok', service: 'komorebi-api' }),
-      }),
-    );
-    render(<App />);
-    expect(screen.getByRole('heading', { name: /Komorebi/i })).toBeInTheDocument();
+function collectKeys(obj: Record<string, unknown>, prefix = ''): string[] {
+  return Object.entries(obj).flatMap(([k, v]) => {
+    const key = prefix ? `${prefix}.${k}` : k;
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      return collectKeys(v as Record<string, unknown>, key);
+    }
+    return [key];
+  });
+}
+
+describe('i18n 7-language parity & LanguageSwitcher', () => {
+  it('has identical translation keys across all 7 customer locales with no missing keys', () => {
+    const customerNamespaces = ['common', 'menu', 'cart', 'checkout', 'reservation', 'account'] as const;
+
+    for (const ns of customerNamespaces) {
+      const viNs = resources.vi?.[ns] as Record<string, unknown> | undefined;
+      expect(viNs).toBeDefined();
+      const baseKeys = collectKeys(viNs ?? {}).sort();
+      for (const locale of SUPPORTED_LOCALES) {
+        const locNs = resources[locale]?.[ns] as Record<string, unknown> | undefined;
+        const locKeys = collectKeys(locNs ?? {}).sort();
+        expect(locKeys, `Locale ${locale} namespace ${ns}`).toEqual(baseKeys);
+      }
+    }
+  });
+
+  it('switches language via LanguageSwitcher and updates <html lang>', async () => {
+    await i18n.changeLanguage('vi');
+    const user = userEvent.setup();
+    render(<LanguageSwitcher />);
+
+    const jaBtn = screen.getByRole('button', { name: '日本語' });
+    await user.click(jaBtn);
+
     await waitFor(() => {
-      expect(screen.getByText(/API:\s*ok/i)).toBeInTheDocument();
+      expect(i18n.language).toBe('ja');
+      expect(document.documentElement.lang).toBe('ja');
     });
+
+    const deBtn = screen.getByRole('button', { name: 'Deutsch' });
+    await user.click(deBtn);
+
+    await waitFor(() => {
+      expect(i18n.language).toBe('de');
+      expect(document.documentElement.lang).toBe('de');
+    });
+
+    await i18n.changeLanguage('vi');
+  });
+});
+
+describe('CartStore merging & totals', () => {
+  beforeEach(() => {
+    useCartStore.getState().clearCart();
+  });
+
+  it('merges identical items with same options and note, and keeps different notes separate', () => {
+    const store = useCartStore.getState();
+
+    store.addItem({
+      menuItemId: 'm1',
+      slug: 'uji-matcha-latte',
+      name: 'Matcha Latte Uji',
+      imageUrl: null,
+      basePrice: 62000,
+      quantity: 1,
+      selectedOptions: [
+        { optionId: 'size-m', groupName: 'Size', optionName: 'M', priceDelta: 5000 },
+        { optionId: 'milk-oat', groupName: 'Milk', optionName: 'Oat', priceDelta: 10000 },
+      ],
+      note: 'Ít đá',
+    });
+
+    // Same item, same options (different order), same note -> should merge to qty 3
+    store.addItem({
+      menuItemId: 'm1',
+      slug: 'uji-matcha-latte',
+      name: 'Matcha Latte Uji',
+      imageUrl: null,
+      basePrice: 62000,
+      quantity: 2,
+      selectedOptions: [
+        { optionId: 'milk-oat', groupName: 'Milk', optionName: 'Oat', priceDelta: 10000 },
+        { optionId: 'size-m', groupName: 'Size', optionName: 'M', priceDelta: 5000 },
+      ],
+      note: '  Ít đá  ',
+    });
+
+    // Different note -> separate cart line
+    store.addItem({
+      menuItemId: 'm1',
+      slug: 'uji-matcha-latte',
+      name: 'Matcha Latte Uji',
+      imageUrl: null,
+      basePrice: 62000,
+      quantity: 1,
+      selectedOptions: [
+        { optionId: 'size-m', groupName: 'Size', optionName: 'M', priceDelta: 5000 },
+        { optionId: 'milk-oat', groupName: 'Milk', optionName: 'Oat', priceDelta: 10000 },
+      ],
+      note: 'Không đá',
+    });
+
+    const state = useCartStore.getState();
+    expect(state.items).toHaveLength(2);
+    expect(selectCartCount(state)).toBe(4);
+    expect(selectCartSubtotal(state)).toBe(4 * (62000 + 5000 + 10000));
+  });
+
+  it('supports optimistic remove and restore (undo)', () => {
+    const store = useCartStore.getState();
+    const added = store.addItem({
+      menuItemId: 'm2',
+      slug: 'ca-phe-sua-da',
+      name: 'Cà phê sữa đá phin',
+      imageUrl: null,
+      basePrice: 35000,
+      quantity: 2,
+      selectedOptions: [],
+    });
+
+    const removed = useCartStore.getState().removeItem(added.lineKey);
+    expect(useCartStore.getState().items).toHaveLength(0);
+    expect(removed).not.toBeNull();
+
+    useCartStore.getState().restoreItem(removed!);
+    expect(useCartStore.getState().items).toHaveLength(1);
+    expect(selectCartSubtotal(useCartStore.getState())).toBe(70000);
   });
 });

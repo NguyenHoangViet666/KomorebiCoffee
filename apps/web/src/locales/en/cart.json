@@ -1,0 +1,14 @@
+{
+  "title": "Your Bag",
+  "emptyTitle": "Your bag is empty",
+  "emptyDesc": "Choose a freshly poured coffee or morning pastry to begin.",
+  "browseMenu": "Browse Menu",
+  "subtotal": "Subtotal",
+  "checkoutCta": "Proceed to Checkout",
+  "remove": "Remove",
+  "removedToast": "Removed {{name}} from bag",
+  "addedToast": "Added {{name}} to bag",
+  "clearCart": "Clear bag",
+  "freeDeliveryHint": "Add {{amount}} more for free delivery",
+  "freeDeliveryUnlocked": "Your order qualifies for free delivery"
+}

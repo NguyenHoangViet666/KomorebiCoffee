@@ -1,0 +1,31 @@
+{
+  "eyebrow": "预约席位",
+  "title": "在木漏日预留一处静谧席位",
+  "subtitle": "每次预约为您保留90分钟席位，系统将自动匹配最合适的餐桌。",
+  "fields": {
+    "date": "日期",
+    "partySize": "用餐人数",
+    "guestsUnit": "{{count}} 位",
+    "timeSlot": "可选时段",
+    "noSlots": "该日期和人数暂无空位。",
+    "name": "姓名",
+    "phone": "联系电话",
+    "email": "电子邮箱（选填）",
+    "note": "特别备注"
+  },
+  "submit": "确认预约",
+  "confirmedTitle": "预约已收到",
+  "codeLabel": "预约编号",
+  "assignedTable": "分配桌号",
+  "pendingTable": "等待店员为您安排座位",
+  "cancelReservation": "取消此预约",
+  "cancelLinkHint": "请保存此链接以便日后查看或取消预约：",
+  "status": {
+    "PENDING": "待确认",
+    "CONFIRMED": "已确认",
+    "SEATED": "已入座",
+    "COMPLETED": "已完成",
+    "CANCELLED": "已取消",
+    "NO_SHOW": "未到店"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "brand": "Komorebi · Admin",
+  "nav": {
+    "dashboard": "Overview",
+    "orders": "Orders",
+    "menu": "Menu",
+    "tables": "Tables & QR",
+    "reservations": "Reservations",
+    "stats": "Statistics",
+    "staff": "Staff",
+    "settings": "Settings",
+    "storefront": "View Storefront",
+    "logout": "Sign Out"
+  },
+  "login": {
+    "eyebrow": "Internal Operations",
+    "title": "Admin Sign In",
+    "subtitle": "For baristas (STAFF) and managers (ADMIN).",
+    "submit": "Enter Console",
+    "notStaff": "This account does not have staff or admin access."
+  },
+  "dashboard": {
+    "eyebrow": "Daily Snapshot",
+    "title": "Operations Overview",
+    "ordersToday": "Orders Today",
+    "revenueToday": "Revenue Today",
+    "pendingOrders": "Pending Orders",
+    "reservationsToday": "Reservations Today",
+    "openStaffCalls": "Open Table Service Calls",
+    "noStaffCalls": "No active service calls right now.",
+    "resolveCall": "Resolve"
+  },
+  "orders": {
+    "eyebrow": "Live Dispatch",
+    "title": "Realtime Orders",
+    "kanbanView": "Kanban Board",
+    "listView": "List View",
+    "soundOn": "Alert Chime: On",
+    "soundOff": "Alert Chime: Off",
+    "searchPlaceholder": "Search order code or phone...",
+    "allTypes": "All Types",
+    "markPaid": "Mark Cash Paid",
+    "printTicket": "Print 80mm Ticket",
+    "advanceTo": "Move to {{status}}",
+    "cancelOrder": "Cancel Order",
+    "confirmCancel": "Confirm cancelling this order?",
+    "dragHint": "Drag cards into valid next columns or use quick action buttons."
+  },
+  "menu": {
+    "eyebrow": "Catalogue Editor",
+    "title": "Menu & Categories",
+    "tabItems": "Menu Items",
+    "tabCategories": "Categories",
+    "tabOptions": "Option Groups",
+    "addItem": "Add Menu Item",
+    "editItem": "Edit Menu Item",
+    "addCategory": "Add Category",
+    "addOptionGroup": "Add Option Group",
+    "inStock": "Available",
+    "outOfStock": "Sold Out",
+    "featured": "Featured",
+    "uploadImage": "Upload Image (max 2MB)",
+    "deleteConfirm": "Delete this item permanently?"
+  },
+  "tables": {
+    "eyebrow": "Floor Plan",
+    "title": "Tables & QR Codes",
+    "addTable": "Add Table",
+    "printAllQr": "Print QR Sheet (A4)",
+    "regenerateQr": "Regenerate QR",
+    "downloadQr": "Download PNG",
+    "activeOrders": "{{count}} active orders",
+    "seats": "{{count}} seats"
+  },
+  "reservations": {
+    "eyebrow": "Seating Schedule",
+    "title": "Reservations",
+    "createForGuest": "Book for Phone Guest",
+    "unassigned": "Unassigned",
+    "assignTable": "Assign Table"
+  },
+  "stats": {
+    "eyebrow": "Revenue Analytics · ADMIN Only",
+    "title": "Business Statistics",
+    "exportCsv": "Export CSV",
+    "revenueTotal": "Completed Revenue",
+    "completedOrders": "Completed Orders",
+    "avgOrderValue": "Average Order Value",
+    "revenueTrend": "Daily Revenue Trend",
+    "ordersByDay": "Orders per Day",
+    "topItems": "Top 10 Bestsellers",
+    "orderTypeShare": "Order Type Breakdown",
+    "peakHours": "Peak Hours Heatmap (Weekday × Hour)",
+    "range7": "7 days",
+    "range30": "30 days",
+    "range90": "90 days"
+  },
+  "staff": {
+    "eyebrow": "Team · ADMIN Only",
+    "title": "Staff Management",
+    "addStaff": "Add Staff Account",
+    "active": "Active",
+    "locked": "Locked",
+    "lockConfirm": "Lock this staff account?"
+  },
+  "settings": {
+    "eyebrow": "Shop Configuration · ADMIN Only",
+    "title": "Shop Settings",
+    "forceOpen": "Force Open Override (allows testing orders at any hour)",
+    "saved": "Shop settings saved."
+  }
+}

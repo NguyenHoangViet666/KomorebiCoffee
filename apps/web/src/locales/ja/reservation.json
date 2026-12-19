@@ -1,0 +1,31 @@
+{
+  "eyebrow": "お席のご予約",
+  "title": "静かなお席をご用意します",
+  "subtitle": "ご予約は90分間お席を確保いたします。人数に最適なテーブルを自動でご案内します。",
+  "fields": {
+    "date": "日付",
+    "partySize": "人数",
+    "guestsUnit": "{{count}}名",
+    "timeSlot": "空き時間帯",
+    "noSlots": "選択された条件の空き枠がありません。",
+    "name": "お名前",
+    "phone": "電話番号",
+    "email": "メールアドレス（任意）",
+    "note": "ご要望・メモ"
+  },
+  "submit": "予約を確定する",
+  "confirmedTitle": "ご予約を承りました",
+  "codeLabel": "予約番号",
+  "assignedTable": "ご案内テーブル",
+  "pendingTable": "スタッフによるお席調整中",
+  "cancelReservation": "この予約をキャンセル",
+  "cancelLinkHint": "ご予約の確認・キャンセル用リンクを保存してください：",
+  "status": {
+    "PENDING": "確認待ち",
+    "CONFIRMED": "確定済み",
+    "SEATED": "ご案内済み",
+    "COMPLETED": "利用完了",
+    "CANCELLED": "キャンセル",
+    "NO_SHOW": "無断キャンセル"
+  }
+}

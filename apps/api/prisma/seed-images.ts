@@ -13,9 +13,9 @@ export const SEED_IMAGES: SeedImageAsset[] = [
   // Editorial / Home / Storytelling images
   {
     key: 'editorial-hero',
-    unsplashUrl: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1600&q=85',
+    unsplashUrl: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=85',
     aspect: '16:9',
-    label: 'Komorebi sunlit cafe window',
+    label: 'Warm sunlit specialty coffee table',
   },
   {
     key: 'editorial-hero-side',

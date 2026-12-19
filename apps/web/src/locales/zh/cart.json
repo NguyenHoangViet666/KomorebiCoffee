@@ -1,0 +1,14 @@
+{
+  "title": "您的购物袋",
+  "emptyTitle": "购物袋还是空的",
+  "emptyDesc": "挑选一杯现萃咖啡或清晨烘焙甜点吧。",
+  "browseMenu": "浏览菜单",
+  "subtotal": "小计",
+  "checkoutCta": "去结算",
+  "remove": "移除",
+  "removedToast": "已从购物袋移除 {{name}}",
+  "addedToast": "已将 {{name}} 加入购物袋",
+  "clearCart": "清空购物袋",
+  "freeDeliveryHint": "再添 {{amount}} 即享免运费",
+  "freeDeliveryUnlocked": "本单已享免费配送"
+}

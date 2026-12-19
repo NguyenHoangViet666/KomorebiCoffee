@@ -1,0 +1,112 @@
+{
+  "brand": "Komorebi · Quản trị",
+  "nav": {
+    "dashboard": "Tổng quan",
+    "orders": "Đơn hàng",
+    "menu": "Thực đơn",
+    "tables": "Bàn & QR",
+    "reservations": "Đặt bàn",
+    "stats": "Thống kê",
+    "staff": "Nhân viên",
+    "settings": "Cài đặt quán",
+    "storefront": "Xem trang khách",
+    "logout": "Đăng xuất"
+  },
+  "login": {
+    "eyebrow": "Cổng vận hành nội bộ",
+    "title": "Đăng nhập quản trị",
+    "subtitle": "Dành cho nhân viên pha chế (STAFF) và quản lý (ADMIN).",
+    "submit": "Vào bảng điều khiển",
+    "notStaff": "Tài khoản này không có quyền truy cập trang quản trị."
+  },
+  "dashboard": {
+    "eyebrow": "Bức tranh trong ngày",
+    "title": "Tổng quan vận hành",
+    "ordersToday": "Đơn hôm nay",
+    "revenueToday": "Doanh thu hôm nay",
+    "pendingOrders": "Đơn đang chờ",
+    "reservationsToday": "Đặt bàn hôm nay",
+    "openStaffCalls": "Lượt gọi nhân viên chưa xử lý",
+    "noStaffCalls": "Không có yêu cầu gọi nhân viên đang mở.",
+    "resolveCall": "Đã hỗ trợ"
+  },
+  "orders": {
+    "eyebrow": "Điều phối trực tiếp",
+    "title": "Đơn hàng realtime",
+    "kanbanView": "Bảng Kanban",
+    "listView": "Danh sách",
+    "soundOn": "Chuông báo: Bật",
+    "soundOff": "Chuông báo: Tắt",
+    "searchPlaceholder": "Tìm mã đơn hoặc SĐT...",
+    "allTypes": "Mọi hình thức",
+    "markPaid": "Đánh dấu đã thu tiền",
+    "printTicket": "In phiếu 80mm",
+    "advanceTo": "Chuyển sang {{status}}",
+    "cancelOrder": "Huỷ đơn",
+    "confirmCancel": "Xác nhận huỷ đơn hàng này?",
+    "dragHint": "Kéo thả thẻ đơn sang cột hợp lệ hoặc dùng nút chuyển trạng thái."
+  },
+  "menu": {
+    "eyebrow": "Biên tập thực đơn",
+    "title": "Quản lý danh mục & món",
+    "tabItems": "Món ăn & Đồ uống",
+    "tabCategories": "Danh mục",
+    "tabOptions": "Nhóm tuỳ chọn",
+    "addItem": "Thêm món mới",
+    "editItem": "Sửa món",
+    "addCategory": "Thêm danh mục",
+    "addOptionGroup": "Thêm nhóm tuỳ chọn",
+    "inStock": "Còn món",
+    "outOfStock": "Hết hàng",
+    "featured": "Nổi bật",
+    "uploadImage": "Tải ảnh lên (tối đa 2MB)",
+    "deleteConfirm": "Xoá mục này? Thao tác không thể hoàn tác."
+  },
+  "tables": {
+    "eyebrow": "Sơ đồ chỗ ngồi",
+    "title": "Quản lý bàn & Mã QR",
+    "addTable": "Thêm bàn mới",
+    "printAllQr": "Trang in QR (A4)",
+    "regenerateQr": "Tạo lại mã QR",
+    "downloadQr": "Tải PNG",
+    "activeOrders": "{{count}} đơn đang mở",
+    "seats": "{{count}} ghế"
+  },
+  "reservations": {
+    "eyebrow": "Lịch giữ chỗ",
+    "title": "Quản lý đặt bàn",
+    "createForGuest": "Tạo đặt bàn hộ khách",
+    "unassigned": "Chưa gán bàn",
+    "assignTable": "Gán bàn"
+  },
+  "stats": {
+    "eyebrow": "Phân tích doanh thu · Chỉ ADMIN",
+    "title": "Thống kê kinh doanh",
+    "exportCsv": "Xuất CSV",
+    "revenueTotal": "Tổng doanh thu (Hoàn thành)",
+    "completedOrders": "Đơn hoàn thành",
+    "avgOrderValue": "Giá trị đơn trung bình",
+    "revenueTrend": "Doanh thu theo ngày",
+    "ordersByDay": "Số lượng đơn theo ngày",
+    "topItems": "Top 10 món bán chạy",
+    "orderTypeShare": "Tỉ lệ loại đơn hàng",
+    "peakHours": "Heatmap giờ cao điểm (Thứ × Giờ)",
+    "range7": "7 ngày",
+    "range30": "30 ngày",
+    "range90": "90 ngày"
+  },
+  "staff": {
+    "eyebrow": "Nhân sự · Chỉ ADMIN",
+    "title": "Quản lý nhân viên",
+    "addStaff": "Tạo tài khoản nhân viên",
+    "active": "Đang hoạt động",
+    "locked": "Đã khoá",
+    "lockConfirm": "Khoá tài khoản nhân viên này?"
+  },
+  "settings": {
+    "eyebrow": "Cấu hình cửa hàng · Chỉ ADMIN",
+    "title": "Cài đặt Komorebi",
+    "forceOpen": "Bật mở cửa thủ công (forceOpen — hỗ trợ test mọi giờ)",
+    "saved": "Đã lưu cài đặt quán."
+  }
+}

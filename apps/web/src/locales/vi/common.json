@@ -1,0 +1,102 @@
+{
+  "brand": {
+    "name": "Komorebi Coffee",
+    "tagline": "Ánh nắng khẽ xuyên qua tán lá, dừng lại bên tách cà phê chậm."
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "menu": "Thực đơn",
+    "reservations": "Đặt bàn",
+    "cart": "Giỏ hàng",
+    "account": "Tài khoản",
+    "admin": "Quản trị quán",
+    "styleguide": "Hệ thống thiết kế",
+    "openMenu": "Mở trình đơn",
+    "closeMenu": "Đóng trình đơn"
+  },
+  "status": {
+    "open": "Đang mở cửa",
+    "closed": "Đã đóng cửa",
+    "loading": "Đang tải..."
+  },
+  "sound": {
+    "on": "Âm thanh: Bật",
+    "off": "Âm thanh: Tắt",
+    "toggle": "Bật hoặc tắt hiệu ứng âm thanh"
+  },
+  "lang": {
+    "label": "Ngôn ngữ"
+  },
+  "preloader": {
+    "skip": "Nhấn bất kỳ để bỏ qua"
+  },
+  "home": {
+    "issueLabel": "Ấn bản Sài Gòn — Nắng sớm & Trà chiều",
+    "ctaMenu": "Khám phá thực đơn",
+    "ctaReserve": "Đặt bàn trước",
+    "scrollCue": "Cuộn xuống",
+    "featuredIndex": "Số 01 / 04 — Tuyển chọn nổi bật",
+    "featuredTitle": "Những tách được gọi nhiều nhất mùa này",
+    "viewAllMenu": "Xem toàn bộ 42 món",
+    "storyIndex": "Số 02 / 04 — Từ hạt đến ly",
+    "chapter1Title": "Cao nguyên sương sớm",
+    "chapter1Body": "Hạt Arabica Cầu Đất và Robusta chế biến mật ong được hái chín tay ở độ cao 1.500m, giữ nguyên vị ngọt trái cây sạch.",
+    "chapter2Title": "Rang từng mẻ nhỏ",
+    "chapter2Body": "Mỗi tuần chúng tôi rang thành từng mẻ 5kg theo biểu đồ nhiệt dịu nhẹ, tránh cháy khét để hương hoa và cacao mở ra tự nhiên.",
+    "chapter3Title": "Chiết xuất chậm rãi",
+    "chapter3Body": "Từ phin đồng Việt Nam, phễu V60 gốm Nhật đến chổi tre chasen đánh tay matcha Uji — từng giọt đều được đo bằng nhiệt độ và sự tĩnh tâm.",
+    "chapter4Title": "Khoảnh khắc Komorebi",
+    "chapter4Body": "Gỗ sồi mộc, giấy washi và ánh nắng nghiêng qua khung cửa — mời bạn đặt điện thoại xuống và ở lại lâu hơn một chút.",
+    "essayIndex": "Số 03 / 04 — Câu chuyện quán",
+    "essayTitle": "Một góc nhỏ giữa phố thị ồn ã, nơi cà phê Việt gặp trà đạo Nhật",
+    "essayP1": "Komorebi (木漏れ日) trong tiếng Nhật chỉ những tia nắng khẽ lọt qua kẽ lá. Chúng tôi mở quán nhỏ này giữa lòng Sài Gòn với mong muốn tạo nên một khoảng thở dịu dàng: không nhạc ồn, không ánh đèn gắt, chỉ có tiếng nước sôi khe khẽ và mùi cà phê rang mới.",
+    "essayP2": "Thực đơn của Komorebi kết nối hai nền văn hoá chúng tôi yêu mến: sự đậm đà phóng khoáng của cà phê phin Việt Nam và sự chuẩn xác tinh tế của matcha Uji, hojicha Kyoto cùng bánh ngọt làm mới mỗi sáng.",
+    "pullQuote": "“Một tách ngon không cần vội; chỉ cần đúng nhiệt độ nước và một buổi sáng đủ chậm.”",
+    "visitIndex": "Số 04 / 04 — Ghé quán",
+    "visitTitle": "Giờ mở cửa & Địa chỉ",
+    "hoursHeading": "Giờ phục vụ hằng ngày",
+    "addressHeading": "Địa chỉ",
+    "phoneHeading": "Điện thoại",
+    "deliveryNote": "Phí giao hàng {{fee}} · Miễn phí từ {{threshold}}"
+  },
+  "days": {
+    "mon": "Thứ 2",
+    "tue": "Thứ 3",
+    "wed": "Thứ 4",
+    "thu": "Thứ 5",
+    "fri": "Thứ 6",
+    "sat": "Thứ 7",
+    "sun": "Chủ nhật"
+  },
+  "actions": {
+    "cancel": "Huỷ",
+    "confirm": "Xác nhận",
+    "save": "Lưu thay đổi",
+    "retry": "Thử lại",
+    "undo": "Hoàn tác",
+    "backHome": "Về trang chủ",
+    "close": "Đóng"
+  },
+  "errors": {
+    "genericTitle": "Có chút gián đoạn nhẹ",
+    "genericDesc": "Không thể tải dữ liệu lúc này. Mời bạn thử tải lại nhé."
+  },
+  "notFound": {
+    "code": "404 — Trang không tồn tại",
+    "title": "Khoảng nắng này chưa có trang nào",
+    "desc": "Liên kết có thể đã thay đổi hoặc bàn QR đã được làm mới. Hãy quay về trang chủ hoặc xem thực đơn hôm nay."
+  },
+  "footer": {
+    "rights": "© {{year}} Komorebi Coffee · Thực hiện thủ công từng ngày.",
+    "demoNotice": "Chế độ demo — không phát sinh giao dịch tiền thật."
+  },
+  "dineIn": {
+    "banner": "Chế độ tại bàn · {{table}}",
+    "callStaff": "Gọi nhân viên",
+    "callSent": "Đã gửi yêu cầu hỗ trợ đến quầy bar",
+    "callCooldown": "Vui lòng đợi {{seconds}}s trước khi gọi lại",
+    "myOrders": "Đơn của bàn hôm nay",
+    "noOrders": "Chưa có đơn nào từ bàn này trong phiên hôm nay.",
+    "invalidQr": "Mã QR bàn không hợp lệ hoặc đã được làm mới."
+  }
+}

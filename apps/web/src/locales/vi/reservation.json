@@ -1,0 +1,31 @@
+{
+  "eyebrow": "Đặt chỗ trước",
+  "title": "Giữ một góc yên tĩnh tại Komorebi",
+  "subtitle": "Mỗi lượt đặt bàn giữ chỗ trong 90 phút. Hệ thống tự động chọn bàn phù hợp nhất cho nhóm của bạn.",
+  "fields": {
+    "date": "Ngày đến",
+    "partySize": "Số lượng khách",
+    "guestsUnit": "{{count}} khách",
+    "timeSlot": "Khung giờ còn trống",
+    "noSlots": "Không còn khung giờ trống cho ngày và số khách này.",
+    "name": "Tên người đặt",
+    "phone": "Số điện thoại",
+    "email": "Email (không bắt buộc)",
+    "note": "Ghi chú vị trí mong muốn"
+  },
+  "submit": "Xác nhận đặt bàn",
+  "confirmedTitle": "Đặt bàn thành công",
+  "codeLabel": "Mã đặt bàn",
+  "assignedTable": "Bàn được xếp",
+  "pendingTable": "Đang chờ nhân viên sắp bàn phù hợp",
+  "cancelReservation": "Huỷ đặt bàn này",
+  "cancelLinkHint": "Lưu lại đường dẫn này nếu bạn cần xem hoặc huỷ đặt bàn sau:",
+  "status": {
+    "PENDING": "Chờ xếp bàn",
+    "CONFIRMED": "Đã xác nhận",
+    "SEATED": "Khách đã đến",
+    "COMPLETED": "Hoàn thành",
+    "CANCELLED": "Đã huỷ",
+    "NO_SHOW": "Không đến"
+  }
+}

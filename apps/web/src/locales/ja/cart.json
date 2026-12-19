@@ -1,0 +1,14 @@
+{
+  "title": "カート",
+  "emptyTitle": "カートは空です",
+  "emptyDesc": "お好みのコーヒーや焼き菓子をお選びください。",
+  "browseMenu": "メニューを見る",
+  "subtotal": "小計",
+  "checkoutCta": "注文手続きへ",
+  "remove": "削除",
+  "removedToast": "{{name}} をカートから削除しました",
+  "addedToast": "{{name}} をカートに追加しました",
+  "clearCart": "カートを空にする",
+  "freeDeliveryHint": "あと {{amount}} で送料無料",
+  "freeDeliveryUnlocked": "送料無料の対象です"
+}

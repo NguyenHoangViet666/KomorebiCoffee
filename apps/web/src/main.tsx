@@ -11,6 +11,7 @@ import '@fontsource/noto-sans/500.css';
 import '@fontsource/noto-sans/600.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
+import './lib/i18n';
 import './styles/index.css';
 import { App } from './App';
 

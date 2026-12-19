@@ -1,0 +1,102 @@
+{
+  "brand": {
+    "name": "Komorebi Coffee",
+    "tagline": "Sunlight filtering through leaves, resting beside a quiet cup."
+  },
+  "nav": {
+    "home": "Home",
+    "menu": "Menu",
+    "reservations": "Reservations",
+    "cart": "Bag",
+    "account": "Account",
+    "admin": "Admin Portal",
+    "styleguide": "Design System",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "status": {
+    "open": "Open Now",
+    "closed": "Closed",
+    "loading": "Loading..."
+  },
+  "sound": {
+    "on": "Sound: On",
+    "off": "Sound: Off",
+    "toggle": "Toggle sound effects"
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "preloader": {
+    "skip": "Click or press any key to skip"
+  },
+  "home": {
+    "issueLabel": "Saigon Edition — Morning Light & Afternoon Tea",
+    "ctaMenu": "Explore Menu",
+    "ctaReserve": "Reserve a Table",
+    "scrollCue": "Scroll",
+    "featuredIndex": "No. 01 / 04 — House Signatures",
+    "featuredTitle": "Quiet favorites poured every morning",
+    "viewAllMenu": "View full menu",
+    "storyIndex": "No. 02 / 04 — From Bean to Cup",
+    "chapter1Title": "Mist of the Highlands",
+    "chapter1Body": "Hand-picked ripe Cau Dat Arabica and honey-processed Robusta grown at 1,500 meters for clean stone-fruit sweetness.",
+    "chapter2Title": "Small-Batch Roasting",
+    "chapter2Body": "Roasted weekly in 5kg batches with gentle heat curves so floral aromatics and cocoa notes bloom without bitterness.",
+    "chapter3Title": "Unhurried Extraction",
+    "chapter3Body": "From Vietnamese brass phin and ceramic V60 drippers to hand-whisked Uji matcha — every pour is guided by water, temperature, and patience.",
+    "chapter4Title": "The Komorebi Pause",
+    "chapter4Body": "Raw oak, washi textures, and slanting afternoon light across the counter — an invitation to linger a little longer.",
+    "essayIndex": "No. 03 / 04 — Our Philosophy",
+    "essayTitle": "Where Vietnamese phin craft meets Japanese quietude",
+    "essayP1": "Komorebi (木漏れ日) names the fleeting light that filters through tree leaves. We built this corner in central Saigon as a calm exhale — no loud music, no harsh glare, only kettle steam and freshly ground beans.",
+    "essayP2": "Our menu bridges two traditions we cherish: the bold warmth of Vietnamese phin coffee alongside stone-milled Uji matcha, charcoal-roasted Kyoto hojicha, and pastries baked at dawn.",
+    "pullQuote": "“A memorable cup asks for nothing hasty — only honest water temperature and an unhurried morning.”",
+    "visitIndex": "No. 04 / 04 — Visit Us",
+    "visitTitle": "Hours & Location",
+    "hoursHeading": "Daily Hours",
+    "addressHeading": "Address",
+    "phoneHeading": "Phone",
+    "deliveryNote": "Delivery {{fee}} · Free from {{threshold}}"
+  },
+  "days": {
+    "mon": "Monday",
+    "tue": "Tuesday",
+    "wed": "Wednesday",
+    "thu": "Thursday",
+    "fri": "Friday",
+    "sat": "Saturday",
+    "sun": "Sunday"
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save changes",
+    "retry": "Try again",
+    "undo": "Undo",
+    "backHome": "Back to Home",
+    "close": "Close"
+  },
+  "errors": {
+    "genericTitle": "A brief interruption",
+    "genericDesc": "We could not load this right now. Please try again shortly."
+  },
+  "notFound": {
+    "code": "404 — Page Not Found",
+    "title": "This sunbeam leads nowhere yet",
+    "desc": "The link may have moved or a table QR was renewed. Return home or browse today’s menu."
+  },
+  "footer": {
+    "rights": "© {{year}} Komorebi Coffee · Crafted quietly each day.",
+    "demoNotice": "Demo mode — no real charges are processed."
+  },
+  "dineIn": {
+    "banner": "Table Mode · {{table}}",
+    "callStaff": "Call Staff",
+    "callSent": "Staff notified — someone will be right with you",
+    "callCooldown": "Please wait {{seconds}}s before calling again",
+    "myOrders": "Table Orders Today",
+    "noOrders": "No orders placed from this table yet today.",
+    "invalidQr": "This table QR code is invalid or has been renewed."
+  }
+}

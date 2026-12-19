@@ -1,0 +1,14 @@
+{
+  "title": "Ihr Warenkorb",
+  "emptyTitle": "Ihr Warenkorb ist leer",
+  "emptyDesc": "Wählen Sie einen frischen Kaffee oder ein Gebäck aus.",
+  "browseMenu": "Menü ansehen",
+  "subtotal": "Zwischensumme",
+  "checkoutCta": "Zur Kasse",
+  "remove": "Entfernen",
+  "removedToast": "{{name}} entfernt",
+  "addedToast": "{{name}} hinzugefügt",
+  "clearCart": "Leeren",
+  "freeDeliveryHint": "Noch {{amount}} bis zur kostenlosen Lieferung",
+  "freeDeliveryUnlocked": "Kostenlose Lieferung freigeschaltet"
+}

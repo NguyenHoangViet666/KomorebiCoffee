@@ -8,7 +8,7 @@ Custom editorial line-art SVGs (empty states, 404 illustration, preloader kanji 
 
 | Asset Key | Aspect | Description | Source URL |
 |---|---|---|---|
-| `editorial-hero` | 16:9 | Sunlit minimalist café window | https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb |
+| `editorial-hero` | 16:9 | Sunlit specialty coffee table | https://images.unsplash.com/photo-1495474472287-4d71bcdd2085 |
 | `editorial-hero-side` | 3:4 | Ceremonial matcha bowl in warm light | https://images.unsplash.com/photo-1515823064-d6e0c04616a7 |
 | `editorial-story-01-origin` | 3:4 | Highland coffee beans | https://images.unsplash.com/photo-1447933601403-0c6688de566e |
 | `editorial-story-02-roast` | 3:4 | Small-batch roasted coffee | https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd |

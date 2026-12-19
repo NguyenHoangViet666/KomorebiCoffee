@@ -1,0 +1,69 @@
+{
+  "eyebrow": "オンライン注文",
+  "title": "お会計・注文確定",
+  "shopClosedBanner": "現在営業時間外のため、新規注文を受け付けておりません。",
+  "orderType": {
+    "label": "受け取り方法",
+    "PICKUP": "店頭受取",
+    "DELIVERY": "デリバリー",
+    "DINE_IN": "店内飲食"
+  },
+  "fields": {
+    "name": "お名前",
+    "phone": "電話番号（ベトナム形式）",
+    "phoneOptional": "電話番号（任意）",
+    "address": "お届け先住所",
+    "schedule": "ご希望時間",
+    "asap": "できるだけ早く（約15分）",
+    "note": "注文メモ"
+  },
+  "payment": {
+    "title": "お支払い方法",
+    "demoBadge": "デモモード — 実際の課金はありません",
+    "MOCK_CARD": "デモカード決済",
+    "MOCK_EWALLET": "デモQRウォレット",
+    "CASH": "現金払い",
+    "cardNumber": "テストカード番号",
+    "cardHint": "成功: 4242 4242 4242 4242・失敗: 4000 0000 0000 0002",
+    "onlyTestCards": "上記のテストカードのみ利用可能です",
+    "ewalletInstruction": "下のデモQRをご確認のうえボタンを押してください（約2秒で完了）。",
+    "iHavePaid": "支払いを完了しました",
+    "verifying": "デモ決済を確認中...",
+    "failedTitle": "デモ決済に失敗しました",
+    "failedDesc": "ご注文は保留のままです。別のテストカードまたはQR決済で再試行できます。",
+    "retryPayment": "支払いを再試行"
+  },
+  "summary": {
+    "title": "ご注文内容",
+    "deliveryFee": "配達料",
+    "free": "無料",
+    "total": "合計"
+  },
+  "submit": "注文を確定する",
+  "validation": {
+    "nameRequired": "お名前を入力してください",
+    "phoneInvalid": "有効なベトナムの電話番号を入力してください（例: 0912345678）",
+    "addressRequired": "お届け先住所を入力してください"
+  },
+  "tracking": {
+    "eyebrow": "リアルタイム注文状況",
+    "liveConnected": "リアルタイム接続中",
+    "cancelOrder": "注文をキャンセル",
+    "cancelConfirmTitle": "注文 {{code}} をキャンセルしますか？",
+    "cancelConfirmDesc": "キャンセル後は元に戻せません。"
+  },
+  "status": {
+    "PENDING": "確認待ち",
+    "CONFIRMED": "受付済み",
+    "PREPARING": "準備中",
+    "READY": "お渡し準備完了",
+    "COMPLETED": "完了",
+    "CANCELLED": "キャンセル済み"
+  },
+  "paymentStatus": {
+    "UNPAID": "未払い",
+    "PAID": "支払い済み",
+    "FAILED": "決済失敗",
+    "REFUNDED": "返金済み"
+  }
+}

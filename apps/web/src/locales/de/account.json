@@ -1,0 +1,26 @@
+{
+  "eyebrow": "Kundenkonto",
+  "loginTitle": "Anmelden",
+  "registerTitle": "Konto erstellen",
+  "fields": {
+    "email": "E-Mail",
+    "password": "Passwort",
+    "name": "Name",
+    "phone": "Telefon",
+    "savedAddress": "Gespeicherte Lieferadresse",
+    "locale": "Bevorzugte Sprache"
+  },
+  "noAccount": "Neu bei Komorebi?",
+  "hasAccount": "Bereits ein Konto?",
+  "logout": "Abmelden",
+  "profileSaved": "Profil gespeichert",
+  "tabs": {
+    "profile": "Profil",
+    "orders": "Bestellungen",
+    "reservations": "Reservierungen"
+  },
+  "noOrders": "Sie haben noch keine Bestellungen.",
+  "noReservations": "Sie haben noch keine Reservierungen.",
+  "trackOrder": "Verfolgen",
+  "guestCheckoutHint": "Sie können jederzeit auch als Gast bestellen."
+}

@@ -1,0 +1,33 @@
+{
+  "eyebrow": "Saisonales Menü",
+  "title": "Speisekarte",
+  "subtitle": "Vietnamesischer Phin-Kaffee, Espresso, handgeschlagener Uji-Matcha und frisches Gebäck.",
+  "searchPlaceholder": "Getränke, Gebäck suchen...",
+  "allCategories": "Alle",
+  "viewGrid": "Raster",
+  "viewList": "Liste",
+  "soldOut": "Ausverkauft",
+  "addQuick": "Hinzufügen",
+  "addToCart": "In den Warenkorb",
+  "customize": "Anpassen",
+  "itemCount": "{{count}} Artikel",
+  "emptySearchTitle": "Keine passenden Einträge",
+  "emptySearchDesc": "Versuchen Sie, Filter zurückzusetzen oder anders zu suchen.",
+  "clearFilters": "Filter zurücksetzen",
+  "tags": {
+    "hot": "Heiß",
+    "iced": "Eisgekühlt",
+    "vegan": "Vegan",
+    "caffeine-free": "Koffeinfrei",
+    "bestseller": "Bestseller"
+  },
+  "detail": {
+    "required": "Erforderlich",
+    "optional": "Optional",
+    "maxSelect": "Bis zu {{max}} wählen",
+    "noteLabel": "Hinweis für den Barista",
+    "notePlaceholder": "z. B. Eis separat, extra heiß...",
+    "quantity": "Menge",
+    "requiredMissing": "Bitte alle Pflichtoptionen wählen"
+  }
+}

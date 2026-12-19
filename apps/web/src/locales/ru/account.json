@@ -1,0 +1,26 @@
+{
+  "eyebrow": "Личный кабинет",
+  "loginTitle": "Вход",
+  "registerTitle": "Регистрация",
+  "fields": {
+    "email": "Email",
+    "password": "Пароль",
+    "name": "Имя",
+    "phone": "Телефон",
+    "savedAddress": "Сохранённый адрес",
+    "locale": "Предпочитаемый язык"
+  },
+  "noAccount": "Нет аккаунта?",
+  "hasAccount": "Уже есть аккаунт?",
+  "logout": "Выйти",
+  "profileSaved": "Профиль обновлён",
+  "tabs": {
+    "profile": "Профиль",
+    "orders": "История заказов",
+    "reservations": "Мои брони"
+  },
+  "noOrders": "У вас пока нет заказов.",
+  "noReservations": "У вас пока нет бронирований.",
+  "trackOrder": "Отследить",
+  "guestCheckoutHint": "Вы всегда можете оформить заказ без регистрации."
+}

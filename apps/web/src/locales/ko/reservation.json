@@ -1,0 +1,31 @@
+{
+  "eyebrow": "테이블 예약",
+  "title": "코모레비의 조용한 자리를 예약하세요",
+  "subtitle": "예약은 90분간 유지되며 인원에 맞는 최적의 테이블이 자동 배정됩니다.",
+  "fields": {
+    "date": "날짜",
+    "partySize": "인원수",
+    "guestsUnit": "{{count}}명",
+    "timeSlot": "예약 가능 시간",
+    "noSlots": "선택한 조건에 가능한 시간이 없습니다.",
+    "name": "예약자 성함",
+    "phone": "전화번호",
+    "email": "이메일 (선택)",
+    "note": "요청 사항"
+  },
+  "submit": "예약 확정",
+  "confirmedTitle": "예약이 접수되었습니다",
+  "codeLabel": "예약 번호",
+  "assignedTable": "배정 테이블",
+  "pendingTable": "직원 배정 대기 중",
+  "cancelReservation": "예약 취소",
+  "cancelLinkHint": "나중에 예약을 확인하거나 취소하려면 아래 링크를 저장하세요:",
+  "status": {
+    "PENDING": "대기 중",
+    "CONFIRMED": "확정됨",
+    "SEATED": "착석 완료",
+    "COMPLETED": "이용 완료",
+    "CANCELLED": "취소됨",
+    "NO_SHOW": "노쇼"
+  }
+}

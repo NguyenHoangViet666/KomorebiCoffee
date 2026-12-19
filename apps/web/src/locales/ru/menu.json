@@ -1,0 +1,33 @@
+{
+  "eyebrow": "Сезонное меню",
+  "title": "Меню",
+  "subtitle": "Вьетнамский кофе из фина, эспрессо, матча Удзи и свежая утренняя выпечка.",
+  "searchPlaceholder": "Поиск блюд и напитков...",
+  "allCategories": "Все",
+  "viewGrid": "Сетка",
+  "viewList": "Список",
+  "soldOut": "Нет в наличии",
+  "addQuick": "Добавить",
+  "addToCart": "В корзину",
+  "customize": "Настроить",
+  "itemCount": "{{count}} поз.",
+  "emptySearchTitle": "Ничего не найдено",
+  "emptySearchDesc": "Попробуйте сбросить фильтры или изменить запрос.",
+  "clearFilters": "Сбросить фильтры",
+  "tags": {
+    "hot": "Горячий",
+    "iced": "Со льдом",
+    "vegan": "Веган",
+    "caffeine-free": "Без кофеина",
+    "bestseller": "Хит"
+  },
+  "detail": {
+    "required": "Обязательно",
+    "optional": "По желанию",
+    "maxSelect": "До {{max}} шт.",
+    "noteLabel": "Заметка бариста",
+    "notePlaceholder": "Напр.: лёд отдельно, погорячее...",
+    "quantity": "Количество",
+    "requiredMissing": "Выберите обязательные опции"
+  }
+}

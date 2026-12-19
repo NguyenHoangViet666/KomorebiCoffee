@@ -1,0 +1,33 @@
+{
+  "eyebrow": "Thực đơn theo mùa",
+  "title": "Thực đơn Komorebi",
+  "subtitle": "Cà phê phin Việt, espresso rang mới, matcha Uji đánh tay và bánh ngọt nướng mỗi sáng.",
+  "searchPlaceholder": "Tìm tên món, hương vị...",
+  "allCategories": "Tất cả",
+  "viewGrid": "Lưới ảnh",
+  "viewList": "Thực đơn giấy",
+  "soldOut": "Hết hàng",
+  "addQuick": "Thêm",
+  "addToCart": "Thêm vào giỏ",
+  "customize": "Tuỳ chọn",
+  "itemCount": "{{count}} món",
+  "emptySearchTitle": "Không tìm thấy món phù hợp",
+  "emptySearchDesc": "Thử xoá bớt bộ lọc hoặc tìm bằng từ khoá khác nhé.",
+  "clearFilters": "Xoá bộ lọc",
+  "tags": {
+    "hot": "Nóng",
+    "iced": "Đá",
+    "vegan": "Thuần chay",
+    "caffeine-free": "Không caffeine",
+    "bestseller": "Bán chạy"
+  },
+  "detail": {
+    "required": "Bắt buộc",
+    "optional": "Tuỳ chọn",
+    "maxSelect": "Chọn tối đa {{max}}",
+    "noteLabel": "Ghi chú cho barista",
+    "notePlaceholder": "Ví dụ: tách riêng đá, ít bọt sữa...",
+    "quantity": "Số lượng",
+    "requiredMissing": "Vui lòng chọn đầy đủ các mục bắt buộc"
+  }
+}

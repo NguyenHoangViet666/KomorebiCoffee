@@ -1,0 +1,26 @@
+{
+  "eyebrow": "会员账户",
+  "loginTitle": "登录",
+  "registerTitle": "注册新账户",
+  "fields": {
+    "email": "电子邮箱",
+    "password": "密码",
+    "name": "姓名",
+    "phone": "手机号",
+    "savedAddress": "常用配送地址",
+    "locale": "偏好语言"
+  },
+  "noAccount": "还没有账户？",
+  "hasAccount": "已有账户？",
+  "logout": "退出登录",
+  "profileSaved": "资料已更新",
+  "tabs": {
+    "profile": "个人资料",
+    "orders": "历史订单",
+    "reservations": "预约记录"
+  },
+  "noOrders": "您还没有历史订单。",
+  "noReservations": "您还没有预约记录。",
+  "trackOrder": "查看进度",
+  "guestCheckoutHint": "无需登录亦可直接访客点单。"
+}

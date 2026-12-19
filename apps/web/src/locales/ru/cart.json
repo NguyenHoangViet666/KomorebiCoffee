@@ -1,0 +1,14 @@
+{
+  "title": "Ваша корзина",
+  "emptyTitle": "Корзина пуста",
+  "emptyDesc": "Выберите свежесваренный кофе или выпечку.",
+  "browseMenu": "Перейти в меню",
+  "subtotal": "Подытог",
+  "checkoutCta": "Оформить заказ",
+  "remove": "Удалить",
+  "removedToast": "{{name}} удалено из корзины",
+  "addedToast": "{{name}} добавлено в корзину",
+  "clearCart": "Очистить",
+  "freeDeliveryHint": "Ещё {{amount}} до бесплатной доставки",
+  "freeDeliveryUnlocked": "Бесплатная доставка активирована"
+}

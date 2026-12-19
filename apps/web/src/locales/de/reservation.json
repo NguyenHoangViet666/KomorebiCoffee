@@ -1,0 +1,31 @@
+{
+  "eyebrow": "Tischreservierung",
+  "title": "Reservieren Sie Ihren ruhigen Tisch",
+  "subtitle": "Jede Reservierung hält Ihren Tisch 90 Minuten frei. Wir weisen automatisch den passendsten Tisch zu.",
+  "fields": {
+    "date": "Datum",
+    "partySize": "Personen",
+    "guestsUnit": "{{count}} Gäste",
+    "timeSlot": "Verfügbare Zeiten",
+    "noSlots": "Keine freien Zeiten für diese Auswahl.",
+    "name": "Ihr Name",
+    "phone": "Telefonnummer",
+    "email": "E-Mail (optional)",
+    "note": "Besondere Wünsche"
+  },
+  "submit": "Reservierung bestätigen",
+  "confirmedTitle": "Reservierung eingegangen",
+  "codeLabel": "Reservierungscode",
+  "assignedTable": "Zugewiesener Tisch",
+  "pendingTable": "Tischzuweisung ausstehend",
+  "cancelReservation": "Reservierung stornieren",
+  "cancelLinkHint": "Speichern Sie diesen Link zum Einsehen oder Stornieren:",
+  "status": {
+    "PENDING": "Ausstehend",
+    "CONFIRMED": "Bestätigt",
+    "SEATED": "Platziert",
+    "COMPLETED": "Abgeschlossen",
+    "CANCELLED": "Storniert",
+    "NO_SHOW": "Nicht erschienen"
+  }
+}

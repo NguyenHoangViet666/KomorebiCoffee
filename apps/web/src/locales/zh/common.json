@@ -1,0 +1,102 @@
+{
+  "brand": {
+    "name": "Komorebi Coffee",
+    "tagline": "阳光穿过树叶的缝隙，停驻在一杯静谧咖啡旁。"
+  },
+  "nav": {
+    "home": "首页",
+    "menu": "菜单",
+    "reservations": "预约订座",
+    "cart": "购物袋",
+    "account": "账户",
+    "admin": "门店管理",
+    "styleguide": "设计规范",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单"
+  },
+  "status": {
+    "open": "营业中",
+    "closed": "已打烊",
+    "loading": "加载中..."
+  },
+  "sound": {
+    "on": "音效：开",
+    "off": "音效：关",
+    "toggle": "切换音效"
+  },
+  "lang": {
+    "label": "语言"
+  },
+  "preloader": {
+    "skip": "点击或按任意键跳过"
+  },
+  "home": {
+    "issueLabel": "西贡特辑 — 晨光与午后茶",
+    "ctaMenu": "探索菜单",
+    "ctaReserve": "预约座位",
+    "scrollCue": "向下滑动",
+    "featuredIndex": "No. 01 / 04 — 主厨精选",
+    "featuredTitle": "本季最受欢迎的杯中风味",
+    "viewAllMenu": "查看全部菜单",
+    "storyIndex": "No. 02 / 04 — 从豆到杯",
+    "chapter1Title": "晨雾高原",
+    "chapter1Body": "海拔1500米手工采摘的成熟阿拉比卡与蜜处理罗布斯塔，留存清澈果甜。",
+    "chapter2Title": "小批量慢烘",
+    "chapter2Body": "每周以5公斤小批量温和烘焙，避免焦苦，让花香与可可韵味自然绽放。",
+    "chapter3Title": "从容慢萃",
+    "chapter3Body": "从越南滴滤壶、日式陶瓷V60到手刷宇治抹茶，每一滴皆由水温与静心掌控。",
+    "chapter4Title": "木漏日片刻",
+    "chapter4Body": "原木与和纸肌理，午后斜照窗台的阳光——邀你放慢脚步，多停留片刻。",
+    "essayIndex": "No. 03 / 04 — 品牌故事",
+    "essayTitle": "闹市一隅，越南滴滤与日式茶道的静谧相遇",
+    "essayP1": "日语“木漏れ日”意为穿过树叶缝隙的斑驳阳光。我们在西贡市中心辟出这一隅静土，唯有水汽轻鸣与现磨豆香。",
+    "essayP2": "我们的菜单连接两种挚爱风味：醇厚舒展的越南滴滤咖啡，与石磨宇治抹茶、京都炭焙茶及每日清晨现烤甜点。",
+    "pullQuote": "“一杯好咖啡不必匆忙，只需恰当的水温与一段缓慢的清晨。”",
+    "visitIndex": "No. 04 / 04 — 到店指南",
+    "visitTitle": "营业时间与地址",
+    "hoursHeading": "每日营业时间",
+    "addressHeading": "地址",
+    "phoneHeading": "电话",
+    "deliveryNote": "配送费 {{fee}} · 满 {{threshold}} 免运费"
+  },
+  "days": {
+    "mon": "星期一",
+    "tue": "星期二",
+    "wed": "星期三",
+    "thu": "星期四",
+    "fri": "星期五",
+    "sat": "星期六",
+    "sun": "星期日"
+  },
+  "actions": {
+    "cancel": "取消",
+    "confirm": "确认",
+    "save": "保存更改",
+    "retry": "重试",
+    "undo": "撤销",
+    "backHome": "返回首页",
+    "close": "关闭"
+  },
+  "errors": {
+    "genericTitle": "遇到一点小中断",
+    "genericDesc": "暂时无法加载内容，请稍后重试。"
+  },
+  "notFound": {
+    "code": "404 — 页面未找到",
+    "title": "这束光里还没有页面",
+    "desc": "链接可能已变更或桌台二维码已更新。欢迎返回首页或浏览今日菜单。"
+  },
+  "footer": {
+    "rights": "© {{year}} Komorebi Coffee · 每日手作呈现。",
+    "demoNotice": "演示模式 — 不会产生真实扣款。"
+  },
+  "dineIn": {
+    "banner": "堂食点单 · {{table}}",
+    "callStaff": "呼叫服务员",
+    "callSent": "已通知店员前来协助",
+    "callCooldown": "请等待 {{seconds}} 秒后再次呼叫",
+    "myOrders": "本桌今日订单",
+    "noOrders": "本桌今日暂无订单。",
+    "invalidQr": "此桌台二维码无效或已更新。"
+  }
+}

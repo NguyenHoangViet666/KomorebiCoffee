@@ -1,0 +1,26 @@
+{
+  "eyebrow": "회원 계정",
+  "loginTitle": "로그인",
+  "registerTitle": "회원가입",
+  "fields": {
+    "email": "이메일",
+    "password": "비밀번호",
+    "name": "이름",
+    "phone": "전화번호",
+    "savedAddress": "저장된 배달 주소",
+    "locale": "선호 언어"
+  },
+  "noAccount": "아직 계정이 없으신가요?",
+  "hasAccount": "이미 계정이 있으신가요?",
+  "logout": "로그아웃",
+  "profileSaved": "프로필이 저장되었습니다",
+  "tabs": {
+    "profile": "프로필",
+    "orders": "주문 내역",
+    "reservations": "예약 내역"
+  },
+  "noOrders": "아직 주문 내역이 없습니다.",
+  "noReservations": "아직 예약 내역이 없습니다.",
+  "trackOrder": "주문 추적",
+  "guestCheckoutHint": "로그인 없이 비회원 주문도 가능합니다."
+}

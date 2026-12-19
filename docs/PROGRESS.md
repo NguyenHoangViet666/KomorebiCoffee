@@ -7,9 +7,9 @@
 | Milestone | Trạng thái | Ghi chú |
 |---|---|---|
 | **M0** — Monorepo, Docker, Tooling, CI | ✅ Hoàn thành | Commit `092012b` |
-| **M1** — Prisma schema, migration, seed, auth | ✅ Hoàn thành | 16 bảng Prisma + migration `init`, seed idempotent 42 món × 7 ngôn ngữ + 2.775 đơn (90 ngày) + 33 ảnh warm-graded `sharp`, auth JWT cookie + RBAC + fallback dịch, test pass |
-| **M2** — Design system, Home, Menu, i18n 7 ngôn ngữ | 🔄 Đang thực hiện | |
-| **M3** — Cart, Checkout, Thanh toán demo, Tracking realtime | ⏳ Chưa làm | |
+| **M1** — Prisma schema, migration, seed, auth | ✅ Hoàn thành | Commit `8dfc943` |
+| **M2** — Design system, Home, Menu, i18n 7 ngôn ngữ | ✅ Hoàn thành | Design system editorial, WebGL shader nắng xuyên lá, Preloader kanji, Home storytelling, Menu Lưới ⇄ Danh sách giấy, chi tiết món shared-element/bottom sheet, 7 ngôn ngữ + lazy CJK font, đã chụp màn hình kiểm duyệt và sửa 4 điểm UI |
+| **M3** — Cart, Checkout, Thanh toán demo, Tracking realtime | 🔄 Đang thực hiện | |
 | **M4** — Admin layout, Kanban realtime, Menu CRUD | ⏳ Chưa làm | |
 | **M5** — Bàn, QR, Dine-in, Gọi nhân viên, In QR | ⏳ Chưa làm | |
 | **M6** — Đặt bàn (khách + admin) | ⏳ Chưa làm | |
@@ -17,17 +17,16 @@
 | **M8** — Tài khoản khách, nhân viên, cài đặt quán | ⏳ Chưa làm | |
 | **M9** — Đánh bóng UI toàn site, responsive 6 độ rộng, README | ⏳ Chưa làm | |
 
-## Chi tiết M1 (Đã xong)
-- **Prisma Schema & Migration (`20261219143705_init`):** Đầy đủ các bảng theo mục 8 (`User`, `Category`, `CategoryTranslation`, `MenuItem`, `MenuItemTranslation`, `OptionGroup`, `OptionGroupTranslation`, `Option`, `OptionTranslation`, `MenuItemOptionGroup`, `DiningTable`, `Order`, `OrderItem`, `OrderStatusHistory`, `Payment`, `Reservation`, `StaffCall`, `Setting`) kèm đầy đủ index (`Order(status, createdAt)`, `Order(tableId)`, `Reservation(startAt)`, `Reservation(tableId, startAt)`).
-- **Seed Idempotent (`npm run db:seed`):**
-  - 4 tài khoản mẫu (`ADMIN`, `STAFF`, 2 `CUSTOMER`), bcrypt cost 10.
-  - 7 danh mục, 5 nhóm tuỳ chọn (Size, Đá, Đường, Sữa, Topping), **42 món** đầy đủ tên và mô tả ở **7 ngôn ngữ** (`vi`, `en`, `ja`, `zh`, `ko`, `de`, `ru`).
-  - 33 ảnh editorial & sản phẩm từ Unsplash được xử lý đồng tông màu ấm/trầm bằng `sharp` lưu tại `/uploads/seed/*.webp` (có fallback SVG trung tính nếu offline), ghi nguồn đầy đủ trong `docs/CREDITS.md`.
-  - 12 bàn (`T01`–`T12`), 2.770 đơn lịch sử 90 ngày (PRNG cố định, đông cuối tuần, cao điểm 7–9h & 14–16h) + 5 đơn mẫu hôm nay + 6 đặt bàn sắp tới + 1 lượt gọi nhân viên mẫu.
-  - Đã kiểm chứng chạy lại `npm run db:seed` lần 2 không tạo trùng.
-- **Auth & Public API:** `POST /api/auth/register|login|logout`, `GET|PATCH /api/auth/me` (JWT `httpOnly` cookie, `sameSite=lax`, không bao giờ trả `passwordHash`), rate limit auth, phân quyền `STAFF`/`ADMIN`, Socket.IO tự xác thực cookie cho room `admin`, `GET /api/settings/public`, `GET /api/menu?lang=`, `GET /api/menu/items/:slug?lang=`.
-- **Kiểm thử:** `npm run lint`, `npm run typecheck`, `npm test` (tổng 10 test trên 3 workspace, chạy DB test riêng `komorebi_test`) pass 100%.
+## Chi tiết M2 (Đã xong)
+- **Design System & `/styleguide`:** Đầy đủ design token mục 7.2, `motion.ts`, `sound.ts` (Web Audio API tự tổng hợp âm thanh tách/chuông gió/chuông đồng/báo đơn), `EditorialPrimitives`, line-art SVG tự vẽ cho Empty/Error/404.
+- **Preloader & Hero:** Preloader lần đầu mỗi phiên (`sessionStorage`) vẽ nét SVG `stroke-dashoffset` chữ "木漏れ日" kèm bộ đếm `000 → 100` theo tiến độ font + ảnh hero, click/nhấn phím bỏ qua; Hero bất đối xứng với WebGL shader (`ogl`, lazy-load 4.9 kB) bóng nắng xuyên lá phản ứng chuột, chữ `Komorebi` SplitText, parallax ảnh đôi.
+- **Trang chủ Editorial:** Khối món nổi bật bất đối xứng (`No. 01 / 04`), Marquee phản ứng vận tốc cuộn Lenis, `BeanToCupStory` scroll-pinned 4 chương (`01 — 04`), câu chuyện quán + pull quote, giờ mở cửa + OpenStreetMap iframe.
+- **Trang Thực đơn `/menu`:** 42 món đủ 7 ngôn ngữ, tìm kiếm + 5 bộ lọc tag, thanh danh mục dính có scroll spy, chuyển đổi Lưới ⇄ Thực đơn giấy (có ảnh preview theo con trỏ trên desktop) bằng Motion layout animation, chi tiết món shared-element `layoutId` (modal trên desktop, bottom sheet kéo thả trên mobile), món bay vào giỏ, optimistic UI + toast hoàn tác 5s.
+- **Đa ngôn ngữ 7 ngôn ngữ (`vi`, `en`, `ja`, `zh`, `ko`, `de`, `ru`):** Đã kiểm chứng 100% key parity bằng Vitest; lazy-load font CJK (`@fontsource/noto-sans-jp|sc|kr`, `noto-serif-sc|kr`) chỉ khi ngôn ngữ tương ứng được chọn.
+- **Kiểm tra trực quan (mục 7.8):** Chụp ảnh kiểm duyệt trực tiếp trên desktop & mobile 390px:
+  - 42/42 ảnh menu tải sạch, không lỗi console, không tràn ngang ở 390px & 1440px, chuyển sang tiếng Nhật (`日本語`) mượt không vỡ font hay lọt key thô.
+  - Đã phát hiện và khắc phục ngay 4 điểm: thay ảnh hero tránh chữ in sẵn trên bảng hiệu quán, sửa lưới ảnh đôi hero không bị rớt dòng, tăng độ sáng giấy washi cho shader nắng xuyên lá, ẩn thanh cuộn ngang mặc định của thanh danh mục & cân đối toggle Lưới ⇄ Danh sách trên mobile.
 
 ## Ghi chú môi trường
 - `gh` CLI chưa cài → commit local theo Conventional Commits.
-- Do RAM commit trống trên máy hiện tại thấp (~1.38 GB), phiên tự động dùng `mysqld` cô lập tại `127.0.0.1:3307`; `docker-compose.yml` vẫn giữ đúng chuẩn mục 12 (`mysql:8.4`, cổng `3306`).
+- Đang chạy `mysqld` cô lập tại `127.0.0.1:3307`; `docker-compose.yml` giữ nguyên chuẩn mục 12.

@@ -1,0 +1,31 @@
+{
+  "eyebrow": "Table Reservations",
+  "title": "Reserve a quiet table",
+  "subtitle": "Each reservation holds your table for 90 minutes. We automatically match the best-fitting table for your party.",
+  "fields": {
+    "date": "Date",
+    "partySize": "Party Size",
+    "guestsUnit": "{{count}} guests",
+    "timeSlot": "Available Time Slots",
+    "noSlots": "No slots available for this date and party size.",
+    "name": "Your Name",
+    "phone": "Phone Number",
+    "email": "Email (optional)",
+    "note": "Special Requests"
+  },
+  "submit": "Confirm Reservation",
+  "confirmedTitle": "Reservation Received",
+  "codeLabel": "Reservation Code",
+  "assignedTable": "Assigned Table",
+  "pendingTable": "Pending staff table assignment",
+  "cancelReservation": "Cancel Reservation",
+  "cancelLinkHint": "Save this link if you need to view or cancel your reservation later:",
+  "status": {
+    "PENDING": "Pending",
+    "CONFIRMED": "Confirmed",
+    "SEATED": "Seated",
+    "COMPLETED": "Completed",
+    "CANCELLED": "Cancelled",
+    "NO_SHOW": "No Show"
+  }
+}

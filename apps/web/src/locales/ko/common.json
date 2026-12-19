@@ -1,0 +1,102 @@
+{
+  "brand": {
+    "name": "Komorebi Coffee",
+    "tagline": "나뭇잎 사이로 스미는 햇살, 고요한 커피 한 잔의 여백."
+  },
+  "nav": {
+    "home": "홈",
+    "menu": "메뉴",
+    "reservations": "테이블 예약",
+    "cart": "장바구니",
+    "account": "계정",
+    "admin": "관리자",
+    "styleguide": "디자인 시스템",
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기"
+  },
+  "status": {
+    "open": "영업 중",
+    "closed": "영업 종료",
+    "loading": "불러오는 중..."
+  },
+  "sound": {
+    "on": "사운드: 켜짐",
+    "off": "사운드: 꺼짐",
+    "toggle": "효과음 전환"
+  },
+  "lang": {
+    "label": "언어"
+  },
+  "preloader": {
+    "skip": "클릭하거나 아무 키나 눌러 건너뛰기"
+  },
+  "home": {
+    "issueLabel": "사이공 에디션 — 아침 햇살과 오후의 차",
+    "ctaMenu": "메뉴 살펴보기",
+    "ctaReserve": "테이블 예약",
+    "scrollCue": "스크롤",
+    "featuredIndex": "No. 01 / 04 — 하우스 시그니처",
+    "featuredTitle": "계절마다 가장 먼저 찾게 되는 한 잔",
+    "viewAllMenu": "전체 메뉴 보기",
+    "storyIndex": "No. 02 / 04 — 원두에서 한 잔까지",
+    "chapter1Title": "안개 낀 고원",
+    "chapter1Body": "해발 1,500m에서 손으로 수확한 완숙 아라비카와 허니 프로세스 로부스타의 맑은 단맛.",
+    "chapter2Title": "소량 스몰배치 로스팅",
+    "chapter2Body": "매주 5kg씩 부드러운 열 곡선으로 로스팅해 꽃향과 카카오 노트를 자연스럽게 피워냅니다.",
+    "chapter3Title": "서두르지 않는 추출",
+    "chapter3Body": "베트남 핀과 세라믹 V60, 차선으로 격불하는 우지 말차까지 온도와 고요함으로 완성합니다.",
+    "chapter4Title": "코모레비의 여백",
+    "chapter4Body": "원목과 한지의 질감, 창가로 기우는 오후의 빛. 잠시 머물러 쉬어가세요.",
+    "essayIndex": "No. 03 / 04 — 우리의 이야기",
+    "essayTitle": "분주한 도심 한켠, 베트남 커피와 일본 차의 고요한 만남",
+    "essayP1": "일본어 코모레비(木漏れ日)는 나뭇잎 사이로 비치는 햇살을 뜻합니다. 시끄러운 도심 속, 고요히 숨을 고를 수 있는 작은 여백을 만들었습니다.",
+    "essayP2": "진한 베트남 핀 커피와 맷돌로 간 우지 말차, 교토 호지차, 매일 아침 구워내는 일본식 디저트를 한 자리에 담았습니다.",
+    "pullQuote": "“기억에 남는 한 잔은 서두르지 않습니다. 알맞은 물 온도와 느긋한 아침이면 충분합니다.”",
+    "visitIndex": "No. 04 / 04 — 오시는 길",
+    "visitTitle": "영업시간 및 위치",
+    "hoursHeading": "영업시간",
+    "addressHeading": "주소",
+    "phoneHeading": "전화번호",
+    "deliveryNote": "배달비 {{fee}} · {{threshold}} 이상 무료"
+  },
+  "days": {
+    "mon": "월요일",
+    "tue": "화요일",
+    "wed": "수요일",
+    "thu": "목요일",
+    "fri": "금요일",
+    "sat": "토요일",
+    "sun": "일요일"
+  },
+  "actions": {
+    "cancel": "취소",
+    "confirm": "확인",
+    "save": "저장",
+    "retry": "다시 시도",
+    "undo": "실행 취소",
+    "backHome": "홈으로",
+    "close": "닫기"
+  },
+  "errors": {
+    "genericTitle": "잠시 문제가 발생했습니다",
+    "genericDesc": "지금 데이터를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요."
+  },
+  "notFound": {
+    "code": "404 — 페이지를 찾을 수 없음",
+    "title": "이 햇살 너머에는 페이지가 없습니다",
+    "desc": "링크가 변경되었거나 테이블 QR이 갱신되었을 수 있습니다. 홈이나 메뉴로 돌아가세요."
+  },
+  "footer": {
+    "rights": "© {{year}} Komorebi Coffee · 매일 정성으로 내립니다.",
+    "demoNotice": "데모 모드 — 실제 결제는 진행되지 않습니다."
+  },
+  "dineIn": {
+    "banner": "매장 주문 · {{table}}",
+    "callStaff": "직원 호출",
+    "callSent": "직원을 호출했습니다",
+    "callCooldown": "{{seconds}}초 후 다시 호출할 수 있습니다",
+    "myOrders": "테이블 주문 내역",
+    "noOrders": "오늘 이 테이블에서 주문한 내역이 없습니다.",
+    "invalidQr": "유효하지 않거나 갱신된 테이블 QR입니다."
+  }
+}

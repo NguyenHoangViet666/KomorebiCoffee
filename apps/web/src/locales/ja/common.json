@@ -1,0 +1,102 @@
+{
+  "brand": {
+    "name": "Komorebi Coffee",
+    "tagline": "木々の葉を抜ける光が、静かな一杯にそっと降りる場所。"
+  },
+  "nav": {
+    "home": "ホーム",
+    "menu": "メニュー",
+    "reservations": "席予約",
+    "cart": "カート",
+    "account": "アカウント",
+    "admin": "管理画面",
+    "styleguide": "デザインシステム",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる"
+  },
+  "status": {
+    "open": "営業中",
+    "closed": "営業時間外",
+    "loading": "読み込み中..."
+  },
+  "sound": {
+    "on": "サウンド: オン",
+    "off": "サウンド: オフ",
+    "toggle": "効果音を切り替え"
+  },
+  "lang": {
+    "label": "言語"
+  },
+  "preloader": {
+    "skip": "クリックまたはキーでスキップ"
+  },
+  "home": {
+    "issueLabel": "サイゴン版 — 朝の光と午後の茶",
+    "ctaMenu": "メニューを見る",
+    "ctaReserve": "お席を予約",
+    "scrollCue": "スクロール",
+    "featuredIndex": "No. 01 / 04 — 季節のおすすめ",
+    "featuredTitle": "今シーズン最も愛される一杯",
+    "viewAllMenu": "全メニューを見る",
+    "storyIndex": "No. 02 / 04 — 豆から一杯へ",
+    "chapter1Title": "霧の高原から",
+    "chapter1Body": "標高1,500mで手摘みされた完熟アラビカとハニー精製ロブスタが、澄んだ果実の甘みを生みます。",
+    "chapter2Title": "少量ずつの丁寧な焙煎",
+    "chapter2Body": "毎週5kg単位の穏やかな焙煎で、焦げを避けながら花とカカオの香りを引き出します。",
+    "chapter3Title": "時間を味わう抽出",
+    "chapter3Body": "ベトナムのフィン、有田焼V60、宇治抹茶を点てる茶筅まで、温度と静けさで一滴を整えます。",
+    "chapter4Title": "木漏れ日のひととき",
+    "chapter4Body": "無垢の楢材と和紙の質感、窓辺を横切る午後の光。少しだけ長居したくなる余白を。",
+    "essayIndex": "No. 03 / 04 — 私たちの物語",
+    "essayTitle": "賑やかな街の片隅で、ベトナム珈琲と日本茶が出会う",
+    "essayP1": "「木漏れ日」とは、木の葉の間から差し込む柔らかな光のこと。サイゴンの中心に、静かな湯気と挽きたての香りだけが漂う小さな余白を作りました。",
+    "essayP2": "ベトナムの力強いフィンコーヒーと、石臼挽き宇治抹茶・京都焙じ茶、毎朝焼き上げる和洋菓子を一つのメニューに結びました。",
+    "pullQuote": "「記憶に残る一杯に急ぎはいらない。丁寧な湯温と、少しの静けさがあればいい。」",
+    "visitIndex": "No. 04 / 04 — アクセス・営業時間",
+    "visitTitle": "営業時間・所在地",
+    "hoursHeading": "営業時間",
+    "addressHeading": "住所",
+    "phoneHeading": "電話番号",
+    "deliveryNote": "配達料 {{fee}}・{{threshold}}以上で無料"
+  },
+  "days": {
+    "mon": "月曜日",
+    "tue": "火曜日",
+    "wed": "水曜日",
+    "thu": "木曜日",
+    "fri": "金曜日",
+    "sat": "土曜日",
+    "sun": "日曜日"
+  },
+  "actions": {
+    "cancel": "キャンセル",
+    "confirm": "確認する",
+    "save": "保存する",
+    "retry": "再試行",
+    "undo": "元に戻す",
+    "backHome": "ホームへ戻る",
+    "close": "閉じる"
+  },
+  "errors": {
+    "genericTitle": "一時的なエラーが発生しました",
+    "genericDesc": "現在データを読み込めません。少し経ってから再度お試しください。"
+  },
+  "notFound": {
+    "code": "404 — ページが見つかりません",
+    "title": "この光の先にはページがありません",
+    "desc": "リンクが変更されたか、テーブルQRが更新された可能性があります。ホームまたはメニューへお戻りください。"
+  },
+  "footer": {
+    "rights": "© {{year}} Komorebi Coffee・日々の静かな一杯を。",
+    "demoNotice": "デモモード — 実際の決済は発生しません。"
+  },
+  "dineIn": {
+    "banner": "店内注文・{{table}}",
+    "callStaff": "スタッフを呼ぶ",
+    "callSent": "スタッフへお知らせしました",
+    "callCooldown": "再呼び出しまで {{seconds}}秒お待ちください",
+    "myOrders": "このテーブルの注文",
+    "noOrders": "本日の注文はまだありません。",
+    "invalidQr": "このテーブルQRは無効か、再発行されています。"
+  }
+}

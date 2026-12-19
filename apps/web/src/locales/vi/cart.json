@@ -1,0 +1,14 @@
+{
+  "title": "Giỏ hàng của bạn",
+  "emptyTitle": "Giỏ hàng đang trống",
+  "emptyDesc": "Hãy chọn một tách cà phê hoặc chiếc bánh mới nướng cho buổi hôm nay.",
+  "browseMenu": "Xem thực đơn",
+  "subtotal": "Tạm tính",
+  "checkoutCta": "Tiến hành đặt món",
+  "remove": "Xoá",
+  "removedToast": "Đã xoá {{name}} khỏi giỏ",
+  "addedToast": "Đã thêm {{name}} vào giỏ",
+  "clearCart": "Xoá tất cả",
+  "freeDeliveryHint": "Thêm {{amount}} để được miễn phí giao hàng",
+  "freeDeliveryUnlocked": "Đơn hàng đã đủ điều kiện miễn phí giao hàng"
+}

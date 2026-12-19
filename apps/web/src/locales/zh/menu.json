@@ -1,0 +1,33 @@
+{
+  "eyebrow": "当季菜单",
+  "title": "菜单",
+  "subtitle": "越南滴滤咖啡、小批浓缩、手刷宇治抹茶与每日晨烤甜点。",
+  "searchPlaceholder": "搜索饮品或甜点...",
+  "allCategories": "全部",
+  "viewGrid": "网格视图",
+  "viewList": "纸质清单",
+  "soldOut": "售罄",
+  "addQuick": "加入",
+  "addToCart": "加入购物袋",
+  "customize": "定制选项",
+  "itemCount": "{{count}} 款",
+  "emptySearchTitle": "未找到匹配菜品",
+  "emptySearchDesc": "试试清除筛选条件或更换关键词。",
+  "clearFilters": "清除筛选",
+  "tags": {
+    "hot": "热饮",
+    "iced": "冰饮",
+    "vegan": "纯素",
+    "caffeine-free": "无咖啡因",
+    "bestseller": "热销"
+  },
+  "detail": {
+    "required": "必选",
+    "optional": "可选",
+    "maxSelect": "最多选 {{max}} 项",
+    "noteLabel": "给咖啡师的备注",
+    "notePlaceholder": "例如：冰块分装、少奶泡...",
+    "quantity": "数量",
+    "requiredMissing": "请完成所有必选项"
+  }
+}

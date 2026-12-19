@@ -1,0 +1,33 @@
+{
+  "eyebrow": "Seasonal Catalogue",
+  "title": "The Menu",
+  "subtitle": "Vietnamese phin coffee, small-batch espresso, hand-whisked Uji matcha, and morning pastries.",
+  "searchPlaceholder": "Search drinks, pastries...",
+  "allCategories": "All",
+  "viewGrid": "Grid",
+  "viewList": "Paper List",
+  "soldOut": "Sold Out",
+  "addQuick": "Add",
+  "addToCart": "Add to Bag",
+  "customize": "Customize",
+  "itemCount": "{{count}} items",
+  "emptySearchTitle": "No matching items found",
+  "emptySearchDesc": "Try clearing a filter or searching with another word.",
+  "clearFilters": "Clear filters",
+  "tags": {
+    "hot": "Hot",
+    "iced": "Iced",
+    "vegan": "Vegan",
+    "caffeine-free": "Caffeine-Free",
+    "bestseller": "Bestseller"
+  },
+  "detail": {
+    "required": "Required",
+    "optional": "Optional",
+    "maxSelect": "Choose up to {{max}}",
+    "noteLabel": "Note for the barista",
+    "notePlaceholder": "e.g. ice on the side, extra hot...",
+    "quantity": "Quantity",
+    "requiredMissing": "Please complete all required selections"
+  }
+}
