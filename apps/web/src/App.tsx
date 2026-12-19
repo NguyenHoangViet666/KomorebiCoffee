@@ -24,6 +24,7 @@ import { AdminMenuPage } from '@/pages/admin/AdminMenuPage';
 import { AdminTablesPage } from '@/pages/admin/AdminTablesPage';
 import { AdminTablesPrintPage } from '@/pages/admin/AdminTablesPrintPage';
 import { AdminReservationsPage } from '@/pages/admin/AdminReservationsPage';
+import { AdminStatsPage } from '@/pages/admin/AdminStatsPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -165,6 +166,14 @@ export function App() {
                 element={
                   <AdminLayout>
                     <AdminReservationsPage />
+                  </AdminLayout>
+                }
+              />
+              <Route
+                path="/admin/stats"
+                element={
+                  <AdminLayout adminOnly>
+                    <AdminStatsPage />
                   </AdminLayout>
                 }
               />

@@ -12,13 +12,14 @@
 | **M3** — Cart, Checkout, Thanh toán demo, Tracking realtime | ✅ Hoàn thành | Commit `164448f` |
 | **M4** — Admin layout, Kanban realtime, Menu CRUD | ✅ Hoàn thành | Commit `79cbe26` |
 | **M5** — Bàn, QR, Dine-in, Gọi nhân viên, In QR | ✅ Hoàn thành | Commit `f51a7fc` |
-| **M6** — Đặt bàn (khách + admin) | ✅ Hoàn thành | Khung giờ 30 phút (giữ 90 phút), tự xếp bàn nhỏ nhất vừa khách, chống trùng & chống đặt giờ quá khứ có test, timeline admin theo bàn, 20 tests pass |
-| **M7** — Thống kê & xuất CSV | 🔄 Đang thực hiện | |
-| **M8** — Tài khoản khách, nhân viên, cài đặt quán | ⏳ Chưa làm | |
+| **M6** — Đặt bàn (khách + admin) | ✅ Hoàn thành | Commit `09be140` |
+| **M7** — Thống kê & xuất CSV | ✅ Hoàn thành | API thống kê chỉ tính `COMPLETED` + chặn `STAFF` (403), xuất CSV UTF-8 BOM, biểu đồ Recharts tự style editorial + top 10 + heatmap giờ cao điểm, 21 tests pass |
+| **M8** — Tài khoản khách, nhân viên, cài đặt quán | 🔄 Đang thực hiện | |
 | **M9** — Đánh bóng UI toàn site, responsive 6 độ rộng, README | ⏳ Chưa làm | |
 
-## Chi tiết M6 (Đã xong)
-- **Public Reservation API (`reservations.ts`):** `GET /api/reservations/availability?date=&partySize=` (bước 30 phút, kết thúc trước giờ đóng cửa, loại giờ quá khứ), `POST /api/reservations` (tự xếp bàn nhỏ nhất `seats >= partySize` còn trống 90 phút → `CONFIRMED`, không còn bàn → `PENDING`), `GET /api/reservations/:code?token=`, `POST /api/reservations/:code/cancel?token=`.
-- **Admin Reservation API (`admin-reservations.ts`):** `GET /api/admin/reservations?date=`, `POST /api/admin/reservations` (tạo hộ khách gọi điện), `PATCH /api/admin/reservations/:id` (đổi trạng thái, gán/đổi bàn, trả `409 TABLE_TIME_CONFLICT` nếu trùng khung 90 phút).
-- **Giao diện M6:** `/reservations`, `/reservations/:code` (xác nhận kèm mã + link tự huỷ + xác nhận huỷ), `/admin/reservations` (bảng timeline theo bàn từ 07:00–22:00 + hàng đợi chờ xếp bàn + modal đặt hộ khách).
-- **Kiểm thử:** `reservations.test.ts` pass toàn bộ (từ chối giờ quá khứ, tự chọn bàn nhỏ nhất, không trùng bàn trùng giờ, chặn gán bàn trùng ở admin `409`, huỷ xong giải phóng bàn); tổng 20 tests pass.
+## Chi tiết M7 (Đã xong)
+- **Stats API (`admin-stats.ts`, chỉ `ADMIN` ★):**
+  - `GET /api/admin/stats?from=&to=`: chỉ tổng hợp đơn `COMPLETED`, trả về tổng doanh thu, số đơn hoàn thành, giá trị đơn trung bình, chuỗi doanh thu/số đơn liên tục theo ngày, top 10 món bán chạy, tỉ lệ loại đơn (`DINE_IN`/`PICKUP`/`DELIVERY`) và ma trận heatmap 7 ngày × 15 giờ (07h–21h).
+  - `GET /api/admin/stats/export.csv?from=&to=`: xuất CSV chuẩn UTF-8 BOM, chống formula injection.
+- **Giao diện `/admin/stats`:** Chọn nhanh 7 / 30 / 90 ngày hoặc tuỳ chọn, KPI Mincho count-up, biểu đồ Recharts được thiết kế lại hoàn toàn theo design token (nét mảnh `accent`, lưới ngang mảnh, tooltip giấy washi font mono), heatmap ô vuông theo dải sắc độ `accent`.
+- **Kiểm thử:** `stats.test.ts` xác nhận `STAFF` bị chặn 403 ở cả JSON lẫn CSV, `ADMIN` nhận đúng doanh thu loại trừ đơn `CANCELLED`; tổng 21 tests pass.
