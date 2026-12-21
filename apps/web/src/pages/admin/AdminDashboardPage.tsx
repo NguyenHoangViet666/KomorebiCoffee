@@ -14,6 +14,7 @@ import {
   EditorialIndex,
   Skeleton,
 } from '@/components/ui/EditorialPrimitives';
+import { buttonClasses } from '@/components/ui/buttonClasses';
 
 interface StaffCallItem {
   id: string;
@@ -95,16 +96,12 @@ export function AdminDashboardPage() {
           <h1 className="mt-4 font-display text-h1 text-ink">{t('admin:dashboard.title')}</h1>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link to="/admin/orders">
-            <Button variant="primary" size="sm">
-              {t('admin:nav.orders')}
-              <ArrowUpRight size={14} strokeWidth={1.25} />
-            </Button>
+          <Link to="/admin/orders" className={buttonClasses('primary', 'sm')}>
+            <span>{t('admin:nav.orders')}</span>
+            <ArrowUpRight size={14} strokeWidth={1.25} />
           </Link>
-          <Link to="/admin/menu">
-            <Button variant="secondary" size="sm">
-              {t('admin:nav.menu')}
-            </Button>
+          <Link to="/admin/menu" className={buttonClasses('secondary', 'sm')}>
+            {t('admin:nav.menu')}
           </Link>
         </div>
       </div>

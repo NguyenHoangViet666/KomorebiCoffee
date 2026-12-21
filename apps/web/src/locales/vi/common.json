@@ -75,7 +75,8 @@
     "retry": "Thử lại",
     "undo": "Hoàn tác",
     "backHome": "Về trang chủ",
-    "close": "Đóng"
+    "close": "Đóng",
+    "delete": "Xoá"
   },
   "errors": {
     "genericTitle": "Có chút gián đoạn nhẹ",
@@ -97,6 +98,8 @@
     "callCooldown": "Vui lòng đợi {{seconds}}s trước khi gọi lại",
     "myOrders": "Đơn của bàn hôm nay",
     "noOrders": "Chưa có đơn nào từ bàn này trong phiên hôm nay.",
-    "invalidQr": "Mã QR bàn không hợp lệ hoặc đã được làm mới."
+    "invalidQr": "Mã QR bàn không hợp lệ hoặc đã được làm mới.",
+    "callResolved": "Nhân viên đã tiếp nhận và đang đến bàn của bạn",
+    "seats": "{{count}} chỗ"
   }
 }

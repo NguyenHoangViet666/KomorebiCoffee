@@ -11,6 +11,7 @@ import { useUIStore } from '@/stores/uiStore';
 import type { TrackedOrderDto } from '@/pages/OrderTrackingPage';
 import { MenuPage } from '@/pages/MenuPage';
 import { Badge, Button, Skeleton } from '@/components/ui/EditorialPrimitives';
+import { buttonClasses } from '@/components/ui/buttonClasses';
 import { ErrorState } from '@/components/ui/EditorialIllustrations';
 
 interface TableInfo {
@@ -52,8 +53,12 @@ export function TableDineInPage() {
     enabled: Boolean(tableData?.table),
   });
 
-  // Activate Dine-In mode in cart store
+  // Activate Dine-In mode in cart store (or clear stale table on invalid QR)
   useEffect(() => {
+    if (isError) {
+      setDineInTable(null);
+      return;
+    }
     const tbl = tableData?.table;
     if (!tbl) return;
     setDineInTable({
@@ -63,7 +68,7 @@ export function TableDineInPage() {
       area: tbl.area,
       qrToken: tbl.qrToken,
     });
-  }, [tableData, setDineInTable]);
+  }, [isError, tableData, setDineInTable]);
 
   // Countdown tick for anti-spam Call Staff button
   useEffect(() => {
@@ -85,7 +90,7 @@ export function TableDineInPage() {
     };
     const onOrderUpdated = () => void refetchOrders();
     const onCallResolved = () => {
-      pushToast({ message: t('common:dineIn.callSent'), variant: 'success' });
+      pushToast({ message: t('common:dineIn.callResolved'), variant: 'success' });
     };
 
     if (socket.connected) join();
@@ -142,8 +147,8 @@ export function TableDineInPage() {
           title={t('common:dineIn.invalidQr')}
           description={t('common:notFound.desc')}
           action={
-            <Link to="/menu">
-              <Button variant="primary">{t('common:nav.menu')}</Button>
+            <Link to="/menu" className={buttonClasses('primary', 'md')}>
+              {t('common:nav.menu')}
             </Link>
           }
         />
@@ -169,7 +174,8 @@ export function TableDineInPage() {
               </p>
               <p className="text-sm text-ink-muted">
                 {table.code}
-                {table.area ? ` · ${table.area}` : ''} · {table.seats} seats
+                {table.area ? ` · ${table.area}` : ''} ·{' '}
+                {t('common:dineIn.seats', { count: table.seats })}
               </p>
             </div>
           </div>

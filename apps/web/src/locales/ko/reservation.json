@@ -11,7 +11,8 @@
     "name": "예약자 성함",
     "phone": "전화번호",
     "email": "이메일 (선택)",
-    "note": "요청 사항"
+    "note": "요청 사항",
+    "selectDatePrompt": "날짜를 선택하면 예약 가능한 시간이 표시됩니다."
   },
   "submit": "예약 확정",
   "confirmedTitle": "예약이 접수되었습니다",
@@ -35,6 +36,7 @@
     "available": "이용 가능",
     "booked": "예약됨",
     "tooSmall": "인원 초과",
-    "preferredArea": "선호 구역"
+    "preferredArea": "선호 구역",
+    "caption": "그림 — 90분 좌석 유지 · 실내, 발코니 & 슬로우 바"
   }
 }

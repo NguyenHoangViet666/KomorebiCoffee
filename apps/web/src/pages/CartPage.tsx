@@ -7,6 +7,7 @@ import { fetchPublicSettings } from '@/lib/api';
 import { selectCartSubtotal, useCartStore } from '@/stores/cartStore';
 import { useUIStore } from '@/stores/uiStore';
 import { Button, EditorialIndex } from '@/components/ui/EditorialPrimitives';
+import { buttonClasses } from '@/components/ui/buttonClasses';
 import { EmptyState } from '@/components/ui/EditorialIllustrations';
 
 export function CartPage() {
@@ -155,10 +156,8 @@ export function CartPage() {
               </span>
             </div>
 
-            <Link to="/checkout" className="block">
-              <Button variant="primary" className="w-full">
-                {t('cart:checkoutCta')}
-              </Button>
+            <Link to="/checkout" className={buttonClasses('primary', 'md', 'w-full')}>
+              {t('cart:checkoutCta')}
             </Link>
 
             <Link to="/menu" className="block text-center">

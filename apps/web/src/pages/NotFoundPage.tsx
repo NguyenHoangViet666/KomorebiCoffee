@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/EditorialPrimitives';
+import { buttonClasses } from '@/components/ui/buttonClasses';
 import { LeafShadowLineArt } from '@/components/ui/EditorialIllustrations';
 
 export function NotFoundPage() {
@@ -18,11 +18,11 @@ export function NotFoundPage() {
           </h1>
           <p className="text-body text-ink-muted max-w-lg">{t('notFound.desc')}</p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <Link to="/">
-              <Button variant="primary">{t('actions.backHome')}</Button>
+            <Link to="/" className={buttonClasses('primary', 'md')}>
+              {t('actions.backHome')}
             </Link>
-            <Link to="/menu">
-              <Button variant="secondary">{t('nav.menu')}</Button>
+            <Link to="/menu" className={buttonClasses('secondary', 'md')}>
+              {t('nav.menu')}
             </Link>
           </div>
         </div>

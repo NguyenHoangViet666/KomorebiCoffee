@@ -151,10 +151,10 @@ export function AdminVouchersPage() {
                 <th className="py-3 px-4">{t('admin:vouchers.code')}</th>
                 <th className="py-3 px-4">{t('admin:vouchers.value')}</th>
                 <th className="py-3 px-4">{t('admin:vouchers.minSubtotal')}</th>
-                <th className="py-3 px-4">Uses</th>
+                <th className="py-3 px-4">{t('admin:common.uses')}</th>
                 <th className="py-3 px-4">{t('admin:vouchers.expiresAt')}</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4 text-right">Actions</th>
+                <th className="py-3 px-4">{t('admin:common.status')}</th>
+                <th className="py-3 px-4 text-right">{t('admin:common.actions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -191,7 +191,7 @@ export function AdminVouchersPage() {
                       onClick={() => void toggleActive(v)}
                       className="cursor-pointer"
                     >
-                      <Badge tone={v.isActive ? 'accent' : 'neutral'}>
+                      <Badge tone={v.isActive ? 'accent' : 'neutral'} className="whitespace-nowrap">
                         {v.isActive ? t('admin:vouchers.active') : t('admin:vouchers.inactive')}
                       </Badge>
                     </button>
@@ -215,6 +215,9 @@ export function AdminVouchersPage() {
 
       {createOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('admin:vouchers.addVoucher')}
           className="fixed inset-0 z-[95] bg-ink/40 flex items-center justify-center p-4"
           onClick={() => setCreateOpen(false)}
         >

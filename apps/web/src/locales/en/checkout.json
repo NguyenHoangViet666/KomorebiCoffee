@@ -74,6 +74,7 @@
     "apply": "Apply",
     "remove": "Remove",
     "applied": "Applied {{code}}",
-    "hint": "Demo codes: KOMOREBI10 (-10%) · CHAOQUAN (-20,000 ₫)"
+    "hint": "Demo codes: KOMOREBI10 (-10%) · CHAOQUAN (-20,000 ₫)",
+    "removedBySubtotal": "Promo code {{code}} was removed because the subtotal changed."
   }
 }

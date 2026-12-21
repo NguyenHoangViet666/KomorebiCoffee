@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
+import { z } from 'zod';
 import { loginSchema, registerSchema, updateProfileSchema } from '@komorebi/shared';
 import { prisma } from '../lib/prisma.js';
 import {
@@ -71,13 +72,15 @@ authRouter.post('/login', authLimiter, async (req, res, next) => {
     if (!user) {
       throw new AppError(401, 'INVALID_CREDENTIALS', 'Invalid email or password');
     }
-    if (!user.isActive) {
-      throw new AppError(403, 'ACCOUNT_DISABLED', 'This account has been deactivated');
-    }
 
+    // Verify password BEFORE checking isActive to avoid leaking account-disabled status to unauthenticated callers
     const valid = await verifyPassword(data.password, user.passwordHash);
     if (!valid) {
       throw new AppError(401, 'INVALID_CREDENTIALS', 'Invalid email or password');
+    }
+
+    if (!user.isActive) {
+      throw new AppError(403, 'ACCOUNT_DISABLED', 'This account has been deactivated');
     }
 
     const token = signAuthToken({ sub: user.id, role: user.role, email: user.email });
@@ -112,6 +115,39 @@ authRouter.patch('/me', requireAuth, async (req, res, next) => {
     });
 
     res.json({ user: sanitizeUser(updated) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1).max(72),
+  newPassword: z.string().min(8).max(72),
+});
+
+authRouter.post('/change-password', requireAuth, authLimiter, async (req, res, next) => {
+  try {
+    const data = changePasswordSchema.parse(req.body);
+    const user = await prisma.user.findUnique({ where: { id: req.user!.id } });
+    if (!user || !user.isActive) {
+      throw new AppError(401, 'UNAUTHORIZED', 'Authentication required');
+    }
+
+    const valid = await verifyPassword(data.currentPassword, user.passwordHash);
+    if (!valid) {
+      throw new AppError(401, 'INVALID_PASSWORD', 'Current password is incorrect');
+    }
+
+    const nextHash = await hashPassword(data.newPassword);
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { passwordHash: nextHash },
+    });
+
+    const freshToken = signAuthToken({ sub: user.id, role: user.role, email: user.email });
+    setAuthCookie(res, freshToken);
+
+    res.json({ ok: true });
   } catch (err) {
     next(err);
   }

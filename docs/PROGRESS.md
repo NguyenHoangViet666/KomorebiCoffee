@@ -16,7 +16,8 @@
 | **M7** — Thống kê & xuất CSV | ✅ Hoàn thành | Commit `5a29e80` |
 | **M8** — Tài khoản khách, nhân viên, cài đặt quán | ✅ Hoàn thành | Commit `4231913` |
 | **M9** — Đánh bóng UI toàn site, responsive 6 độ rộng, README | ✅ Hoàn thành | Commit `939a995` |
-| **v2** — Nâng cấp Motion WÀO & Tính năng Quán Thực Tế | ✅ Hoàn thành | WebGL Shader 2.0, Preloader 2.0 Shoji, Custom Editorial Cursor, Magnetic CTA, 1:1 Scrubbed Curtain Story, Parallax, Velocity-Tilt Paper Menu, Pour-Over Tracking + Tasting Notes/Pairing, Voucher Full-Stack & `/admin/vouchers`, Sơ đồ 3 khu bàn trực tiếp, Đánh giá từ khách đã mua thật (`25/25` tests pass) |
+| **v2** — Nâng cấp Motion WÀO & Tính năng Quán Thực Tế | ✅ Hoàn thành | Commit `9c14ada` — WebGL Shader 2.0, Preloader 2.0 Shoji, Custom Editorial Cursor, Magnetic CTA, 1:1 Scrubbed Curtain Story, Parallax, Velocity-Tilt Paper Menu, Pour-Over Tracking + Tasting Notes/Pairing, Voucher Full-Stack & `/admin/vouchers`, Sơ đồ 3 khu bàn trực tiếp, Đánh giá từ khách đã mua thật |
+| **QA Hardening** — Kiểm thử Tiền-Production & Vá 24/24 Lỗi | ✅ Hoàn thành | `docs/QA_PRODUCTION_AUDIT.md` — Kiểm toán bảo mật, race condition, hoàn tiền/voucher, lỗi Prisma/Multer, responsive `375`–`1440px`, a11y, favicon, Recharts tức thời, đổi mật khẩu & ops health/graceful shutdown (`32/32` tests + `14/14` live probe + Browser Regression QA **GO FOR PRODUCTION**) |
 
 ---
 
@@ -69,4 +70,4 @@
 - [x] Admin cùng chất thiết kế editorial với phía khách, biểu đồ Recharts đã được style lại hoàn toàn theo token giấy washi & xanh matcha.
 - [x] `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` đều pass 100% (`0` lỗi, `0` cảnh báo).
 - [x] `README.md` có đủ: giới thiệu, 8 ảnh chụp màn hình thực tế, cách chạy Docker & local, tài khoản seed, thẻ test, cấu trúc thư mục, lưu ý bản dịch & giới hạn đã biết.
-- [x] Đã commit sạch từng milestone theo Conventional Commits trên nhánh `main` (*ghi chú:* máy hiện tại không cài `gh` CLI và không cấu hình git remote nên giữ commit sạch trên local repo, không tự ý tạo remote giả).
+- [x] Đã commit sạch từng milestone theo Conventional Commits trên nhánh `main` và đẩy lên GitHub remote `origin` (`https://github.com/NguyenHoangViet666/KomorebiCoffee.git`).

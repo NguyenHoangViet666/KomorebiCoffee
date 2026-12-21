@@ -66,9 +66,9 @@ export function Header() {
         hidden ? '-translate-y-full' : 'translate-y-0'
       }`}
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-8 lg:px-10 h-16 flex items-center justify-between gap-4">
         {/* Left: Wordmark + status / dine-in indicator */}
-        <div className="flex items-center gap-4 min-w-0">
+        <div className="flex items-center gap-4 shrink-0">
           <Link
             to="/"
             className="font-display text-xl md:text-2xl tracking-[-0.02em] text-ink hover:text-accent transition-colors shrink-0"
@@ -79,14 +79,14 @@ export function Header() {
           {dineInTable ? (
             <Link
               to={`/t/${dineInTable.qrToken}`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-accent-soft border border-accent/40 text-accent font-mono text-[11px] uppercase tracking-[0.14em] truncate"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-accent-soft border border-accent/40 text-accent font-mono text-[11px] uppercase tracking-[0.14em] truncate max-w-[160px]"
             >
               <UtensilsCrossed size={12} strokeWidth={1.25} />
               <span>{dineInTable.name}</span>
             </Link>
           ) : (
             settings && (
-              <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
+              <span className="hidden sm:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
                 <span
                   aria-hidden="true"
                   className={`w-1.5 h-1.5 rounded-full ${
@@ -99,8 +99,8 @@ export function Header() {
           )}
         </div>
 
-        {/* Center: Primary desktop navigation */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
+        {/* Center: Primary desktop navigation (shown at lg >= 1024px so 768px tablet stays spacious) */}
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-6 xl:gap-8 shrink-0">
           {[
             { to: '/', label: t('nav.home'), end: true },
             { to: '/menu', label: t('nav.menu') },
@@ -111,7 +111,7 @@ export function Header() {
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `editorial-link font-mono text-xs uppercase tracking-[0.18em] py-1 transition-colors ${
+                `editorial-link whitespace-nowrap shrink-0 font-mono text-xs uppercase tracking-[0.18em] py-1 transition-colors ${
                   isActive ? 'text-accent' : 'text-ink hover:text-accent'
                 }`
               }
@@ -122,7 +122,7 @@ export function Header() {
         </nav>
 
         {/* Right: Language, Sound, Account, Cart, Fullscreen Menu */}
-        <div className="flex items-center gap-1 md:gap-2">
+        <div className="flex items-center gap-1 md:gap-2 shrink-0">
           <LanguageSwitcher compact isAuthenticated={Boolean(authData?.user)} />
 
           <button

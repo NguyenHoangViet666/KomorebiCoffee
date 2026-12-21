@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '@/lib/api';
 import type { AdminTableDto } from './AdminTablesPage';
 import { Button, Skeleton } from '@/components/ui/EditorialPrimitives';
+import { buttonClasses } from '@/components/ui/buttonClasses';
 
 /**
  * Dedicated A4 Print Sheet for Table QR Codes (@media print).
@@ -22,11 +23,9 @@ export function AdminTablesPrintPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4 no-print">
         <div className="flex items-center gap-3">
-          <Link to="/admin/tables">
-            <Button variant="ghost" size="sm">
-              <ArrowLeft size={14} strokeWidth={1.25} />
-              <span>{t('tables.title')}</span>
-            </Button>
+          <Link to="/admin/tables" className={buttonClasses('ghost', 'sm')}>
+            <ArrowLeft size={14} strokeWidth={1.25} />
+            <span>{t('tables.title')}</span>
           </Link>
           <h1 className="font-display text-2xl text-ink">{t('tables.printAllQr')}</h1>
         </div>

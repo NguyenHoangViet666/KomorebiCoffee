@@ -74,6 +74,7 @@
     "apply": "Einlösen",
     "remove": "Entfernen",
     "applied": "{{code}} angewendet",
-    "hint": "Demo-Codes: KOMOREBI10 (-10 %) · CHAOQUAN (-20.000 ₫)"
+    "hint": "Demo-Codes: KOMOREBI10 (-10 %) · CHAOQUAN (-20.000 ₫)",
+    "removedBySubtotal": "Gutscheincode {{code}} wurde wegen geänderter Zwischensumme entfernt."
   }
 }

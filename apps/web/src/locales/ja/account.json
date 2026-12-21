@@ -22,5 +22,14 @@
   "noOrders": "まだ注文履歴がありません。",
   "noReservations": "まだ予約履歴がありません。",
   "trackOrder": "注文を追跡",
-  "guestCheckoutHint": "ログインせずゲスト注文も可能です。"
+  "guestCheckoutHint": "ログインせずゲスト注文も可能です。",
+  "password": {
+    "title": "パスワードを変更",
+    "current": "現在のパスワード",
+    "new": "新しいパスワード（8文字以上）",
+    "confirm": "新しいパスワード（確認）",
+    "submit": "パスワードを更新",
+    "mismatch": "確認用パスワードが一致しません",
+    "saved": "パスワードを更新しました"
+  }
 }

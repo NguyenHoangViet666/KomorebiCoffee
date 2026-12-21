@@ -71,7 +71,8 @@
     "regenerateQr": "Tạo lại mã QR",
     "downloadQr": "Tải PNG",
     "activeOrders": "{{count}} đơn đang mở",
-    "seats": "{{count}} ghế"
+    "seats": "{{count}} ghế",
+    "regenerateQrConfirm": "Tạo lại mã QR cho {{name}}? Mã QR cũ đã in sẽ ngay lập tức hết hiệu lực."
   },
   "reservations": {
     "eyebrow": "Lịch giữ chỗ",
@@ -125,5 +126,18 @@
     "active": "Đang mở",
     "inactive": "Tạm ngưng",
     "deleteConfirm": "Xoá mã giảm giá này?"
+  },
+  "common": {
+    "uses": "Lượt dùng",
+    "status": "Trạng thái",
+    "actions": "Thao tác",
+    "guest": "Khách",
+    "phone": "SĐT",
+    "table": "Bàn",
+    "address": "Địa chỉ",
+    "subtotal": "Tạm tính",
+    "discount": "Giảm giá",
+    "delivery": "Phí giao hàng",
+    "total": "Tổng cộng"
   }
 }

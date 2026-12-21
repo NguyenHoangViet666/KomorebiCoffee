@@ -11,7 +11,8 @@
     "name": "Ihr Name",
     "phone": "Telefonnummer",
     "email": "E-Mail (optional)",
-    "note": "Besondere Wünsche"
+    "note": "Besondere Wünsche",
+    "selectDatePrompt": "Bitte wählen Sie ein Datum, um freie Zeitfenster zu sehen."
   },
   "submit": "Reservierung bestätigen",
   "confirmedTitle": "Reservierung eingegangen",
@@ -35,6 +36,7 @@
     "available": "Frei",
     "booked": "Belegt",
     "tooSmall": "Zu klein",
-    "preferredArea": "Wunschbereich"
+    "preferredArea": "Wunschbereich",
+    "caption": "Abb. — 90 Min. Tischreservierung · Innenbereich, Balkon & Slow Bar"
   }
 }

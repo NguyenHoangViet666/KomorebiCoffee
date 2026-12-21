@@ -12,6 +12,7 @@ import {
   type SupportedLocale,
 } from '@komorebi/shared';
 import { ApiError, apiFetch, fetchCurrentUser, type AuthUserDto } from '@/lib/api';
+import { resetSocketConnection } from '@/lib/socket';
 import { useUIStore } from '@/stores/uiStore';
 import type { TrackedOrderDto } from '@/pages/OrderTrackingPage';
 import type { ReservationDto } from '@/pages/ReservationConfirmPage';
@@ -21,6 +22,7 @@ import {
   EditorialIndex,
   Skeleton,
 } from '@/components/ui/EditorialPrimitives';
+import { buttonClasses } from '@/components/ui/buttonClasses';
 import { EmptyState } from '@/components/ui/EditorialIllustrations';
 
 export function AccountPage() {
@@ -36,6 +38,12 @@ export function AccountPage() {
   const [savedAddress, setSavedAddress] = useState('');
   const [prefLocale, setPrefLocale] = useState<SupportedLocale>('vi');
   const [saving, setSaving] = useState(false);
+
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [changingPassword, setChangingPassword] = useState(false);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
 
   const { data: authData, isLoading: authLoading } = useQuery({
     queryKey: ['auth-me'],
@@ -96,9 +104,39 @@ export function AccountPage() {
     }
   };
 
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPasswordError(null);
+    if (newPassword !== confirmPassword) {
+      setPasswordError(t('account:password.mismatch'));
+      return;
+    }
+    setChangingPassword(true);
+    try {
+      await apiFetch('/api/auth/change-password', {
+        method: 'POST',
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+      pushToast({ message: t('account:password.saved'), variant: 'success' });
+    } catch (err) {
+      const msg = err instanceof ApiError ? err.message : t('common:errors.genericDesc');
+      setPasswordError(msg);
+      pushToast({ message: msg, variant: 'error' });
+    } finally {
+      setChangingPassword(false);
+    }
+  };
+
   const handleLogout = async () => {
     await apiFetch('/api/auth/logout', { method: 'POST' });
+    resetSocketConnection();
     queryClient.setQueryData(['auth-me'], { user: null });
+    queryClient.removeQueries({ queryKey: ['me-orders'] });
+    queryClient.removeQueries({ queryKey: ['me-reservations'] });
+    queryClient.removeQueries({ queryKey: ['item-reviews'] });
     navigate('/', { replace: true });
   };
 
@@ -125,10 +163,8 @@ export function AccountPage() {
         </div>
         <div className="flex items-center gap-3">
           {(user.role === 'ADMIN' || user.role === 'STAFF') && (
-            <Link to="/admin">
-              <Button variant="secondary" size="sm">
-                {t('common:nav.admin')}
-              </Button>
+            <Link to="/admin" className={buttonClasses('secondary', 'sm')}>
+              {t('common:nav.admin')}
             </Link>
           )}
           <Button variant="ghost" size="sm" onClick={() => void handleLogout()}>
@@ -164,72 +200,140 @@ export function AccountPage() {
 
       {/* TAB 1: PROFILE */}
       {tab === 'profile' && (
-        <form
-          onSubmit={handleSaveProfile}
-          className="max-w-xl border border-line bg-surface p-6 md:p-8 space-y-5"
-        >
-          <div>
-            <label htmlFor="prof-name" className="block font-mono text-xs text-ink-muted mb-1.5">
-              {t('account:fields.name')}
-            </label>
-            <input
-              id="prof-name"
-              type="text"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full px-3.5 py-3 bg-paper border border-line text-sm focus:border-accent focus:outline-none"
-            />
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <form
+            onSubmit={handleSaveProfile}
+            className="border border-line bg-surface p-6 md:p-8 space-y-5"
+          >
+            <div>
+              <label htmlFor="prof-name" className="block font-mono text-xs text-ink-muted mb-1.5">
+                {t('account:fields.name')}
+              </label>
+              <input
+                id="prof-name"
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full px-3.5 py-3 bg-paper border border-line text-sm focus:border-accent focus:outline-none"
+              />
+            </div>
 
-          <div>
-            <label htmlFor="prof-phone" className="block font-mono text-xs text-ink-muted mb-1.5">
-              {t('account:fields.phone')}
-            </label>
-            <input
-              id="prof-phone"
-              type="tel"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className="w-full px-3.5 py-3 bg-paper border border-line text-sm focus:border-accent focus:outline-none"
-            />
-          </div>
+            <div>
+              <label htmlFor="prof-phone" className="block font-mono text-xs text-ink-muted mb-1.5">
+                {t('account:fields.phone')}
+              </label>
+              <input
+                id="prof-phone"
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className="w-full px-3.5 py-3 bg-paper border border-line text-sm focus:border-accent focus:outline-none"
+              />
+            </div>
 
-          <div>
-            <label htmlFor="prof-addr" className="block font-mono text-xs text-ink-muted mb-1.5">
-              {t('account:fields.savedAddress')}
-            </label>
-            <input
-              id="prof-addr"
-              type="text"
-              value={savedAddress}
-              onChange={(e) => setSavedAddress(e.target.value)}
-              className="w-full px-3.5 py-3 bg-paper border border-line text-sm focus:border-accent focus:outline-none"
-            />
-          </div>
+            <div>
+              <label htmlFor="prof-addr" className="block font-mono text-xs text-ink-muted mb-1.5">
+                {t('account:fields.savedAddress')}
+              </label>
+              <input
+                id="prof-addr"
+                type="text"
+                value={savedAddress}
+                onChange={(e) => setSavedAddress(e.target.value)}
+                className="w-full px-3.5 py-3 bg-paper border border-line text-sm focus:border-accent focus:outline-none"
+              />
+            </div>
 
-          <div>
-            <label htmlFor="prof-loc" className="block font-mono text-xs text-ink-muted mb-1.5">
-              {t('account:fields.locale')}
-            </label>
-            <select
-              id="prof-loc"
-              value={prefLocale}
-              onChange={(e) => setPrefLocale(e.target.value as SupportedLocale)}
-              className="w-full px-3.5 py-3 bg-paper border border-line text-sm focus:border-accent focus:outline-none"
-            >
-              {SUPPORTED_LOCALES.map((loc) => (
-                <option key={loc} value={loc}>
-                  {LOCALE_LABELS[loc]}
-                </option>
-              ))}
-            </select>
-          </div>
+            <div>
+              <label htmlFor="prof-loc" className="block font-mono text-xs text-ink-muted mb-1.5">
+                {t('account:fields.locale')}
+              </label>
+              <select
+                id="prof-loc"
+                value={prefLocale}
+                onChange={(e) => setPrefLocale(e.target.value as SupportedLocale)}
+                className="w-full px-3.5 py-3 bg-paper border border-line text-sm focus:border-accent focus:outline-none"
+              >
+                {SUPPORTED_LOCALES.map((loc) => (
+                  <option key={loc} value={loc}>
+                    {LOCALE_LABELS[loc]}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <Button type="submit" variant="primary" loading={saving}>
-            {t('common:actions.save')}
-          </Button>
-        </form>
+            <Button type="submit" variant="primary" loading={saving}>
+              {t('common:actions.save')}
+            </Button>
+          </form>
+
+          <form
+            onSubmit={handleChangePassword}
+            className="border border-line bg-surface p-6 md:p-8 space-y-5"
+          >
+            <h2 className="font-display text-2xl text-ink border-b border-line pb-3">
+              {t('account:password.title')}
+            </h2>
+
+            <div>
+              <label htmlFor="pw-current" className="block font-mono text-xs text-ink-muted mb-1.5">
+                {t('account:password.current')}
+              </label>
+              <input
+                id="pw-current"
+                type="password"
+                required
+                autoComplete="current-password"
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                className="w-full px-3.5 py-3 bg-paper border border-line text-sm focus:border-accent focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="pw-new" className="block font-mono text-xs text-ink-muted mb-1.5">
+                {t('account:password.new')}
+              </label>
+              <input
+                id="pw-new"
+                type="password"
+                required
+                minLength={8}
+                autoComplete="new-password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                className="w-full px-3.5 py-3 bg-paper border border-line text-sm focus:border-accent focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="pw-confirm" className="block font-mono text-xs text-ink-muted mb-1.5">
+                {t('account:password.confirm')}
+              </label>
+              <input
+                id="pw-confirm"
+                type="password"
+                required
+                minLength={8}
+                autoComplete="new-password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className="w-full px-3.5 py-3 bg-paper border border-line text-sm focus:border-accent focus:outline-none"
+              />
+            </div>
+
+            {passwordError && (
+              <p role="alert" className="font-mono text-xs text-danger">
+                {passwordError}
+              </p>
+            )}
+
+            <Button type="submit" variant="secondary" loading={changingPassword}>
+              {t('account:password.submit')}
+            </Button>
+          </form>
+        </div>
       )}
 
       {/* TAB 2: ORDER HISTORY */}
@@ -239,8 +343,8 @@ export function AccountPage() {
             title={t('account:noOrders')}
             description={t('cart:emptyDesc', { defaultValue: '' })}
             action={
-              <Link to="/menu">
-                <Button variant="primary">{t('common:nav.menu')}</Button>
+              <Link to="/menu" className={buttonClasses('primary', 'md')}>
+                {t('common:nav.menu')}
               </Link>
             }
           />
@@ -292,8 +396,8 @@ export function AccountPage() {
             description={t('reservation:subtitle')}
             illustration="leaf"
             action={
-              <Link to="/reservations">
-                <Button variant="primary">{t('common:nav.reservations')}</Button>
+              <Link to="/reservations" className={buttonClasses('primary', 'md')}>
+                {t('common:nav.reservations')}
               </Link>
             }
           />

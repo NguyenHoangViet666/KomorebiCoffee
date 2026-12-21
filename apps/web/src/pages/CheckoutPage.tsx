@@ -25,6 +25,7 @@ import { selectCartSubtotal, useCartStore } from '@/stores/cartStore';
 import { useUIStore } from '@/stores/uiStore';
 import { playOrderSuccessBell } from '@/lib/sound';
 import { Badge, Button, EditorialIndex } from '@/components/ui/EditorialPrimitives';
+import { buttonClasses } from '@/components/ui/buttonClasses';
 import { EmptyState } from '@/components/ui/EditorialIllustrations';
 
 interface CreatedOrderResponse {
@@ -202,6 +203,53 @@ export function CheckoutPage() {
 
   const discountAmount = appliedVoucher?.discountAmount ?? 0;
   const total = Math.max(0, subtotal - discountAmount) + deliveryFee;
+
+  // Automatically re-validate or clear an applied voucher whenever cart subtotal changes
+  useEffect(() => {
+    const activeCode = appliedVoucher?.code;
+    if (!activeCode || pendingOrder) return;
+    if (subtotal <= 0) {
+      setAppliedVoucher(null);
+      return;
+    }
+
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await apiFetch<{
+          valid: boolean;
+          voucher: { code: string; description: string };
+          discountAmount: number;
+        }>('/api/vouchers/validate', {
+          method: 'POST',
+          body: JSON.stringify({ code: activeCode, subtotal }),
+        });
+        if (cancelled) return;
+        setAppliedVoucher((prev) =>
+          prev && prev.code === activeCode && prev.discountAmount === res.discountAmount
+            ? prev
+            : {
+                code: res.voucher.code,
+                description: res.voucher.description,
+                discountAmount: res.discountAmount,
+              },
+        );
+        setVoucherError(null);
+      } catch (err) {
+        if (cancelled) return;
+        setAppliedVoucher(null);
+        setVoucherError(
+          err instanceof ApiError
+            ? err.message
+            : t('checkout:voucher.removedBySubtotal', { code: activeCode }),
+        );
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [subtotal, appliedVoucher?.code, pendingOrder, t]);
 
   const applyVoucherCode = async (rawCode?: string) => {
     const code = (rawCode ?? voucherInput).trim().toUpperCase();
@@ -409,8 +457,11 @@ export function CheckoutPage() {
               <Button variant="primary" loading={retrying} onClick={() => void handleRetryCard()}>
                 {t('checkout:payment.retryPayment')}
               </Button>
-              <Link to={`/orders/track/${pendingOrder.trackingToken}`}>
-                <Button variant="ghost">{t('checkout:tracking.eyebrow')}</Button>
+              <Link
+                to={`/orders/track/${pendingOrder.trackingToken}`}
+                className={buttonClasses('ghost', 'md')}
+              >
+                {t('checkout:tracking.eyebrow')}
               </Link>
             </div>
           </div>
@@ -443,8 +494,11 @@ export function CheckoutPage() {
                   ? t('checkout:payment.verifying')
                   : t('checkout:payment.iHavePaid')}
               </Button>
-              <Link to={`/orders/track/${pendingOrder.trackingToken}`}>
-                <Button variant="ghost">{t('checkout:tracking.eyebrow')}</Button>
+              <Link
+                to={`/orders/track/${pendingOrder.trackingToken}`}
+                className={buttonClasses('ghost', 'md')}
+              >
+                {t('checkout:tracking.eyebrow')}
               </Link>
             </div>
           </div>

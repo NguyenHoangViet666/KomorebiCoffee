@@ -75,7 +75,8 @@
     "retry": "再試行",
     "undo": "元に戻す",
     "backHome": "ホームへ戻る",
-    "close": "閉じる"
+    "close": "閉じる",
+    "delete": "削除"
   },
   "errors": {
     "genericTitle": "一時的なエラーが発生しました",
@@ -97,6 +98,8 @@
     "callCooldown": "再呼び出しまで {{seconds}}秒お待ちください",
     "myOrders": "このテーブルの注文",
     "noOrders": "本日の注文はまだありません。",
-    "invalidQr": "このテーブルQRは無効か、再発行されています。"
+    "invalidQr": "このテーブルQRは無効か、再発行されています。",
+    "callResolved": "スタッフが承りました。まもなくお席へ伺います",
+    "seats": "{{count}}席"
   }
 }

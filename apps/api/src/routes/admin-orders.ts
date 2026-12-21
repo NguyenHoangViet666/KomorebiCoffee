@@ -120,13 +120,15 @@ adminOrdersRouter.patch('/staff-calls/:id/resolve', async (req, res, next) => {
   }
 });
 
+const isoDateRegex = /^\d{4}-\d{2}-\d{2}$/;
+
 const listOrdersQuerySchema = z.object({
   view: z.enum(['kanban', 'list']).optional().default('list'),
   status: z.enum(ORDER_STATUSES).optional(),
   type: z.enum(ORDER_TYPES).optional(),
   q: z.string().trim().optional(),
-  from: z.string().optional(),
-  to: z.string().optional(),
+  from: z.string().regex(isoDateRegex, 'from must be YYYY-MM-DD').optional(),
+  to: z.string().regex(isoDateRegex, 'to must be YYYY-MM-DD').optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });
@@ -246,19 +248,44 @@ adminOrdersRouter.patch('/orders/:id/status', async (req, res, next) => {
       );
     }
 
-    const updated = await prisma.order.update({
-      where: { id: order.id },
-      data: {
-        status: nextStatus,
-        statusHistory: {
-          create: {
-            fromStatus: order.status,
-            toStatus: nextStatus,
-            changedByUserId: req.user!.id,
+    const isCancelling = nextStatus === 'CANCELLED';
+    const shouldRefund = isCancelling && order.paymentStatus === 'PAID';
+
+    const updated = await prisma.$transaction(async (tx) => {
+      if (isCancelling && order.voucherCode) {
+        await tx.voucher.updateMany({
+          where: { code: order.voucherCode, usedCount: { gt: 0 } },
+          data: { usedCount: { decrement: 1 } },
+        });
+      }
+
+      return tx.order.update({
+        where: { id: order.id },
+        data: {
+          status: nextStatus,
+          ...(shouldRefund
+            ? {
+                paymentStatus: 'REFUNDED',
+                payments: {
+                  create: {
+                    method: order.paymentMethod,
+                    amount: order.total,
+                    status: 'REFUNDED',
+                    providerRef: `ADMIN-REFUND-${req.user!.id.slice(-6)}`,
+                  },
+                },
+              }
+            : {}),
+          statusHistory: {
+            create: {
+              fromStatus: order.status,
+              toStatus: nextStatus,
+              changedByUserId: req.user!.id,
+            },
           },
         },
-      },
-      include: ORDER_DETAIL_INCLUDE,
+        include: ORDER_DETAIL_INCLUDE,
+      });
     });
 
     emitOrderUpdated(updated, updated.trackingToken, order.table?.qrToken);
@@ -277,6 +304,12 @@ adminOrdersRouter.patch('/orders/:id/mark-paid', async (req, res, next) => {
 
     if (!order) {
       throw new AppError(404, 'ORDER_NOT_FOUND', 'Order not found');
+    }
+    if (order.status === 'CANCELLED') {
+      throw new AppError(409, 'ORDER_CANCELLED', 'Cannot mark a cancelled order as paid');
+    }
+    if (order.paymentStatus === 'PAID') {
+      throw new AppError(409, 'ALREADY_PAID', 'This order is already marked as paid');
     }
 
     const updated = await prisma.order.update({

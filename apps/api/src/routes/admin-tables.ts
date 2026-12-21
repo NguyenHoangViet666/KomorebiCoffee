@@ -120,7 +120,33 @@ adminTablesRouter.patch('/tables/:id', async (req, res, next) => {
 
 adminTablesRouter.delete('/tables/:id', async (req, res, next) => {
   try {
-    await prisma.diningTable.delete({ where: { id: req.params.id } });
+    const id = req.params.id;
+    const recentCutoff = new Date(Date.now() - 90 * 60_000);
+    const [activeOrders, upcomingReservations] = await Promise.all([
+      prisma.order.count({
+        where: {
+          tableId: id,
+          status: { in: ['PENDING', 'CONFIRMED', 'PREPARING', 'READY'] },
+        },
+      }),
+      prisma.reservation.count({
+        where: {
+          tableId: id,
+          status: { in: ['PENDING', 'CONFIRMED', 'SEATED'] },
+          startAt: { gte: recentCutoff },
+        },
+      }),
+    ]);
+
+    if (activeOrders > 0 || upcomingReservations > 0) {
+      throw new AppError(
+        409,
+        'TABLE_IN_USE',
+        'Cannot delete a table with active orders or upcoming reservations',
+      );
+    }
+
+    await prisma.diningTable.delete({ where: { id } });
     res.json({ ok: true });
   } catch (err) {
     next(err);

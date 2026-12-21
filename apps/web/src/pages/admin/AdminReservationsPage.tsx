@@ -57,8 +57,11 @@ export function AdminReservationsPage() {
   });
   const [saving, setSaving] = useState(false);
 
+  const isValidDate = /^\d{4}-\d{2}-\d{2}$/.test(date);
+
   const { data, isLoading, refetch } = useQuery({
     queryKey: ['admin-reservations', date],
+    enabled: isValidDate,
     queryFn: () =>
       apiFetch<AdminResResponse>(`/api/admin/reservations?date=${encodeURIComponent(date)}`),
   });
@@ -281,6 +284,9 @@ export function AdminReservationsPage() {
       {/* Detail & Reassign Modal */}
       {selected && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selected.code}
           className="fixed inset-0 z-[95] bg-ink/40 flex items-center justify-center p-4"
           onClick={() => setSelected(null)}
         >
@@ -297,7 +303,11 @@ export function AdminReservationsPage() {
                   {formatShopDateTime(selected.startAt, 'vi')}
                 </p>
               </div>
-              <button type="button" onClick={() => setSelected(null)}>
+              <button
+                type="button"
+                aria-label={t('common:actions.close')}
+                onClick={() => setSelected(null)}
+              >
                 <X size={18} strokeWidth={1.25} />
               </button>
             </div>
@@ -363,6 +373,9 @@ export function AdminReservationsPage() {
       {/* Create Reservation for Phone Guest Modal */}
       {createOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('admin:reservations.createForGuest')}
           className="fixed inset-0 z-[95] bg-ink/40 flex items-center justify-center p-4"
           onClick={() => setCreateOpen(false)}
         >

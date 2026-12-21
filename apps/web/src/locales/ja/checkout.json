@@ -74,6 +74,7 @@
     "apply": "適用",
     "remove": "解除",
     "applied": "{{code}} を適用しました",
-    "hint": "デモコード: KOMOREBI10 (-10%) · CHAOQUAN (-20,000 ₫)"
+    "hint": "デモコード: KOMOREBI10 (-10%) · CHAOQUAN (-20,000 ₫)",
+    "removedBySubtotal": "小計が変更されたため、クーポン {{code}} を解除しました。"
   }
 }

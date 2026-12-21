@@ -11,7 +11,8 @@
     "name": "お名前",
     "phone": "電話番号",
     "email": "メールアドレス（任意）",
-    "note": "ご要望・メモ"
+    "note": "ご要望・メモ",
+    "selectDatePrompt": "ご希望の日付を選択すると空き時間帯が表示されます。"
   },
   "submit": "予約を確定する",
   "confirmedTitle": "ご予約を承りました",
@@ -35,6 +36,7 @@
     "available": "空席",
     "booked": "予約済",
     "tooSmall": "席数不足",
-    "preferredArea": "希望エリア"
+    "preferredArea": "希望エリア",
+    "caption": "図 — 90分お席確保 · 店内・バルコニー・スローバー"
   }
 }

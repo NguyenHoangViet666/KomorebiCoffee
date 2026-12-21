@@ -31,6 +31,21 @@ const orderCreateLimiter = rateLimit({
   },
 });
 
+const paymentLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: process.env.NODE_ENV === 'test' ? 1000 : 40,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    res.status(429).json({
+      error: {
+        code: 'RATE_LIMITED',
+        message: 'Too many payment attempts. Please try again shortly.',
+      },
+    });
+  },
+});
+
 async function generateDailyOrderCode(): Promise<string> {
   const vnNow = new Date(Date.now() + 7 * 60 * 60 * 1000);
   const yy = String(vnNow.getUTCFullYear()).slice(-2);
@@ -218,12 +233,14 @@ ordersRouter.post('/orders', orderCreateLimiter, async (req, res, next) => {
 
     let voucherId: string | null = null;
     let voucherCode: string | null = null;
+    let voucherMaxUses: number | null = null;
     let discountAmount = 0;
 
     if (input.voucherCode && input.voucherCode.trim().length > 0) {
       const evaluated = await evaluateVoucher(input.voucherCode, subtotal);
       voucherId = evaluated.voucher.id;
       voucherCode = evaluated.voucher.code;
+      voucherMaxUses = evaluated.voucher.maxUses;
       discountAmount = evaluated.discountAmount;
     }
 
@@ -237,21 +254,24 @@ ordersRouter.post('/orders', orderCreateLimiter, async (req, res, next) => {
 
     const trackingToken = crypto.randomBytes(16).toString('hex'); // 32 hex chars
 
-    // Create order (and atomically consume voucher if applied)
+    // Create order (and atomically consume voucher via conditional SQL update to prevent TOCTOU race)
     let createdOrder = null;
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const code = await generateDailyOrderCode();
       try {
         createdOrder = await prisma.$transaction(async (tx) => {
           if (voucherId) {
-            const v = await tx.voucher.findUnique({ where: { id: voucherId } });
-            if (!v || !v.isActive || (v.maxUses !== null && v.usedCount >= v.maxUses)) {
-              throw new AppError(400, 'VOUCHER_EXHAUSTED', 'This promo code is no longer available');
-            }
-            await tx.voucher.update({
-              where: { id: voucherId },
+            const updatedVoucher = await tx.voucher.updateMany({
+              where: {
+                id: voucherId,
+                isActive: true,
+                ...(voucherMaxUses !== null ? { usedCount: { lt: voucherMaxUses } } : {}),
+              },
               data: { usedCount: { increment: 1 } },
             });
+            if (updatedVoucher.count === 0) {
+              throw new AppError(400, 'VOUCHER_EXHAUSTED', 'This promo code is no longer available');
+            }
           }
 
           return tx.order.create({
@@ -368,19 +388,42 @@ ordersRouter.post('/orders/track/:trackingToken/cancel', async (req, res, next) 
       );
     }
 
-    const updated = await prisma.order.update({
-      where: { id: order.id },
-      data: {
-        status: 'CANCELLED',
-        statusHistory: {
-          create: {
-            fromStatus: order.status,
-            toStatus: 'CANCELLED',
-            changedByUserId: req.user?.id ?? null,
+    const shouldRefund = order.paymentStatus === 'PAID';
+    const updated = await prisma.$transaction(async (tx) => {
+      if (order.voucherCode) {
+        await tx.voucher.updateMany({
+          where: { code: order.voucherCode, usedCount: { gt: 0 } },
+          data: { usedCount: { decrement: 1 } },
+        });
+      }
+
+      return tx.order.update({
+        where: { id: order.id },
+        data: {
+          status: 'CANCELLED',
+          ...(shouldRefund
+            ? {
+                paymentStatus: 'REFUNDED',
+                payments: {
+                  create: {
+                    method: order.paymentMethod,
+                    amount: order.total,
+                    status: 'REFUNDED',
+                    providerRef: 'GUEST-CANCEL-REFUND',
+                  },
+                },
+              }
+            : {}),
+          statusHistory: {
+            create: {
+              fromStatus: order.status,
+              toStatus: 'CANCELLED',
+              changedByUserId: req.user?.id ?? null,
+            },
           },
         },
-      },
-      include: ORDER_DETAIL_INCLUDE,
+        include: ORDER_DETAIL_INCLUDE,
+      });
     });
 
     emitOrderUpdated(updated, updated.trackingToken, order.table?.qrToken);
@@ -390,7 +433,7 @@ ordersRouter.post('/orders/track/:trackingToken/cancel', async (req, res, next) 
   }
 });
 
-ordersRouter.post('/payments/:orderId/mock', async (req, res, next) => {
+ordersRouter.post('/payments/:orderId/mock', paymentLimiter, async (req, res, next) => {
   try {
     const payload = mockPaymentSchema.parse(req.body);
     const order = await prisma.order.findUnique({

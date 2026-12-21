@@ -74,6 +74,7 @@
     "apply": "Áp dụng",
     "remove": "Gỡ mã",
     "applied": "Đã áp dụng mã {{code}}",
-    "hint": "Mã thử nghiệm: KOMOREBI10 (-10%) · CHAOQUAN (-20.000 ₫)"
+    "hint": "Mã thử nghiệm: KOMOREBI10 (-10%) · CHAOQUAN (-20.000 ₫)",
+    "removedBySubtotal": "Mã ưu đãi {{code}} đã được gỡ do giá trị đơn hàng thay đổi."
   }
 }

@@ -20,6 +20,7 @@ import {
   EditorialIndex,
   Skeleton,
 } from '@/components/ui/EditorialPrimitives';
+import { buttonClasses } from '@/components/ui/buttonClasses';
 
 export interface AdminTableDto {
   id: string;
@@ -127,7 +128,7 @@ export function AdminTablesPage() {
       await apiFetch(`/api/admin/tables/${deleteTarget.id}`, { method: 'DELETE' });
       setDeleteTarget(null);
       void queryClient.invalidateQueries({ queryKey: ['admin-tables'] });
-      pushToast({ message: 'Deleted', variant: 'success' });
+      pushToast({ message: t('common:actions.delete'), variant: 'success' });
     } catch (err) {
       pushToast({
         message: err instanceof ApiError ? err.message : t('common:errors.genericDesc'),
@@ -144,11 +145,9 @@ export function AdminTablesPage() {
           <h1 className="mt-3 font-display text-h1 text-ink">{t('admin:tables.title')}</h1>
         </div>
         <div className="flex flex-wrap gap-2.5">
-          <Link to="/admin/tables/print">
-            <Button variant="secondary" size="sm">
-              <Printer size={14} strokeWidth={1.25} />
-              <span>{t('admin:tables.printAllQr')}</span>
-            </Button>
+          <Link to="/admin/tables/print" className={buttonClasses('secondary', 'sm')}>
+            <Printer size={14} strokeWidth={1.25} />
+            <span>{t('admin:tables.printAllQr')}</span>
           </Link>
           <Button variant="primary" size="sm" onClick={() => openModal()}>
             <Plus size={14} strokeWidth={1.5} />
@@ -256,6 +255,9 @@ export function AdminTablesPage() {
       {/* Modal Add / Edit Table */}
       {modalOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={editing ? `Edit ${editing.code}` : t('admin:tables.addTable')}
           className="fixed inset-0 z-[95] bg-ink/40 flex items-center justify-center p-4"
           onClick={() => setModalOpen(false)}
         >
@@ -328,7 +330,7 @@ export function AdminTablesPage() {
       <ConfirmDialog
         open={Boolean(regenTarget)}
         title={t('admin:tables.regenerateQr')}
-        description={`Regenerate QR for ${regenTarget?.name ?? ''}? Previous printed QR links will immediately expire.`}
+        description={t('admin:tables.regenerateQrConfirm', { name: regenTarget?.name ?? '' })}
         confirmLabel={t('admin:tables.regenerateQr')}
         cancelLabel={t('common:actions.cancel')}
         danger

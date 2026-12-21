@@ -33,7 +33,7 @@ import {
   type OrderStatus,
   type OrderType,
 } from '@komorebi/shared';
-import { ApiError, apiFetch } from '@/lib/api';
+import { ApiError, apiFetch, fetchCurrentUser } from '@/lib/api';
 import { getSocket } from '@/lib/socket';
 import { playAdminAlertSound } from '@/lib/sound';
 import { useUIStore } from '@/stores/uiStore';
@@ -74,6 +74,7 @@ interface AdminOrdersResponse {
 function DraggableOrderCard({
   order,
   highlighted,
+  userRole,
   onSelect,
   onAdvance,
   onRequestCancel,
@@ -81,6 +82,7 @@ function DraggableOrderCard({
 }: {
   order: TrackedOrderDto;
   highlighted: boolean;
+  userRole: 'STAFF' | 'ADMIN';
   onSelect: (o: TrackedOrderDto) => void;
   onAdvance: (o: TrackedOrderDto, next: OrderStatus) => void;
   onRequestCancel: (o: TrackedOrderDto) => void;
@@ -97,7 +99,7 @@ function DraggableOrderCard({
     : undefined;
 
   const nextStatus = NEXT_PRIMARY_STATUS[order.status];
-  const canCancel = canTransitionOrderStatus(order.status, 'CANCELLED', 'STAFF');
+  const canCancel = canTransitionOrderStatus(order.status, 'CANCELLED', userRole);
 
   return (
     <article
@@ -113,7 +115,7 @@ function DraggableOrderCard({
           onClick={() => onSelect(order)}
           className="text-left min-w-0 group"
         >
-          <p className="font-mono text-xs font-medium text-ink group-hover:text-accent">
+          <p className="font-mono text-xs font-medium text-ink group-hover:text-accent whitespace-nowrap">
             {order.code}
           </p>
           <p className="text-xs text-ink-muted truncate mt-0.5">
@@ -137,8 +139,11 @@ function DraggableOrderCard({
       </div>
 
       <div className="flex flex-wrap gap-1.5">
-        <Badge tone="neutral">{t(`checkout:orderType.${order.type}`)}</Badge>
+        <Badge tone="neutral" className="whitespace-nowrap">
+          {t(`checkout:orderType.${order.type}`)}
+        </Badge>
         <Badge
+          className="whitespace-nowrap"
           tone={
             order.paymentStatus === 'PAID'
               ? 'accent'
@@ -180,7 +185,7 @@ function DraggableOrderCard({
             <button
               type="button"
               onClick={() => onAdvance(order, nextStatus)}
-              className="flex-1 inline-flex items-center justify-center gap-1 py-2 px-2.5 bg-accent text-paper font-mono text-[10px] uppercase tracking-[0.12em] hover:bg-ink transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-1 py-2 px-2 bg-accent text-paper font-mono text-[10px] uppercase tracking-[0.1em] whitespace-nowrap hover:bg-ink transition-colors"
             >
               <span>{t(`checkout:status.${nextStatus}`)}</span>
               <ArrowRight size={12} strokeWidth={1.5} />
@@ -207,6 +212,7 @@ function DroppableColumn({
   orders,
   activeDragOrder,
   highlightedIds,
+  userRole,
   onSelect,
   onAdvance,
   onRequestCancel,
@@ -216,6 +222,7 @@ function DroppableColumn({
   orders: TrackedOrderDto[];
   activeDragOrder: TrackedOrderDto | null;
   highlightedIds: Set<string>;
+  userRole: 'STAFF' | 'ADMIN';
   onSelect: (o: TrackedOrderDto) => void;
   onAdvance: (o: TrackedOrderDto, next: OrderStatus) => void;
   onRequestCancel: (o: TrackedOrderDto) => void;
@@ -223,7 +230,7 @@ function DroppableColumn({
 }) {
   const { t } = useTranslation('checkout');
   const isValidTarget = activeDragOrder
-    ? canTransitionOrderStatus(activeDragOrder.status, status, 'STAFF')
+    ? canTransitionOrderStatus(activeDragOrder.status, status, userRole)
     : false;
 
   const { setNodeRef, isOver } = useDroppable({
@@ -255,6 +262,7 @@ function DroppableColumn({
             key={order.id}
             order={order}
             highlighted={highlightedIds.has(order.id)}
+            userRole={userRole}
             onSelect={onSelect}
             onAdvance={onAdvance}
             onRequestCancel={onRequestCancel}
@@ -274,6 +282,13 @@ export function AdminOrdersPage() {
   const adminSoundEnabled = useUIStore((s) => s.adminSoundEnabled);
   const toggleAdminSound = useUIStore((s) => s.toggleAdminSound);
   const pushToast = useUIStore((s) => s.pushToast);
+
+  const { data: authData } = useQuery({
+    queryKey: ['auth-me'],
+    queryFn: fetchCurrentUser,
+    staleTime: 60_000,
+  });
+  const userRole: 'STAFF' | 'ADMIN' = authData?.user?.role === 'ADMIN' ? 'ADMIN' : 'STAFF';
 
   const [view, setView] = useState<'kanban' | 'list'>('kanban');
   const [typeFilter, setTypeFilter] = useState<OrderType | ''>('');
@@ -299,8 +314,8 @@ export function AdminOrdersPage() {
     if (view === 'list') {
       p.set('page', String(page));
       p.set('limit', '15');
-      if (dateFrom) p.set('from', dateFrom);
-      if (dateTo) p.set('to', dateTo);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dateFrom)) p.set('from', dateFrom);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dateTo)) p.set('to', dateTo);
     }
     return p.toString();
   }, [view, typeFilter, search, page, dateFrom, dateTo]);
@@ -417,7 +432,7 @@ export function AdminOrdersPage() {
     setActiveDragOrder(null);
     const targetStatus = event.over?.id as OrderStatus | undefined;
     if (!ord || !targetStatus || ord.status === targetStatus) return;
-    if (!canTransitionOrderStatus(ord.status, targetStatus, 'STAFF')) return;
+    if (!canTransitionOrderStatus(ord.status, targetStatus, userRole)) return;
     void transitionStatus(ord, targetStatus);
   };
 
@@ -551,20 +566,23 @@ export function AdminOrdersPage() {
             onDragStart={handleDragStart}
             onDragEnd={handleDragEnd}
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3">
-              {KANBAN_COLUMNS.map((status) => (
-                <DroppableColumn
-                  key={status}
-                  status={status}
-                  orders={orders.filter((o) => o.status === status)}
-                  activeDragOrder={activeDragOrder}
-                  highlightedIds={highlightedIds}
-                  onSelect={setSelectedOrder}
-                  onAdvance={(o, next) => void transitionStatus(o, next)}
-                  onRequestCancel={setCancelTarget}
-                  locale={locale}
-                />
-              ))}
+            <div className="overflow-x-auto pb-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 lg:min-w-[1160px] gap-3">
+                {KANBAN_COLUMNS.map((status) => (
+                  <DroppableColumn
+                    key={status}
+                    status={status}
+                    orders={orders.filter((o) => o.status === status)}
+                    activeDragOrder={activeDragOrder}
+                    highlightedIds={highlightedIds}
+                    userRole={userRole}
+                    onSelect={setSelectedOrder}
+                    onAdvance={(o, next) => void transitionStatus(o, next)}
+                    onRequestCancel={setCancelTarget}
+                    locale={locale}
+                  />
+                ))}
+              </div>
             </div>
           </DndContext>
         ) : (
@@ -651,6 +669,9 @@ export function AdminOrdersPage() {
       {/* Order Detail Slide-Over */}
       {selectedOrder && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedOrder.code}
           className="fixed inset-0 z-[90] bg-ink/35 flex justify-end no-print"
           onClick={() => setSelectedOrder(null)}
         >
@@ -689,24 +710,24 @@ export function AdminOrdersPage() {
 
               <div className="border-y border-line py-3 space-y-1">
                 <p>
-                  <span className="text-ink-muted">Guest: </span>
+                  <span className="text-ink-muted">{t('admin:common.guest')}: </span>
                   {selectedOrder.customerName}
                 </p>
                 {selectedOrder.phone && (
                   <p>
-                    <span className="text-ink-muted">Phone: </span>
+                    <span className="text-ink-muted">{t('admin:common.phone')}: </span>
                     <span className="font-mono">{selectedOrder.phone}</span>
                   </p>
                 )}
                 {selectedOrder.table && (
                   <p>
-                    <span className="text-ink-muted">Table: </span>
+                    <span className="text-ink-muted">{t('admin:common.table')}: </span>
                     {selectedOrder.table.name} ({selectedOrder.table.code})
                   </p>
                 )}
                 {selectedOrder.address && (
                   <p>
-                    <span className="text-ink-muted">Address: </span>
+                    <span className="text-ink-muted">{t('admin:common.address')}: </span>
                     {selectedOrder.address}
                   </p>
                 )}
@@ -739,15 +760,26 @@ export function AdminOrdersPage() {
 
               <div className="border-t border-line pt-3 space-y-1">
                 <div className="flex justify-between text-xs text-ink-muted">
-                  <span>Subtotal</span>
+                  <span>{t('admin:common.subtotal')}</span>
                   <span className="font-mono">{formatVnd(selectedOrder.subtotal, locale)}</span>
                 </div>
+                {(selectedOrder.discountAmount ?? 0) > 0 && (
+                  <div className="flex justify-between text-xs text-accent">
+                    <span>
+                      {t('admin:common.discount')}
+                      {selectedOrder.voucherCode ? ` (${selectedOrder.voucherCode})` : ''}
+                    </span>
+                    <span className="font-mono">
+                      −{formatVnd(selectedOrder.discountAmount ?? 0, locale)}
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between text-xs text-ink-muted">
-                  <span>Delivery</span>
+                  <span>{t('admin:common.delivery')}</span>
                   <span className="font-mono">{formatVnd(selectedOrder.deliveryFee, locale)}</span>
                 </div>
                 <div className="flex justify-between font-display text-2xl pt-2">
-                  <span>Total</span>
+                  <span>{t('admin:common.total')}</span>
                   <span className="font-mono text-lg">{formatVnd(selectedOrder.total, locale)}</span>
                 </div>
               </div>
@@ -829,6 +861,14 @@ export function AdminOrdersPage() {
               <span>Tam tinh</span>
               <span>{formatVnd(selectedOrder.subtotal, 'vi')}</span>
             </div>
+            {(selectedOrder.discountAmount ?? 0) > 0 && (
+              <div className="flex justify-between">
+                <span>
+                  Giam gia{selectedOrder.voucherCode ? ` (${selectedOrder.voucherCode})` : ''}
+                </span>
+                <span>-{formatVnd(selectedOrder.discountAmount ?? 0, 'vi')}</span>
+              </div>
+            )}
             {selectedOrder.deliveryFee > 0 && (
               <div className="flex justify-between">
                 <span>Phi giao hang</span>

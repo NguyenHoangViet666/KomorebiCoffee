@@ -11,7 +11,8 @@
     "name": "姓名",
     "phone": "联系电话",
     "email": "电子邮箱（选填）",
-    "note": "特别备注"
+    "note": "特别备注",
+    "selectDatePrompt": "请选择日期以查看可用时段。"
   },
   "submit": "确认预约",
   "confirmedTitle": "预约已收到",
@@ -35,6 +36,7 @@
     "available": "空闲",
     "booked": "已预订",
     "tooSmall": "座位数不足",
-    "preferredArea": "偏好区域"
+    "preferredArea": "偏好区域",
+    "caption": "图 — 桌位保留90分钟 · 室内、阳台与慢吧台"
   }
 }

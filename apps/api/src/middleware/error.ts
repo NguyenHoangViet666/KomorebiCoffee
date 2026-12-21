@@ -1,4 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
+import { Prisma } from '@prisma/client';
+import multer from 'multer';
 import { ZodError } from 'zod';
 
 export class AppError extends Error {
@@ -40,6 +42,48 @@ export function errorHandler(
       },
     });
     return;
+  }
+
+  if (err instanceof multer.MulterError) {
+    const status = err.code === 'LIMIT_FILE_SIZE' ? 413 : 400;
+    const code = err.code === 'LIMIT_FILE_SIZE' ? 'PAYLOAD_TOO_LARGE' : 'UPLOAD_ERROR';
+    const message =
+      err.code === 'LIMIT_FILE_SIZE'
+        ? 'Uploaded file exceeds the 2MB size limit'
+        : err.message;
+    res.status(status).json({ error: { code, message } });
+    return;
+  }
+
+  if (err instanceof Prisma.PrismaClientKnownRequestError) {
+    if (err.code === 'P2002') {
+      res.status(409).json({
+        error: {
+          code: 'CONFLICT',
+          message: 'A record with this unique value already exists',
+          details: err.meta,
+        },
+      });
+      return;
+    }
+    if (err.code === 'P2025') {
+      res.status(404).json({
+        error: {
+          code: 'NOT_FOUND',
+          message: 'Requested record was not found',
+        },
+      });
+      return;
+    }
+    if (err.code === 'P2003') {
+      res.status(400).json({
+        error: {
+          code: 'INVALID_REFERENCE',
+          message: 'Referenced record does not exist or cannot be modified',
+        },
+      });
+      return;
+    }
   }
 
   const message =

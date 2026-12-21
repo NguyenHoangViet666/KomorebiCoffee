@@ -22,5 +22,14 @@
   "noOrders": "Sie haben noch keine Bestellungen.",
   "noReservations": "Sie haben noch keine Reservierungen.",
   "trackOrder": "Verfolgen",
-  "guestCheckoutHint": "Sie können jederzeit auch als Gast bestellen."
+  "guestCheckoutHint": "Sie können jederzeit auch als Gast bestellen.",
+  "password": {
+    "title": "Passwort ändern",
+    "current": "Aktuelles Passwort",
+    "new": "Neues Passwort (mind. 8 Zeichen)",
+    "confirm": "Neues Passwort bestätigen",
+    "submit": "Passwort aktualisieren",
+    "mismatch": "Passwörter stimmen nicht überein",
+    "saved": "Passwort erfolgreich aktualisiert"
+  }
 }

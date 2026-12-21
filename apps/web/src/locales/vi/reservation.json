@@ -11,7 +11,8 @@
     "name": "Tên người đặt",
     "phone": "Số điện thoại",
     "email": "Email (không bắt buộc)",
-    "note": "Ghi chú vị trí mong muốn"
+    "note": "Ghi chú vị trí mong muốn",
+    "selectDatePrompt": "Vui lòng chọn ngày đến để xem các khung giờ còn trống."
   },
   "submit": "Xác nhận đặt bàn",
   "confirmedTitle": "Đặt bàn thành công",
@@ -35,6 +36,7 @@
     "available": "Trống",
     "booked": "Đã giữ",
     "tooSmall": "Ít ghế hơn",
-    "preferredArea": "Khu vực ưu tiên"
+    "preferredArea": "Khu vực ưu tiên",
+    "caption": "Hình — Giữ bàn trong 90 phút · Trong nhà, Ban công & Quầy bar"
   }
 }

@@ -479,7 +479,7 @@ export function AdminMenuPage() {
       void queryClient.invalidateQueries({ queryKey: ['admin-option-groups'] });
       void queryClient.invalidateQueries({ queryKey: ['menu'] });
       setDeleteConfirm(null);
-      pushToast({ message: 'Deleted', variant: 'success' });
+      pushToast({ message: t('common:actions.delete'), variant: 'success' });
     } catch (err) {
       pushToast({
         message: err instanceof ApiError ? err.message : t('common:errors.genericDesc'),
@@ -795,6 +795,9 @@ export function AdminMenuPage() {
       {/* MODAL: ITEM CREATE / EDIT WITH 7 LANGUAGE TABS */}
       {itemModalOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={editingItem ? t('admin:menu.editItem') : t('admin:menu.addItem')}
           className="fixed inset-0 z-[95] bg-ink/40 flex items-center justify-center p-4 overflow-y-auto"
           onClick={() => setItemModalOpen(false)}
         >
@@ -807,7 +810,11 @@ export function AdminMenuPage() {
               <h2 className="font-display text-2xl text-ink">
                 {editingItem ? t('admin:menu.editItem') : t('admin:menu.addItem')}
               </h2>
-              <button type="button" onClick={() => setItemModalOpen(false)}>
+              <button
+                type="button"
+                aria-label={t('common:actions.close')}
+                onClick={() => setItemModalOpen(false)}
+              >
                 <X size={18} strokeWidth={1.25} />
               </button>
             </div>
@@ -1032,6 +1039,9 @@ export function AdminMenuPage() {
       {/* MODAL: CATEGORY */}
       {catModalOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={editingCat ? 'Edit Category' : t('admin:menu.addCategory')}
           className="fixed inset-0 z-[95] bg-ink/40 flex items-center justify-center p-4"
           onClick={() => setCatModalOpen(false)}
         >
@@ -1090,6 +1100,9 @@ export function AdminMenuPage() {
       {/* MODAL: OPTION GROUP */}
       {optModalOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={editingOptGroup ? 'Edit Option Group' : t('admin:menu.addOptionGroup')}
           className="fixed inset-0 z-[95] bg-ink/40 flex items-center justify-center p-4 overflow-y-auto"
           onClick={() => setOptModalOpen(false)}
         >

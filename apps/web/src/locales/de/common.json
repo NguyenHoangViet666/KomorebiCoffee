@@ -75,7 +75,8 @@
     "retry": "Erneut versuchen",
     "undo": "Rückgängig",
     "backHome": "Zur Startseite",
-    "close": "Schließen"
+    "close": "Schließen",
+    "delete": "Löschen"
   },
   "errors": {
     "genericTitle": "Eine kurze Unterbrechung",
@@ -97,6 +98,8 @@
     "callCooldown": "Bitte {{seconds}}s warten",
     "myOrders": "Bestellungen an diesem Tisch",
     "noOrders": "Heute noch keine Bestellungen an diesem Tisch.",
-    "invalidQr": "Dieser Tisch-QR-Code ist ungültig oder wurde erneuert."
+    "invalidQr": "Dieser Tisch-QR-Code ist ungültig oder wurde erneuert.",
+    "callResolved": "Unser Team hat Ihre Anfrage angenommen und ist unterwegs",
+    "seats": "{{count}} Plätze"
   }
 }

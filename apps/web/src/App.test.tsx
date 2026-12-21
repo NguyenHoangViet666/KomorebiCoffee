@@ -1,9 +1,10 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SUPPORTED_LOCALES } from '@komorebi/shared';
 import i18n, { resources } from '@/lib/i18n';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
+import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import {
   selectCartCount,
   selectCartSubtotal,
@@ -139,5 +140,22 @@ describe('CartStore merging & totals', () => {
     useCartStore.getState().restoreItem(removed!);
     expect(useCartStore.getState().items).toHaveLength(1);
     expect(selectCartSubtotal(useCartStore.getState())).toBe(70000);
+  });
+});
+
+describe('ErrorBoundary fallback', () => {
+  it('renders the recovery UI instead of crashing when a child throws', () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    function Boom(): never {
+      throw new Error('Simulated render crash');
+    }
+    render(
+      <ErrorBoundary>
+        <Boom />
+      </ErrorBoundary>,
+    );
+    expect(screen.getByText('Có chút gián đoạn nhẹ')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Tải lại trang' })).toBeInTheDocument();
+    spy.mockRestore();
   });
 });

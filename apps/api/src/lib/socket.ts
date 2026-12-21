@@ -13,11 +13,18 @@ function parseCookies(header?: string): Record<string, string> {
     const idx = part.indexOf('=');
     if (idx === -1) continue;
     const key = part.slice(0, idx).trim();
-    const val = decodeURIComponent(part.slice(idx + 1).trim());
-    if (key) result[key] = val;
+    const rawVal = part.slice(idx + 1).trim();
+    if (!key) continue;
+    try {
+      result[key] = decodeURIComponent(rawVal);
+    } catch {
+      result[key] = rawVal;
+    }
   }
   return result;
 }
+
+const SAFE_ROOM_TOKEN_RE = /^[A-Za-z0-9_-]{8,80}$/;
 
 export function initSocketServer(httpServer: HttpServer): SocketIOServer {
   const io = new SocketIOServer(httpServer, {
@@ -45,13 +52,17 @@ export function initSocketServer(httpServer: HttpServer): SocketIOServer {
     }
 
     socket.on('join:order', (trackingToken: unknown) => {
-      if (typeof trackingToken === 'string' && trackingToken.length >= 16) {
+      if (
+        typeof trackingToken === 'string' &&
+        trackingToken.length >= 16 &&
+        SAFE_ROOM_TOKEN_RE.test(trackingToken)
+      ) {
         void socket.join(`order:${trackingToken}`);
       }
     });
 
     socket.on('join:table', (qrToken: unknown) => {
-      if (typeof qrToken === 'string' && qrToken.length >= 8) {
+      if (typeof qrToken === 'string' && SAFE_ROOM_TOKEN_RE.test(qrToken)) {
         void socket.join(`table:${qrToken}`);
       }
     });

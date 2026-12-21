@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import fs from 'node:fs';
 import { env } from './config/env.js';
+import { prisma } from './lib/prisma.js';
 import { attachUser } from './middleware/auth.js';
 import { errorHandler } from './middleware/error.js';
 import { authRouter } from './routes/auth.js';
@@ -42,12 +43,23 @@ export function createApp() {
   fs.mkdirSync(env.UPLOAD_DIR, { recursive: true });
   app.use('/uploads', express.static(env.UPLOAD_DIR));
 
-  app.get('/api/health', (_req, res) => {
-    res.json({
-      status: 'ok',
-      service: 'komorebi-api',
-      timestamp: new Date().toISOString(),
-    });
+  app.get('/api/health', async (_req, res) => {
+    try {
+      await prisma.$queryRaw`SELECT 1`;
+      res.json({
+        status: 'ok',
+        db: 'ok',
+        service: 'komorebi-api',
+        timestamp: new Date().toISOString(),
+      });
+    } catch {
+      res.status(503).json({
+        status: 'degraded',
+        db: 'error',
+        service: 'komorebi-api',
+        timestamp: new Date().toISOString(),
+      });
+    }
   });
 
   app.use(attachUser);

@@ -15,6 +15,12 @@ function vnDateStr(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
+function isValidCalendarDate(dateStr: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+  const d = new Date(`${dateStr}T12:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === dateStr;
+}
+
 function resolveDateRange(fromQuery?: string, toQuery?: string): {
   fromStr: string;
   toStr: string;
@@ -25,10 +31,12 @@ function resolveDateRange(fromQuery?: string, toQuery?: string): {
   const defaultTo = vnDateStr(now);
   const defaultFrom = vnDateStr(new Date(now.getTime() - 29 * 86400_000));
 
-  const fromStr =
-    fromQuery && /^\d{4}-\d{2}-\d{2}$/.test(fromQuery) ? fromQuery : defaultFrom;
-  const toStr =
-    toQuery && /^\d{4}-\d{2}-\d{2}$/.test(toQuery) ? toQuery : defaultTo;
+  let fromStr = fromQuery && isValidCalendarDate(fromQuery) ? fromQuery : defaultFrom;
+  let toStr = toQuery && isValidCalendarDate(toQuery) ? toQuery : defaultTo;
+
+  if (fromStr > toStr) {
+    [fromStr, toStr] = [toStr, fromStr];
+  }
 
   const startDate = new Date(`${fromStr}T00:00:00+07:00`);
   const endDate = new Date(`${toStr}T23:59:59.999+07:00`);
@@ -37,7 +45,7 @@ function resolveDateRange(fromQuery?: string, toQuery?: string): {
 
 function escapeCsvCell(val: string | number): string {
   const str = String(val);
-  const safe = /^[=+\-@]/.test(str) ? `'${str}` : str;
+  const safe = /^[\t\r=+\-@|]/.test(str) ? `'${str}` : str;
   if (safe.includes(',') || safe.includes('"') || safe.includes('\n')) {
     return `"${safe.replace(/"/g, '""')}"`;
   }
@@ -59,6 +67,8 @@ async function computeStats(fromQuery?: string, toQuery?: string) {
       type: true,
       total: true,
       subtotal: true,
+      voucherCode: true,
+      discountAmount: true,
       deliveryFee: true,
       paymentMethod: true,
       createdAt: true,
@@ -202,13 +212,15 @@ adminStatsRouter.get('/stats/export.csv', async (req, res, next) => {
         [escapeCsvCell(d.date), escapeCsvCell(d.orders), escapeCsvCell(d.revenue)].join(','),
       ),
       '',
-      ['Order Code', 'Type', 'Payment Method', 'Subtotal (VND)', 'Delivery Fee (VND)', 'Total (VND)', 'Created At'].join(','),
+      ['Order Code', 'Type', 'Payment Method', 'Subtotal (VND)', 'Voucher Code', 'Discount (VND)', 'Delivery Fee (VND)', 'Total (VND)', 'Created At'].join(','),
       ...result.orders.map((o) =>
         [
           escapeCsvCell(o.code),
           escapeCsvCell(o.type),
           escapeCsvCell(o.paymentMethod),
           escapeCsvCell(o.subtotal),
+          escapeCsvCell(o.voucherCode ?? ''),
+          escapeCsvCell(o.discountAmount),
           escapeCsvCell(o.deliveryFee),
           escapeCsvCell(o.total),
           escapeCsvCell(o.createdAt.toISOString()),

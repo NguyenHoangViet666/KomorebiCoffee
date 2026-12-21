@@ -13,6 +13,7 @@ import {
   EditorialIndex,
   Skeleton,
 } from '@/components/ui/EditorialPrimitives';
+import { buttonClasses } from '@/components/ui/buttonClasses';
 import { ErrorState } from '@/components/ui/EditorialIllustrations';
 
 export interface ReservationDto {
@@ -89,8 +90,8 @@ export function ReservationConfirmPage() {
           title={t('common:errors.genericTitle')}
           description={t('common:errors.genericDesc')}
           action={
-            <Link to="/reservations">
-              <Button variant="primary">{t('common:nav.reservations')}</Button>
+            <Link to="/reservations" className={buttonClasses('primary', 'md')}>
+              {t('common:nav.reservations')}
             </Link>
           }
         />
@@ -174,10 +175,8 @@ export function ReservationConfirmPage() {
         </div>
 
         <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
-          <Link to="/menu">
-            <Button variant="secondary" size="sm">
-              {t('common:nav.menu')}
-            </Button>
+          <Link to="/menu" className={buttonClasses('secondary', 'sm')}>
+            {t('common:nav.menu')}
           </Link>
           {canCancel && (
             <Button variant="danger" size="sm" onClick={() => setConfirmOpen(true)}>

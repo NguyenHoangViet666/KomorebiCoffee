@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import crypto from 'node:crypto';
+import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import {
   createReservationSchema,
@@ -11,6 +12,21 @@ import { emitReservationEvent } from '../lib/socket.js';
 import { AppError } from '../middleware/error.js';
 
 export const reservationsRouter = Router();
+
+const reservationCreateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: process.env.NODE_ENV === 'test' ? 1000 : 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    res.status(429).json({
+      error: {
+        code: 'RATE_LIMITED',
+        message: 'Too many reservation requests. Please try again later.',
+      },
+    });
+  },
+});
 
 const ACTIVE_RES_STATUSES = ['PENDING', 'CONFIRMED', 'SEATED'] as const;
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
@@ -220,7 +236,7 @@ reservationsRouter.get('/reservations/availability', async (req, res, next) => {
   }
 });
 
-reservationsRouter.post('/reservations', async (req, res, next) => {
+reservationsRouter.post('/reservations', reservationCreateLimiter, async (req, res, next) => {
   try {
     const input = createReservationSchema.parse(req.body);
     const settings = await getShopSettings();

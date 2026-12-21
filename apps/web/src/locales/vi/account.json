@@ -22,5 +22,14 @@
   "noOrders": "Bạn chưa có đơn hàng nào.",
   "noReservations": "Bạn chưa có lịch đặt bàn nào.",
   "trackOrder": "Theo dõi đơn",
-  "guestCheckoutHint": "Khách có thể đặt món mà không cần đăng nhập."
+  "guestCheckoutHint": "Khách có thể đặt món mà không cần đăng nhập.",
+  "password": {
+    "title": "Đổi mật khẩu",
+    "current": "Mật khẩu hiện tại",
+    "new": "Mật khẩu mới (tối thiểu 8 ký tự)",
+    "confirm": "Nhập lại mật khẩu mới",
+    "submit": "Cập nhật mật khẩu",
+    "mismatch": "Mật khẩu xác nhận không khớp",
+    "saved": "Đã đổi mật khẩu thành công"
+  }
 }

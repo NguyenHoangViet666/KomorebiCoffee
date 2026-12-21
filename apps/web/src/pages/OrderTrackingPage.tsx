@@ -22,6 +22,7 @@ import {
   EditorialIndex,
   Skeleton,
 } from '@/components/ui/EditorialPrimitives';
+import { buttonClasses } from '@/components/ui/buttonClasses';
 import { ErrorState } from '@/components/ui/EditorialIllustrations';
 
 export interface TrackedOrderDto {
@@ -261,8 +262,8 @@ export function OrderTrackingPage() {
           title={t('common:errors.genericTitle')}
           description={t('common:errors.genericDesc')}
           action={
-            <Link to="/menu">
-              <Button variant="primary">{t('common:nav.menu')}</Button>
+            <Link to="/menu" className={buttonClasses('primary', 'md')}>
+              {t('common:nav.menu')}
             </Link>
           }
         />
@@ -501,10 +502,8 @@ export function OrderTrackingPage() {
             </p>
           )}
           <div className="pt-4">
-            <Link to="/menu">
-              <Button variant="secondary" size="sm" className="w-full">
-                {t('common:nav.menu')}
-              </Button>
+            <Link to="/menu" className={buttonClasses('secondary', 'sm', 'w-full')}>
+              {t('common:nav.menu')}
             </Link>
           </div>
         </aside>

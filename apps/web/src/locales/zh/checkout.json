@@ -74,6 +74,7 @@
     "apply": "使用",
     "remove": "移除",
     "applied": "已应用 {{code}}",
-    "hint": "演示优惠码：KOMOREBI10 (-10%) · CHAOQUAN (-20,000 ₫)"
+    "hint": "演示优惠码：KOMOREBI10 (-10%) · CHAOQUAN (-20,000 ₫)",
+    "removedBySubtotal": "由于订单小计变化，优惠码 {{code}} 已自动移除。"
   }
 }

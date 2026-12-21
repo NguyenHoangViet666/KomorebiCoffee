@@ -178,6 +178,9 @@ export function AdminStaffPage() {
 
       {createOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('admin:staff.addStaff')}
           className="fixed inset-0 z-[95] bg-ink/40 flex items-center justify-center p-4"
           onClick={() => setCreateOpen(false)}
         >

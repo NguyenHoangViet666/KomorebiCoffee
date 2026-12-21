@@ -75,7 +75,8 @@
     "retry": "Try again",
     "undo": "Undo",
     "backHome": "Back to Home",
-    "close": "Close"
+    "close": "Close",
+    "delete": "Delete"
   },
   "errors": {
     "genericTitle": "A brief interruption",
@@ -97,6 +98,8 @@
     "callCooldown": "Please wait {{seconds}}s before calling again",
     "myOrders": "Table Orders Today",
     "noOrders": "No orders placed from this table yet today.",
-    "invalidQr": "This table QR code is invalid or has been renewed."
+    "invalidQr": "This table QR code is invalid or has been renewed.",
+    "callResolved": "A staff member has accepted your request and is on the way",
+    "seats": "{{count}} seats"
   }
 }

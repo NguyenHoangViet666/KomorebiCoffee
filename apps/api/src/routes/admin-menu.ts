@@ -68,7 +68,17 @@ const menuItemUpsertSchema = z.object({
     .max(100)
     .regex(/^[a-z0-9-]+$/, 'Slug must be lowercase letters, numbers, and hyphens'),
   basePrice: z.number().int().min(0).max(10000000),
-  imageUrl: z.string().trim().max(500).nullable().optional(),
+  imageUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .refine(
+      (v) => v === '' || /^(\/uploads\/[A-Za-z0-9._/-]+|https?:\/\/[^\s]+)$/.test(v),
+      'Image URL must be an /uploads/ path or valid http(s) URL',
+    )
+    .transform((v) => (v === '' ? null : v))
+    .nullable()
+    .optional(),
   isAvailable: z.boolean().default(true),
   isFeatured: z.boolean().default(false),
   sortOrder: z.number().int().min(0).default(0),
@@ -127,8 +137,13 @@ adminMenuRouter.post('/uploads/image', upload.single('image'), async (req, res, 
       throw new AppError(400, 'NO_FILE', 'Image file is required');
     }
 
-    // Verify actual image magic bytes via sharp metadata
-    const meta = await sharp(req.file.buffer).metadata();
+    // Verify actual image magic bytes via sharp metadata (corrupt/spoofed files must return 400, not 500)
+    let meta: sharp.Metadata;
+    try {
+      meta = await sharp(req.file.buffer).metadata();
+    } catch {
+      throw new AppError(400, 'INVALID_IMAGE', 'Unsupported or corrupted image file');
+    }
     if (!meta.format || !['jpeg', 'png', 'webp'].includes(meta.format)) {
       throw new AppError(400, 'INVALID_IMAGE', 'Unsupported or corrupted image file');
     }

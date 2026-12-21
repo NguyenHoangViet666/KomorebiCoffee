@@ -5,6 +5,7 @@ import { MotionConfig } from 'motion/react';
 import { LenisProvider } from '@/components/motion/LenisProvider';
 import { Preloader } from '@/components/motion/Preloader';
 import { StorefrontLayout } from '@/components/layout/StorefrontLayout';
+import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import { Skeleton, ToastViewport } from '@/components/ui/EditorialPrimitives';
 import { HomePage } from '@/pages/HomePage';
 import { MenuPage } from '@/pages/MenuPage';
@@ -86,8 +87,9 @@ export function App() {
         <BrowserRouter>
           <LenisProvider>
             <Preloader onComplete={handleIntroComplete} />
-            <Suspense fallback={<AdminFallback />}>
-              <Routes>
+            <ErrorBoundary>
+              <Suspense fallback={<AdminFallback />}>
+                <Routes>
                 <Route
                   path="/"
                   element={
@@ -276,8 +278,9 @@ export function App() {
                     </StorefrontLayout>
                   }
                 />
-              </Routes>
-            </Suspense>
+                </Routes>
+              </Suspense>
+            </ErrorBoundary>
             <ToastViewport />
           </LenisProvider>
         </BrowserRouter>

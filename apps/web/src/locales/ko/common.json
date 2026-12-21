@@ -75,7 +75,8 @@
     "retry": "다시 시도",
     "undo": "실행 취소",
     "backHome": "홈으로",
-    "close": "닫기"
+    "close": "닫기",
+    "delete": "삭제"
   },
   "errors": {
     "genericTitle": "잠시 문제가 발생했습니다",
@@ -97,6 +98,8 @@
     "callCooldown": "{{seconds}}초 후 다시 호출할 수 있습니다",
     "myOrders": "테이블 주문 내역",
     "noOrders": "오늘 이 테이블에서 주문한 내역이 없습니다.",
-    "invalidQr": "유효하지 않거나 갱신된 테이블 QR입니다."
+    "invalidQr": "유효하지 않거나 갱신된 테이블 QR입니다.",
+    "callResolved": "직원이 요청을 확인하고 테이블로 이동 중입니다",
+    "seats": "{{count}}석"
   }
 }

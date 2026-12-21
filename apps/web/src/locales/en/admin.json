@@ -71,7 +71,8 @@
     "regenerateQr": "Regenerate QR",
     "downloadQr": "Download PNG",
     "activeOrders": "{{count}} active orders",
-    "seats": "{{count}} seats"
+    "seats": "{{count}} seats",
+    "regenerateQrConfirm": "Regenerate QR for {{name}}? Previously printed QR codes will immediately expire."
   },
   "reservations": {
     "eyebrow": "Seating Schedule",
@@ -125,5 +126,18 @@
     "active": "Active",
     "inactive": "Paused",
     "deleteConfirm": "Delete this voucher code?"
+  },
+  "common": {
+    "uses": "Uses",
+    "status": "Status",
+    "actions": "Actions",
+    "guest": "Guest",
+    "phone": "Phone",
+    "table": "Table",
+    "address": "Address",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "delivery": "Delivery",
+    "total": "Total"
   }
 }

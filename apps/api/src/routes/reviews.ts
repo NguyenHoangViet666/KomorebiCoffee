@@ -1,10 +1,26 @@
 import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
 import { createReviewSchema } from '@komorebi/shared';
 import { prisma } from '../lib/prisma.js';
 import { requireAuth } from '../middleware/auth.js';
 import { AppError } from '../middleware/error.js';
 
 export const reviewsRouter = Router();
+
+const reviewLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: process.env.NODE_ENV === 'test' ? 1000 : 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    res.status(429).json({
+      error: {
+        code: 'RATE_LIMITED',
+        message: 'Too many review submissions. Please wait a moment.',
+      },
+    });
+  },
+});
 
 async function userHasCompletedPurchase(userId: string, menuItemId: string): Promise<boolean> {
   const found = await prisma.order.findFirst({
@@ -69,7 +85,7 @@ reviewsRouter.get('/menu/items/:id/reviews', async (req, res, next) => {
   }
 });
 
-reviewsRouter.post('/menu/items/:id/reviews', requireAuth, async (req, res, next) => {
+reviewsRouter.post('/menu/items/:id/reviews', requireAuth, reviewLimiter, async (req, res, next) => {
   try {
     const menuItemId = req.params.id!;
     const input = createReviewSchema.parse(req.body);

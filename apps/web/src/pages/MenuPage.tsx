@@ -190,7 +190,7 @@ export function MenuPage() {
       <EditorialIndex label={t('menu:eyebrow')} />
 
       <div className="mt-8 grid grid-cols-4 md:grid-cols-12 gap-6 items-end pb-10 border-b border-line">
-        <div className="col-span-4 md:col-span-7">
+        <div className="col-span-4 md:col-span-6">
           <h1 className="font-display text-display text-ink leading-[0.95]">
             {t('menu:title')}
           </h1>
@@ -198,8 +198,8 @@ export function MenuPage() {
         </div>
 
         {/* Search + View Toggle */}
-        <div className="col-span-4 md:col-span-5 flex flex-col lg:flex-row gap-3 lg:justify-end">
-          <div className="relative flex-1 min-w-[200px]">
+        <div className="col-span-4 md:col-span-6 flex flex-col lg:flex-row gap-3 lg:justify-end">
+          <div className="relative flex-1 min-w-[240px]">
             <Search
               size={15}
               strokeWidth={1.25}

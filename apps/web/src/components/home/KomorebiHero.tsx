@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useGSAP } from '@gsap/react';
 import type { PublicSettingsResponse } from '@/lib/api';
 import { MOTION, useReducedMotionPref } from '@/lib/motion';
-import { Button } from '@/components/ui/EditorialPrimitives';
+import { buttonClasses } from '@/components/ui/buttonClasses';
 import { Magnetic } from '@/components/motion/Magnetic';
 
 const KomorebiLightCanvas = lazy(() => import('@/components/motion/KomorebiLightCanvas'));
@@ -185,17 +185,13 @@ export function KomorebiHero({ settings, introDone }: KomorebiHeroProps) {
             </p>
             <div className="hero-meta-stagger flex flex-wrap gap-3">
               <Magnetic>
-                <Link to="/menu">
-                  <Button variant="primary" size="lg">
-                    {t('home.ctaMenu')}
-                  </Button>
+                <Link to="/menu" className={buttonClasses('primary', 'lg')}>
+                  {t('home.ctaMenu')}
                 </Link>
               </Magnetic>
               <Magnetic>
-                <Link to="/reservations">
-                  <Button variant="secondary" size="lg">
-                    {t('home.ctaReserve')}
-                  </Button>
+                <Link to="/reservations" className={buttonClasses('secondary', 'lg')}>
+                  {t('home.ctaReserve')}
                 </Link>
               </Magnetic>
             </div>

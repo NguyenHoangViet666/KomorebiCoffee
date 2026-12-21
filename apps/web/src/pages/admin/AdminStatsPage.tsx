@@ -16,7 +16,8 @@ import { useQuery } from '@tanstack/react-query';
 import { formatVnd, normalizeLocale } from '@komorebi/shared';
 import { apiFetch } from '@/lib/api';
 import { CountUpNumber } from '@/components/motion/RevealPrimitives';
-import { Button, EditorialIndex, Skeleton } from '@/components/ui/EditorialPrimitives';
+import { EditorialIndex, Skeleton } from '@/components/ui/EditorialPrimitives';
+import { buttonClasses } from '@/components/ui/buttonClasses';
 
 interface StatsResponse {
   range: { from: string; to: string };
@@ -54,8 +55,11 @@ export function AdminStatsPage() {
     setTo(vnDateOffset(0));
   };
 
+  const validRange = /^\d{4}-\d{2}-\d{2}$/.test(from) && /^\d{4}-\d{2}-\d{2}$/.test(to);
+
   const { data, isLoading } = useQuery({
     queryKey: ['admin-stats', from, to],
+    enabled: validRange,
     queryFn: () =>
       apiFetch<StatsResponse>(
         `/api/admin/stats?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
@@ -118,11 +122,13 @@ export function AdminStatsPage() {
             aria-label="To date"
             className="px-2.5 py-2 bg-surface border border-line font-mono text-xs"
           />
-          <a href={csvUrl} download>
-            <Button variant="secondary" size="sm">
-              <Download size={14} strokeWidth={1.25} />
-              <span>{t('admin:stats.exportCsv')}</span>
-            </Button>
+          <a
+            href={csvUrl}
+            download
+            className={buttonClasses('secondary', 'sm')}
+          >
+            <Download size={14} strokeWidth={1.25} />
+            <span>{t('admin:stats.exportCsv')}</span>
           </a>
         </div>
       </div>
@@ -219,7 +225,7 @@ export function AdminStatsPage() {
                       strokeWidth={1.75}
                       dot={false}
                       activeDot={{ r: 4, fill: '#3F5B4A', stroke: '#FAFAF7', strokeWidth: 2 }}
-                      animationDuration={900}
+                      isAnimationActive={false}
                     />
                   </LineChart>
                 </ResponsiveContainer>
@@ -264,7 +270,7 @@ export function AdminStatsPage() {
                       fill="#3F5B4A"
                       fillOpacity={0.85}
                       radius={[1, 1, 0, 0]}
-                      animationDuration={800}
+                      isAnimationActive={false}
                     />
                   </BarChart>
                 </ResponsiveContainer>

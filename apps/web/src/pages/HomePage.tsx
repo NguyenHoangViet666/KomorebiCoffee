@@ -17,11 +17,11 @@ import {
 import { Magnetic } from '@/components/motion/Magnetic';
 import {
   Badge,
-  Button,
   EditorialIndex,
   FigureCaption,
   Skeleton,
 } from '@/components/ui/EditorialPrimitives';
+import { buttonClasses } from '@/components/ui/buttonClasses';
 import { MenuItemDetailModal } from '@/components/menu/MenuItemDetailModal';
 
 const DAY_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
@@ -221,8 +221,8 @@ export function HomePage({ introDone }: { introDone: boolean }) {
 
             <div className="pt-2">
               <Magnetic>
-                <Link to="/reservations">
-                  <Button variant="secondary">{t('common:home.ctaReserve')}</Button>
+                <Link to="/reservations" className={buttonClasses('secondary', 'md')}>
+                  {t('common:home.ctaReserve')}
                 </Link>
               </Magnetic>
             </div>

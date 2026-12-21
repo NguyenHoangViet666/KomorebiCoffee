@@ -22,5 +22,14 @@
   "noOrders": "You have no past orders yet.",
   "noReservations": "You have no reservations yet.",
   "trackOrder": "Track Order",
-  "guestCheckoutHint": "You can always order as a guest without an account."
+  "guestCheckoutHint": "You can always order as a guest without an account.",
+  "password": {
+    "title": "Change Password",
+    "current": "Current password",
+    "new": "New password (min 8 characters)",
+    "confirm": "Confirm new password",
+    "submit": "Update password",
+    "mismatch": "New password confirmation does not match",
+    "saved": "Password updated successfully"
+  }
 }

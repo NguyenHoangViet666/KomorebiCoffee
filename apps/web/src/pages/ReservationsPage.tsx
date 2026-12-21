@@ -74,8 +74,11 @@ export function ReservationsPage() {
     if (!email) setEmail(u.email);
   }, [authData, name, phone, email]);
 
+  const isValidDate = /^\d{4}-\d{2}-\d{2}$/.test(date);
+
   const { data: avail, isLoading } = useQuery({
     queryKey: ['reservation-availability', date, partySize, selectedTime],
+    enabled: isValidDate,
     queryFn: () =>
       apiFetch<AvailabilityResponse>(
         `/api/reservations/availability?date=${encodeURIComponent(date)}&partySize=${partySize}${
@@ -109,6 +112,10 @@ export function ReservationsPage() {
     e.preventDefault();
     setFormError(null);
 
+    if (!isValidDate) {
+      setFormError(t('reservation:fields.selectDatePrompt'));
+      return;
+    }
     if (!selectedTime) {
       setFormError(t('reservation:fields.noSlots'));
       return;
@@ -158,8 +165,8 @@ export function ReservationsPage() {
 
       <div className="mt-8 grid grid-cols-4 md:grid-cols-12 gap-10 items-start">
         {/* Left 5 cols: Editorial intro + ambient photo */}
-        <div className="col-span-4 md:col-span-5 space-y-6">
-          <h1 className="font-display text-h1 md:text-display text-ink leading-[1.02]">
+        <div className="col-span-4 md:col-span-5 space-y-6 min-w-0">
+          <h1 className="font-display text-[clamp(2rem,3.3vw,3.15rem)] text-ink leading-[1.06] break-words">
             {t('reservation:title')}
           </h1>
           <p className="text-body text-ink-muted">{t('reservation:subtitle')}</p>
@@ -174,7 +181,7 @@ export function ReservationsPage() {
               />
             </div>
             <figcaption className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-              Fig. — 90-minute table hold · Indoor, Balcony &amp; Slow Bar
+              {t('reservation:floorPlan.caption')}
             </figcaption>
           </figure>
         </div>
@@ -235,7 +242,11 @@ export function ReservationsPage() {
               <span>{t('reservation:fields.timeSlot')}</span>
             </p>
 
-            {isLoading ? (
+            {!isValidDate ? (
+              <p className="p-4 border border-line bg-paper text-sm text-ink-muted">
+                {t('reservation:fields.selectDatePrompt')}
+              </p>
+            ) : isLoading ? (
               <Skeleton className="h-28" />
             ) : !avail || avail.slots.length === 0 ? (
               <p className="p-4 border border-line bg-paper text-sm text-ink-muted">
@@ -330,34 +341,34 @@ export function ReservationsPage() {
               </div>
 
               {/* Minimalist 3-Zone Architectural Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 xl:grid-cols-3 gap-3">
                 {floorZones.map(([zone, tables]) => {
                   const zoneSelected = preferredArea === zone;
                   return (
                     <div
                       key={zone}
                       onClick={() => setPreferredArea(zoneSelected ? '' : zone)}
-                      className={`p-3.5 border cursor-pointer transition-colors space-y-2.5 ${
+                      className={`p-3.5 border cursor-pointer transition-colors space-y-2.5 min-w-0 ${
                         zoneSelected
                           ? 'border-accent bg-accent-soft/45'
                           : 'border-line bg-paper hover:border-ink/40'
                       }`}
                     >
-                      <div className="flex items-center justify-between border-b border-line pb-1.5">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink">
+                      <div className="flex items-center justify-between gap-2 border-b border-line pb-1.5">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink truncate">
                           {zone}
                         </span>
-                        <span className="font-mono text-[10px] text-accent tabular-nums">
+                        <span className="font-mono text-[10px] text-accent tabular-nums shrink-0">
                           {tables.filter((tb) => tb.available && tb.fitsParty).length}/{tables.length}
                         </span>
                       </div>
-                      <div className="grid grid-cols-2 gap-1.5">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-2 gap-1.5">
                         {tables.map((tb) => {
                           const canSeat = tb.available && tb.fitsParty;
                           return (
                             <div
                               key={tb.id}
-                              className={`px-2 py-1.5 border font-mono text-[10px] flex items-center justify-between gap-1 ${
+                              className={`px-2 py-1.5 border font-mono text-[10px] flex items-center justify-between gap-1 whitespace-nowrap ${
                                 !tb.available
                                   ? 'border-danger/35 bg-danger/10 text-danger line-through'
                                   : canSeat

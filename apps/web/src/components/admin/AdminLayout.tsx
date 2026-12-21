@@ -62,6 +62,8 @@ export function AdminLayout({
     await apiFetch('/api/auth/logout', { method: 'POST' });
     resetSocketConnection();
     queryClient.setQueryData(['auth-me'], { user: null });
+    queryClient.removeQueries({ queryKey: ['me-orders'] });
+    queryClient.removeQueries({ queryKey: ['me-reservations'] });
     navigate('/admin/login', { replace: true });
   };
 
@@ -195,6 +197,9 @@ export function AdminLayout({
       {/* Mobile Drawer */}
       {drawerOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('admin:brand')}
           className="lg:hidden fixed inset-0 z-[90] bg-ink/40 flex no-print"
           onClick={() => setDrawerOpen(false)}
         >

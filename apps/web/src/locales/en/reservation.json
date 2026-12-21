@@ -11,7 +11,8 @@
     "name": "Your Name",
     "phone": "Phone Number",
     "email": "Email (optional)",
-    "note": "Special Requests"
+    "note": "Special Requests",
+    "selectDatePrompt": "Please select a date to view available time slots."
   },
   "submit": "Confirm Reservation",
   "confirmedTitle": "Reservation Received",
@@ -35,6 +36,7 @@
     "available": "Open",
     "booked": "Reserved",
     "tooSmall": "Too small",
-    "preferredArea": "Preferred zone"
+    "preferredArea": "Preferred zone",
+    "caption": "Fig. — 90-minute table hold · Indoor, Balcony & Slow Bar"
   }
 }
